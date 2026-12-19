@@ -1,0 +1,16 @@
+{
+  "recorded_at_utc": "2026-12-07T14:38:46.740648+00:00",
+  "type": "qualitative user report",
+  "connection": "connected successfully",
+  "overall_garment_quality": "looks good",
+  "observed_issues": [
+    "occasional flickering",
+    "occasional lag"
+  ],
+  "user_requested_pause": true,
+  "fps_measured": null,
+  "latency_ms_measured": null,
+  "specific_case_scores": null,
+  "camera_recording_saved": false,
+  "accuracy_percentage": null
+}

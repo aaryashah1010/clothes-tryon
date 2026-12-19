@@ -1,0 +1,71 @@
+{
+  "prepared_utc": "2026-12-08T18:02:56.631354+00:00",
+  "scope": "V2 H100 Runpod Pods only",
+  "status": "local_prepared_awaiting_quoted_paid_approval",
+  "provider_files": [
+    "README.md",
+    "api.py",
+    "bootstrap.py",
+    "manage.py",
+    "models.lock.json",
+    "provision.py",
+    "smoke.py"
+  ],
+  "python_files_syntax_inspected": 5,
+  "archive_bytes": 106832789,
+  "archive_sha256": "e177e75e03cffa8dfe67626a3c66dd60b1cb801359378053bec8f20b42fcddea",
+  "archive_members": 237,
+  "payload_per_file_sha256_inspected": true,
+  "forbidden_private_archive_paths": [],
+  "protected_payloads": {
+    "v1_normal_b200": {
+      "files": 222,
+      "changed_or_missing": []
+    },
+    "v2_h100": {
+      "files": 239,
+      "changed_or_missing": []
+    }
+  },
+  "provider_source_sha256": {
+    "api.py": "9cef2d7fa2d34577874e9b61d7c31218f616cef9aa0b21574e9fcfd5a268b0a7",
+    "bootstrap.py": "d3b86b857aea2f9690d2aaff7778dbd6b7a457f2f584515dfd6da8c1fe1d1be5",
+    "manage.py": "24b1daf815f5a8383d7a68fd6803f5b20a454caefa6d19b63cebae521ed95655",
+    "models.lock.json": "ff9430f47a1651f3661d94d95106d50393e71c2cafc11f81ba4c5e0cef8da892",
+    "provision.py": "42f3043b394c4a303bcb63e3ee41fe86d88ad7b1f508f3c51ad4656572cc4faa",
+    "smoke.py": "a4147efefd3c4ac4296846513b21319d4fc1a00297686e11b7ea6c657e9daf65"
+  },
+  "model_download_bytes": 16003032870,
+  "model_files_downloaded": false,
+  "actual_model_weight_edits": false,
+  "prior_modal_checkpoint_byte_parity": "not_verified",
+  "current_balance_usd": 7.4010578482,
+  "existing_pods": 0,
+  "current_spend_rate_usd_per_hour": 0,
+  "data_center": "AP-IN-1",
+  "country": "India",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_hourly_usd": 4.39,
+  "stock": "LOW",
+  "proposed_total_minutes_including_setup": 20,
+  "proposed_allowance_before_tax_usd": 3,
+  "expected_gpu_and_80gb_ephemeral_disk_usd": 1.467037037037037,
+  "paid_approval_received": false,
+  "live_runtime_validated": false,
+  "automatic_termination_live_validated": false,
+  "cloud_resources_created": false,
+  "application_tests_run": false,
+  "ai_api_requests": false,
+  "remaining": [
+    "Fresh quoted approval before the one paid Pod creation.",
+    "Actual Pod allocation, injected guard permissions and termination.",
+    "Runtime/dependency/CUDA startup and first generated frame.",
+    "Real phone/laptop quality, flicker, lag and text fidelity."
+  ],
+  "limitations": [
+    "The local computer must stay awake/online through provisioning until remote guard readiness.",
+    "Image/runtime setup and 16 GB download may consume the entire first window.",
+    "A provider/control-plane outage can prevent punctual termination; cleanup must be independently verified.",
+    "No matched B200 parity or two-user claim."
+  ]
+}

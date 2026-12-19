@@ -1,0 +1,10 @@
+{
+  "gpu_requested": false,
+  "models_loaded": false,
+  "real_cpu_tensors": true,
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "torch_version": "2.11.0+cu128",
+  "log": "test_corrupted_file_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_corrupted_file_is_miss) ... ok\ntest_nonfinite_embedding_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_nonfinite_embedding_is_miss) ... ok\ntest_oversized_entry_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_oversized_entry_is_miss) ... ok\ntest_real_bf16_safetensors_roundtrip (cpu_cache_checks.check.<locals>.CacheChecks.test_real_bf16_safetensors_roundtrip) ... ok\ntest_stale_model_identity_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_stale_model_identity_is_miss) ... ok\ntest_unknown_tensor_key_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_unknown_tensor_key_is_miss) ... ok\ntest_wrong_dtype_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_wrong_dtype_is_miss) ... ok\ntest_wrong_embedding_rank_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_wrong_embedding_rank_is_miss) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.018s\n\nOK\n"
+}

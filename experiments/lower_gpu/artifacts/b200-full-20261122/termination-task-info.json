@@ -1,0 +1,18 @@
+{
+  "app_id": "ap-zIGymWRb3YoNj1z5uz0unF",
+  "info": {
+    "id": "ta-01M81RZ2D01VJGF5YJHZH2WDTR",
+    "started_at": 1795356072.28673,
+    "finished_at": 1795357011.626389,
+    "result": {
+      "status": "GENERIC_STATUS_TERMINATED",
+      "exception": "Container terminated due to reaching billing cycle spend limit"
+    },
+    "enqueued_at": 1795356068.522682,
+    "gpu_type": "B200",
+    "gpu_config": {
+      "count": 1,
+      "gpu_type": "B200"
+    }
+  }
+}

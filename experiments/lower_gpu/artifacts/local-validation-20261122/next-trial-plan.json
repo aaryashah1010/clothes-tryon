@@ -1,0 +1,55 @@
+{
+  "status": "prepared_only_requires_fresh_cost_approval",
+  "profile": "texel",
+  "region": "ap-south",
+  "gpu": "L4",
+  "app_name": "fynd-tryon-lowgpu-l4",
+  "concurrent_gpus": 1,
+  "execution": "sequential",
+  "runs": [
+    {
+      "mode": "gpu_resident",
+      "config": "l4-baseline.review.json",
+      "max_minutes_including_queue_and_startup": 20
+    },
+    {
+      "mode": "cpu_offload",
+      "config": "l4-offload.review.json",
+      "max_minutes_including_queue_and_startup": 20
+    }
+  ],
+  "automatic_shutdown_required": true,
+  "automatic_gpu_or_region_fallback": false,
+  "purpose": "Saved-photo baseline versus offload comparison; webcam and MPEG are separate experiments.",
+  "settings": {
+    "width": 768,
+    "height": 432,
+    "reference_width": 512,
+    "reference_height": 512,
+    "steps": 2,
+    "interpolation_exp": 2,
+    "spatial_cache": false,
+    "int8": false
+  },
+  "readiness_conditions": [
+    "Require real torch.cuda.OutOfMemoryError before GPU allocation.",
+    "Finish CPU import/device-policy checks and verify the scoped cloud watchdog.",
+    "Save actual paired image outputs, generated FPS and memory peaks."
+  ],
+  "full_40_minute_compute_estimate_usd": {
+    "min": 1.376256,
+    "max": 2.260272,
+    "proposed_allowance_before_tax": 3,
+    "exclusions": [
+      "tax",
+      "network",
+      "storage"
+    ],
+    "note": "Includes GPU, 4-16 physical CPU cores, 24-48 GiB RAM and 1.75 narrow-region multiplier. Actual can be lower."
+  },
+  "pricing_sources": [
+    "https://modal.com/pricing",
+    "https://modal.com/docs/guide/region-selection"
+  ],
+  "paid_execution_authorized": false
+}

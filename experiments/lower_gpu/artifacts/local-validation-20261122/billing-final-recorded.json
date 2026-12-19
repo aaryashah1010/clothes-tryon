@@ -1,0 +1,52 @@
+{
+  "recorded_metered_cost_usd": "0.02006754",
+  "checked_at_utc": "2026-11-22T12:15:26.446008+00:00",
+  "note": "Recorded usage may lag; this is not a final bill, card charge or remaining balance. Tax/network/storage may be separate.",
+  "rows": [
+    {
+      "app_id": "ap-ELUesGV7R5YycnhYVT3ruU",
+      "description": "fynd-tryon-lowgpu-l4-977dd9a464",
+      "cost_usd": "0.01040118",
+      "resources": {
+        "CPU": "0.00758179",
+        "Memory": "0.00281939"
+      }
+    },
+    {
+      "app_id": "ap-jY7xnZZA111MaBkm4Mzpos",
+      "description": "fynd-tryon-lowgpu-l4-977dd9a464",
+      "cost_usd": "0.00413708",
+      "resources": {
+        "CPU": "0.00259087",
+        "Memory": "0.00154620"
+      }
+    },
+    {
+      "app_id": "ap-kumUHeo8LkoYQWWu7LdMYW",
+      "description": "fynd-tryon-lowgpu-metadata-977dd9a464",
+      "cost_usd": "0.00006254",
+      "resources": {
+        "CPU": "0.00005086",
+        "Memory": "0.00001168"
+      }
+    },
+    {
+      "app_id": "ap-swjgmvo1aGTnFAw6dxt5Z9",
+      "description": "fynd-tryon-lowgpu-l4-977dd9a464",
+      "cost_usd": "0.00074679",
+      "resources": {
+        "CPU": "0.00044544",
+        "Memory": "0.00030135"
+      }
+    },
+    {
+      "app_id": "ap-yD8I6pHKzts9txFfLVYCVf",
+      "description": "fynd-tryon-lowgpu-l4-977dd9a464",
+      "cost_usd": "0.00471995",
+      "resources": {
+        "CPU": "0.00303508",
+        "Memory": "0.00168486"
+      }
+    }
+  ]
+}

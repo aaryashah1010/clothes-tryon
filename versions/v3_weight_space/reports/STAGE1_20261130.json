@@ -1,0 +1,84 @@
+{
+  "date_ist": "2026-11-30",
+  "run_id": "s1-20261130-3b654858",
+  "stage": "real_checkpoint_cpu_rank_analysis",
+  "outcome": "rejected_no_defensible_edit",
+  "scientific_conclusion": "No defensible low-rank SVD edit in the20 selected fused projections under the configured thresholds",
+  "scope": "single_transformer_blocks.*.attn.to_qkv_mlp_proj; not a conclusion about every layer or every compression method",
+  "model": "black-forest-labs/FLUX.2-klein-4B",
+  "inventory": {
+    "transformer_params": 3875544576,
+    "transformer_bytes": 7751089152,
+    "gib": 7.219
+  },
+  "matching_tensors": 20,
+  "scanned_tensors": 20,
+  "accepted_tensors": 0,
+  "rejected_tensors": 20,
+  "shape": [
+    27648,
+    3072
+  ],
+  "rank_at_99pct_weight_energy": {
+    "min": 2757,
+    "max": 2943,
+    "required_cap": 1536
+  },
+  "best_layer_parameter_saving_pct": 0.282118,
+  "worst_layer_parameter_increase_pct": 6.445312,
+  "analysis_elapsed_s": 287.5,
+  "remote_elapsed_s": 294.4,
+  "controller_elapsed_s": 391.4,
+  "weight_energy_is_not_image_quality": true,
+  "weights_changed": false,
+  "derivative_created": false,
+  "gpu_requested": false,
+  "image_quality_or_fps_tested": false,
+  "cleanup": {
+    "app_id": "ap-GqPK9pLFHlvtFcBWTe2weN",
+    "function_call_id": "fc-01M8MEPXXA989YBYNTFTNWASN8",
+    "controller_shutdown": {
+      "stop": {
+        "rc": 1,
+        "ok": true,
+        "target": "ap-GqPK9pLFHlvtFcBWTe2weN",
+        "stderr_tail": "App is already stopped. (Finished at 2026-11-30 01:43:25+05:30).\n"
+      },
+      "inventory": {
+        "ok": true,
+        "count": 0,
+        "rows": [],
+        "scope": "ap-GqPK9pLFHlvtFcBWTe2weN"
+      },
+      "ok": true
+    },
+    "subsequent_workspace_containers": [],
+    "verified": true
+  },
+  "frozen_versions": {
+    "V1": {
+      "checked": 222,
+      "changed": [],
+      "missing": [],
+      "manifest_anchor_matches": true
+    },
+    "V2": {
+      "checked": 239,
+      "changed": [],
+      "missing": [],
+      "manifest_anchor_matches": true
+    }
+  },
+  "billing": {
+    "cumulative_allowance_before_tax_usd": 2.85,
+    "actual_charge_usd": null,
+    "note": "CPU-only setup/analysis executed; exact invoice cost not obtained. Allowance is not actual spend; storage/network extra."
+  },
+  "source_sha256": {
+    "cloud_adapter.py": "305859946696a95f8e3dee09c3a497c2a283674a99f7219a226794f1cbeb5a59",
+    "operator.py": "591fa0165131678be6945ff94040a183a211898b2392a6de95974b79a85444af",
+    "analysis.py": "0a36ce775a6b7737c978e6cd79fe61b6df3030e1789f950f0b65f1ef47495181"
+  },
+  "next_action": "Do not run Stage2 GPU or live tests for this rejected candidate. A different compression hypothesis needs separate engineering/evaluation.",
+  "recorded_utc": "2026-11-29T20:16:09.285686+00:00"
+}

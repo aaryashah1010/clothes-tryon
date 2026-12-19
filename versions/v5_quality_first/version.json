@@ -1,0 +1,12 @@
+{
+  "version": "V5",
+  "revision": "V5.2",
+  "parent_version": "V2",
+  "status": "local waist-accessory prompt guard implemented; not rebuilt or tested; prior V5.1 runs stopped and filter comparison pending",
+  "prompt_policy": "preserve-waist-accessories-v1",
+  "weights_changed": false,
+  "profile": "baseline",
+  "scheduler_mode": "paced",
+  "temporal_strength": 0,
+  "experimental_strength": 0.15
+}

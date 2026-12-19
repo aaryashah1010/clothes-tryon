@@ -1,0 +1,15 @@
+{
+  "app_id": "ap-ELUesGV7R5YycnhYVT3ruU",
+  "functions": {
+    "stop_at": "fu-eDDuH8iXv66OTdjp2IG0I2",
+    "batch": "fu-8PPfChHAplWtURuoiAxFAE",
+    "workflow": "fu-SFGQWd5DWjrW5OSBClK3Id",
+    "preflight": "fu-8pMk3nG5OJ5GRmr12PKqhR"
+  },
+  "checked_at_epoch": 1795347780.9060452,
+  "gpu_batch": {
+    "backlog": 1,
+    "runners": 0,
+    "running_inputs": 0
+  }
+}

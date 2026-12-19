@@ -1,0 +1,818 @@
+{
+  "per_second_samples": 45,
+  "all": {
+    "generated_fps": {
+      "n": 45,
+      "mean": 2.92,
+      "p50": 2.92,
+      "p95": 3.79,
+      "min": 0.51,
+      "max": 3.96
+    },
+    "out_fps": {
+      "n": 45,
+      "mean": 4.81,
+      "p50": 4.9,
+      "p95": 6.6,
+      "min": 0.3,
+      "max": 6.6
+    },
+    "in_fps": {
+      "n": 45,
+      "mean": 2.98,
+      "p50": 2.9,
+      "p95": 3.9,
+      "min": 1.9,
+      "max": 4.0
+    },
+    "pipeline_ms": {
+      "n": 45,
+      "mean": 145.14,
+      "p50": 151.75,
+      "p95": 155.69,
+      "min": 124.56,
+      "max": 155.69
+    },
+    "pose_ms": {
+      "n": 45,
+      "mean": 36.28,
+      "p50": 35.2,
+      "p95": 44.1,
+      "min": 32.1,
+      "max": 47.6
+    },
+    "gpu_util": {
+      "n": 45,
+      "mean": 28.87,
+      "p50": 21.0,
+      "p95": 82.8,
+      "min": 0.0,
+      "max": 98.0
+    },
+    "client_encode_ms": {
+      "n": 45,
+      "mean": 45.67,
+      "p50": 44.0,
+      "p95": 59.6,
+      "min": 27.0,
+      "max": 66.0
+    },
+    "client_ack_rtt_ms": {
+      "n": 45,
+      "mean": 593.62,
+      "p50": 593.0,
+      "p95": 673.0,
+      "min": 508.0,
+      "max": 731.0
+    },
+    "client_inflight": {
+      "n": 45,
+      "mean": 1.78,
+      "p50": 2.0,
+      "p95": 2.0,
+      "min": 1.0,
+      "max": 2.0
+    },
+    "client_skip_inflight": {
+      "n": 45,
+      "mean": 2343.33,
+      "p50": 2347.0,
+      "p95": 2560.4,
+      "min": 2087.0,
+      "max": 2578.0
+    },
+    "client_skip_encoding": {
+      "n": 45,
+      "mean": 245.84,
+      "p50": 246.0,
+      "p95": 251.0,
+      "min": 240.0,
+      "max": 252.0
+    },
+    "client_skip_buffered": {
+      "n": 45,
+      "mean": 1.0,
+      "p50": 1.0,
+      "p95": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "client_jpeg_quality": {
+      "n": 45,
+      "mean": 0.72,
+      "p50": 0.68,
+      "p95": 0.8,
+      "min": 0.65,
+      "max": 0.8
+    },
+    "client_live_track_ms": {
+      "n": 45,
+      "mean": 82.84,
+      "p50": 82.5,
+      "p95": 94.38,
+      "min": 61.5,
+      "max": 99.9
+    },
+    "client_ai_track_ms": {
+      "n": 45,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "client_draw_ms": {
+      "n": 45,
+      "mean": 0.21,
+      "p50": 0.1,
+      "p95": 0.5,
+      "min": 0.0,
+      "max": 0.5
+    },
+    "client_warped_share": {
+      "n": 45,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "by_phase": {
+    "still": {
+      "shown_fps": {
+        "n": 10,
+        "mean": 4.8,
+        "p50": 4.5,
+        "p95": 6.0,
+        "min": 3.0,
+        "max": 6.0
+      },
+      "behind_ms": {
+        "n": 10,
+        "mean": 1253.5,
+        "p50": 1231.0,
+        "p95": 1454.4,
+        "min": 1114.0,
+        "max": 1539.0
+      },
+      "rtt_ms": {
+        "n": 10,
+        "mean": 538.4,
+        "p50": 552.0,
+        "p95": 596.0,
+        "min": 463.0,
+        "max": 596.0
+      },
+      "generated_fps": {
+        "n": 10,
+        "mean": 2.89,
+        "p50": 2.88,
+        "p95": 3.87,
+        "min": 1.94,
+        "max": 3.96
+      },
+      "out_fps": {
+        "n": 10,
+        "mean": 4.82,
+        "p50": 5.3,
+        "p95": 5.9,
+        "min": 2.9,
+        "max": 5.9
+      },
+      "in_fps": {
+        "n": 10,
+        "mean": 2.99,
+        "p50": 2.9,
+        "p95": 3.9,
+        "min": 1.9,
+        "max": 3.9
+      },
+      "gpu_util": {
+        "n": 10,
+        "mean": 20.3,
+        "p50": 9.0,
+        "p95": 74.15,
+        "min": 0.0,
+        "max": 98.0
+      },
+      "pipeline_ms": {
+        "n": 10,
+        "mean": 142.43,
+        "p50": 146.38,
+        "p95": 155.31,
+        "min": 125.21,
+        "max": 155.57
+      },
+      "client_inflight": {
+        "n": 10,
+        "mean": 2.0,
+        "p50": 2.0,
+        "p95": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "client_encode_ms": {
+        "n": 10,
+        "mean": 48.3,
+        "p50": 50.5,
+        "p95": 56.65,
+        "min": 27.0,
+        "max": 58.0
+      }
+    },
+    "move": {
+      "shown_fps": {
+        "n": 12,
+        "mean": 4.25,
+        "p50": 4.5,
+        "p95": 5.0,
+        "min": 2.0,
+        "max": 5.0
+      },
+      "behind_ms": {
+        "n": 12,
+        "mean": 1289.92,
+        "p50": 1279.0,
+        "p95": 1413.0,
+        "min": 1172.0,
+        "max": 1435.0
+      },
+      "rtt_ms": {
+        "n": 12,
+        "mean": 541.33,
+        "p50": 543.5,
+        "p95": 567.0,
+        "min": 506.0,
+        "max": 567.0
+      },
+      "generated_fps": {
+        "n": 12,
+        "mean": 2.82,
+        "p50": 2.94,
+        "p95": 3.39,
+        "min": 1.87,
+        "max": 3.89
+      },
+      "out_fps": {
+        "n": 12,
+        "mean": 4.19,
+        "p50": 4.35,
+        "p95": 4.9,
+        "min": 1.9,
+        "max": 4.9
+      },
+      "in_fps": {
+        "n": 12,
+        "mean": 2.92,
+        "p50": 2.85,
+        "p95": 3.94,
+        "min": 1.9,
+        "max": 4.0
+      },
+      "gpu_util": {
+        "n": 12,
+        "mean": 29.33,
+        "p50": 13.0,
+        "p95": 82.45,
+        "min": 0.0,
+        "max": 83.0
+      },
+      "pipeline_ms": {
+        "n": 12,
+        "mean": 140.54,
+        "p50": 140.28,
+        "p95": 155.48,
+        "min": 124.56,
+        "max": 155.58
+      },
+      "client_inflight": {
+        "n": 12,
+        "mean": 1.67,
+        "p50": 2.0,
+        "p95": 2.0,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "client_encode_ms": {
+        "n": 12,
+        "mean": 43.58,
+        "p50": 43.0,
+        "p95": 52.9,
+        "min": 35.0,
+        "max": 54.0
+      }
+    },
+    "hands": {
+      "shown_fps": {
+        "n": 10,
+        "mean": 2.1,
+        "p50": 1.0,
+        "p95": 5.55,
+        "min": 0.0,
+        "max": 6.0
+      },
+      "behind_ms": {
+        "n": 10,
+        "mean": 1222.6,
+        "p50": 1218.0,
+        "p95": 1318.9,
+        "min": 1137.0,
+        "max": 1345.0
+      },
+      "rtt_ms": {
+        "n": 10,
+        "mean": 513.8,
+        "p50": 507.0,
+        "p95": 558.0,
+        "min": 472.0,
+        "max": 558.0
+      },
+      "generated_fps": {
+        "n": 10,
+        "mean": 3.11,
+        "p50": 3.79,
+        "p95": 3.79,
+        "min": 0.51,
+        "max": 3.79
+      },
+      "out_fps": {
+        "n": 10,
+        "mean": 5.26,
+        "p50": 6.6,
+        "p95": 6.6,
+        "min": 0.3,
+        "max": 6.6
+      },
+      "in_fps": {
+        "n": 10,
+        "mean": 2.88,
+        "p50": 2.8,
+        "p95": 3.63,
+        "min": 1.9,
+        "max": 3.9
+      },
+      "gpu_util": {
+        "n": 10,
+        "mean": 43.3,
+        "p50": 47.0,
+        "p95": 72.15,
+        "min": 0.0,
+        "max": 78.0
+      },
+      "pipeline_ms": {
+        "n": 10,
+        "mean": 146.29,
+        "p50": 151.75,
+        "p95": 151.75,
+        "min": 127.4,
+        "max": 151.75
+      },
+      "client_inflight": {
+        "n": 10,
+        "mean": 1.5,
+        "p50": 1.5,
+        "p95": 2.0,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "client_encode_ms": {
+        "n": 10,
+        "mean": 37.4,
+        "p50": 37.5,
+        "p95": 41.1,
+        "min": 33.0,
+        "max": 42.0
+      }
+    },
+    "garments": {
+      "shown_fps": {
+        "n": 13,
+        "mean": 1.85,
+        "p50": 1.0,
+        "p95": 4.4,
+        "min": 0.0,
+        "max": 5.0
+      },
+      "behind_ms": {
+        "n": 13,
+        "mean": 1256.31,
+        "p50": 1236.0,
+        "p95": 1392.0,
+        "min": 1200.0,
+        "max": 1392.0
+      },
+      "rtt_ms": {
+        "n": 13,
+        "mean": 527.15,
+        "p50": 535.0,
+        "p95": 606.0,
+        "min": 464.0,
+        "max": 606.0
+      },
+      "generated_fps": {
+        "n": 13,
+        "mean": 2.89,
+        "p50": 2.9,
+        "p95": 3.3,
+        "min": 1.99,
+        "max": 3.75
+      },
+      "out_fps": {
+        "n": 13,
+        "mean": 5.03,
+        "p50": 4.8,
+        "p95": 6.06,
+        "min": 3.9,
+        "max": 6.6
+      },
+      "in_fps": {
+        "n": 13,
+        "mean": 3.12,
+        "p50": 2.9,
+        "p95": 3.9,
+        "min": 1.9,
+        "max": 3.9
+      },
+      "gpu_util": {
+        "n": 13,
+        "mean": 23.92,
+        "p50": 31.0,
+        "p95": 65.0,
+        "min": 0.0,
+        "max": 86.0
+      },
+      "pipeline_ms": {
+        "n": 13,
+        "mean": 150.59,
+        "p50": 152.84,
+        "p95": 155.69,
+        "min": 125.74,
+        "max": 155.69
+      },
+      "client_inflight": {
+        "n": 13,
+        "mean": 1.92,
+        "p50": 2.0,
+        "p95": 2.0,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "client_encode_ms": {
+        "n": 13,
+        "mean": 51.92,
+        "p50": 48.0,
+        "p95": 66.0,
+        "min": 41.0,
+        "max": 66.0
+      }
+    }
+  },
+  "v2_frame_sample_count": 616,
+  "first_v2_sample": {
+    "t_ms": 8975,
+    "epoch": 3,
+    "output_seq": 20,
+    "input_seq": 345,
+    "generated_seq": 13,
+    "conditioning_revision": 1,
+    "original": false,
+    "blending": false,
+    "source_age_min_ms": 1021,
+    "source_age_max_ms": 1520,
+    "pipeline_ms": 127.85213999450207,
+    "interpolation_ms": 5.766796879470348,
+    "stability_ms": 0.0005040783435106277,
+    "stability_applied": false
+  },
+  "last_v2_sample": {
+    "t_ms": 177516,
+    "epoch": 3,
+    "output_seq": 741,
+    "input_seq": 842,
+    "generated_seq": 456,
+    "conditioning_revision": 10,
+    "original": false,
+    "blending": false,
+    "source_age_min_ms": 906,
+    "source_age_max_ms": 1381,
+    "pipeline_ms": 152.25217514671385,
+    "interpolation_ms": 5.871994886547327,
+    "stability_ms": 0.0005960464477539062,
+    "stability_applied": false
+  },
+  "selected_per_second": [
+    {
+      "t": 20.02,
+      "phase": "move",
+      "shown_fps": 4,
+      "behind_ms": 1172,
+      "rtt_ms": 542,
+      "in_fps": 3.9,
+      "generated_fps": 3.89,
+      "out_fps": 3.9,
+      "jpeg": 0.68,
+      "inflight": 2
+    },
+    {
+      "t": 21.07,
+      "phase": "move",
+      "shown_fps": 5,
+      "behind_ms": 1274,
+      "rtt_ms": 545,
+      "in_fps": 2,
+      "generated_fps": 1.97,
+      "out_fps": 4.9,
+      "jpeg": 0.68,
+      "inflight": 2
+    },
+    {
+      "t": 22.02,
+      "phase": "move",
+      "shown_fps": 2,
+      "behind_ms": 1327,
+      "rtt_ms": 545,
+      "in_fps": 4,
+      "generated_fps": 2.98,
+      "out_fps": 4,
+      "jpeg": 0.68,
+      "inflight": 1
+    },
+    {
+      "t": 23.04,
+      "phase": "hands",
+      "shown_fps": 5,
+      "behind_ms": 1345,
+      "rtt_ms": 558,
+      "in_fps": 1.9,
+      "generated_fps": 2.92,
+      "out_fps": 4.9,
+      "jpeg": 0.68,
+      "inflight": 2
+    },
+    {
+      "t": 24.04,
+      "phase": "hands",
+      "shown_fps": 6,
+      "behind_ms": 1287,
+      "rtt_ms": 558,
+      "in_fps": 2.9,
+      "generated_fps": 1.96,
+      "out_fps": 2.9,
+      "jpeg": 0.68,
+      "inflight": 1
+    },
+    {
+      "t": 25.01,
+      "phase": "hands",
+      "shown_fps": 2,
+      "behind_ms": 1218,
+      "rtt_ms": 472,
+      "in_fps": 2.8,
+      "generated_fps": 3.79,
+      "out_fps": 6.6,
+      "jpeg": 0.65,
+      "inflight": 1
+    },
+    {
+      "t": 26.03,
+      "phase": "hands",
+      "shown_fps": 0,
+      "behind_ms": 1218,
+      "rtt_ms": 472,
+      "in_fps": 2.8,
+      "generated_fps": 3.79,
+      "out_fps": 6.6,
+      "jpeg": 0.65,
+      "inflight": 1
+    },
+    {
+      "t": 27.02,
+      "phase": "hands",
+      "shown_fps": 0,
+      "behind_ms": 1218,
+      "rtt_ms": 554,
+      "in_fps": 2.8,
+      "generated_fps": 3.79,
+      "out_fps": 6.6,
+      "jpeg": 0.65,
+      "inflight": 2
+    },
+    {
+      "t": 28.02,
+      "phase": "hands",
+      "shown_fps": 0,
+      "behind_ms": 1218,
+      "rtt_ms": 554,
+      "in_fps": 2.8,
+      "generated_fps": 3.79,
+      "out_fps": 6.6,
+      "jpeg": 0.68,
+      "inflight": 2
+    },
+    {
+      "t": 29.02,
+      "phase": "hands",
+      "shown_fps": 0,
+      "behind_ms": 1218,
+      "rtt_ms": 478,
+      "in_fps": 2.8,
+      "generated_fps": 3.79,
+      "out_fps": 6.6,
+      "jpeg": 0.71,
+      "inflight": 2
+    },
+    {
+      "t": 30.04,
+      "phase": "hands",
+      "shown_fps": 0,
+      "behind_ms": 1218,
+      "rtt_ms": 478,
+      "in_fps": 2.8,
+      "generated_fps": 3.79,
+      "out_fps": 6.6,
+      "jpeg": 0.75,
+      "inflight": 1
+    },
+    {
+      "t": 31.01,
+      "phase": "hands",
+      "shown_fps": 5,
+      "behind_ms": 1149,
+      "rtt_ms": 507,
+      "in_fps": 3.3,
+      "generated_fps": 0.51,
+      "out_fps": 0.3,
+      "jpeg": 0.77,
+      "inflight": 2
+    },
+    {
+      "t": 32.07,
+      "phase": "hands",
+      "shown_fps": 3,
+      "behind_ms": 1137,
+      "rtt_ms": 507,
+      "in_fps": 3.9,
+      "generated_fps": 2.94,
+      "out_fps": 4.9,
+      "jpeg": 0.8,
+      "inflight": 1
+    },
+    {
+      "t": 33.04,
+      "phase": "garments",
+      "shown_fps": 5,
+      "behind_ms": 1217,
+      "rtt_ms": 504,
+      "in_fps": 2,
+      "generated_fps": 3,
+      "out_fps": 5,
+      "jpeg": 0.8,
+      "inflight": 2
+    },
+    {
+      "t": 34.04,
+      "phase": "garments",
+      "shown_fps": 4,
+      "behind_ms": 1216,
+      "rtt_ms": 504,
+      "in_fps": 3.9,
+      "generated_fps": 2.93,
+      "out_fps": 3.9,
+      "jpeg": 0.8,
+      "inflight": 2
+    },
+    {
+      "t": 35.09,
+      "phase": "garments",
+      "shown_fps": 4,
+      "behind_ms": 1283,
+      "rtt_ms": 546,
+      "in_fps": 1.9,
+      "generated_fps": 2.85,
+      "out_fps": 5.7,
+      "jpeg": 0.8,
+      "inflight": 2
+    },
+    {
+      "t": 36.01,
+      "phase": "garments",
+      "shown_fps": 1,
+      "behind_ms": 1392,
+      "rtt_ms": 546,
+      "in_fps": 2.9,
+      "generated_fps": 2.92,
+      "out_fps": 4.9,
+      "jpeg": 0.71,
+      "inflight": 2
+    },
+    {
+      "t": 37.03,
+      "phase": "garments",
+      "shown_fps": 0,
+      "behind_ms": 1392,
+      "rtt_ms": 535,
+      "in_fps": 2,
+      "generated_fps": 1.99,
+      "out_fps": 4,
+      "jpeg": 0.68,
+      "inflight": 2
+    },
+    {
+      "t": 38.03,
+      "phase": "garments",
+      "shown_fps": 4,
+      "behind_ms": 1204,
+      "rtt_ms": 535,
+      "in_fps": 3.7,
+      "generated_fps": 2.8,
+      "out_fps": 4.7,
+      "jpeg": 0.68,
+      "inflight": 2
+    },
+    {
+      "t": 39.02,
+      "phase": "garments",
+      "shown_fps": 1,
+      "behind_ms": 1242,
+      "rtt_ms": 535,
+      "in_fps": 2.8,
+      "generated_fps": 3.75,
+      "out_fps": 6.6,
+      "jpeg": 0.68,
+      "inflight": 2
+    },
+    {
+      "t": 40.09,
+      "phase": "garments",
+      "shown_fps": 0,
+      "behind_ms": 1242,
+      "rtt_ms": 535,
+      "in_fps": 2.9,
+      "generated_fps": 2.87,
+      "out_fps": 5.7,
+      "jpeg": 0.68,
+      "inflight": 2
+    },
+    {
+      "t": 41.09,
+      "phase": "garments",
+      "shown_fps": 4,
+      "behind_ms": 1200,
+      "rtt_ms": 606,
+      "in_fps": 2.9,
+      "generated_fps": 2.86,
+      "out_fps": 5.7,
+      "jpeg": 0.68,
+      "inflight": 2
+    },
+    {
+      "t": 42.12,
+      "phase": "garments",
+      "shown_fps": 1,
+      "behind_ms": 1236,
+      "rtt_ms": 606,
+      "in_fps": 3.9,
+      "generated_fps": 2.9,
+      "out_fps": 4.8,
+      "jpeg": 0.68,
+      "inflight": 2
+    },
+    {
+      "t": 43.01,
+      "phase": "garments",
+      "shown_fps": 0,
+      "behind_ms": 1236,
+      "rtt_ms": 464,
+      "in_fps": 3.9,
+      "generated_fps": 2.9,
+      "out_fps": 4.8,
+      "jpeg": 0.68,
+      "inflight": 1
+    },
+    {
+      "t": 44.02,
+      "phase": "garments",
+      "shown_fps": 0,
+      "behind_ms": 1236,
+      "rtt_ms": 464,
+      "in_fps": 3.9,
+      "generated_fps": 2.9,
+      "out_fps": 4.8,
+      "jpeg": 0.68,
+      "inflight": 2
+    },
+    {
+      "t": 44.24,
+      "phase": "garments",
+      "shown_fps": 0,
+      "behind_ms": 1236,
+      "rtt_ms": 473,
+      "in_fps": 3.9,
+      "generated_fps": 2.9,
+      "out_fps": 4.8,
+      "jpeg": 0.68,
+      "inflight": 2
+    }
+  ]
+}

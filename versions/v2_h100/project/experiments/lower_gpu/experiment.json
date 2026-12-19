@@ -1,0 +1,10 @@
+{
+  "_comment_1": "Lower-GPU memory experiment config. Baseline-safe defaults. Change text_encoder_offload to 'cpu_offload' or 'cpu_offload_cached' to enable the saving.",
+  "_comment_2": "Do NOT edit resolution, steps, reference size, interp, JPEG quality or send FPS here; those stay in cloud_modal/modal_app.py so comparisons remain fair.",
+  "text_encoder_offload": "gpu_resident",
+  "prompt_cache_dir": null,
+  "int8_transformer": false,
+  "report_memory_every_s": 5.0,
+  "gpu_label": "unspecified",
+  "gpu_memory_gib_hint": 0
+}

@@ -1,0 +1,37 @@
+{
+  "source_file": "WhatsApp Video 2026-12-07 at 8.05.14 PM.mp4",
+  "source_duration_seconds": 59.00273333333333,
+  "recording_fps": 30.032506968603716,
+  "review_method": "Visual inspection of overview and timestamped consecutive frames; local CPU video decoding only",
+  "device_evidence": "Phone filming a laptop browser; not a direct phone-browser screen recording",
+  "observations": [
+    {
+      "time_seconds": "0-10",
+      "finding": "Blue T-shirt colour and broad shape are retained; small chest lettering changes appearance across sampled frames."
+    },
+    {
+      "time_seconds": "4-6",
+      "finding": "Visible motion delay: around 4.0 s the raw-camera inset shows a raised arm while the large generated output still shows it down; the generated arm rises afterward."
+    },
+    {
+      "time_seconds": "10-22",
+      "finding": "Switch to red T-shirt succeeds; broad colour, neckline and short sleeve appearance remain coherent during sampled body movement."
+    },
+    {
+      "time_seconds": "22-43",
+      "finding": "Switch to dark graphic T-shirt succeeds; large orange circular/mountain motif stays recognisable."
+    },
+    {
+      "time_seconds": "44-58",
+      "finding": "Switch to light grey CITY LIFE hoodie succeeds; large lettering and long sleeves are visible during standing and hand/phone movement."
+    }
+  ],
+  "limitations": [
+    "Filming a moving laptop screen introduces blur, exposure changes, display refresh effects and WhatsApp compression. Not all visible flicker can be attributed to model generation.",
+    "No exact latency or actual model/generated FPS was measured. The recording frame rate is not model FPS.",
+    "No matched B200 input/output or numerical accuracy benchmark.",
+    "Single subject and a small set of garments; other checklist cases remain unscored."
+  ],
+  "paid_compute_started": false,
+  "gpu_started": false
+}

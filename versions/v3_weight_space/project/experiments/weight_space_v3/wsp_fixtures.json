@@ -1,0 +1,47 @@
+{
+  "_comment": "Fixture split for the V3 WSP MLP-width experiment (experiment 3). 'calibration' = DEVELOPMENT split: the only inputs the weight-space programmer (the Claude session) ever sees while forming hypotheses, choosing channels and deciding retain/revise/reject. 'validation' = FINAL split: never generated, inspected or scored until the frozen candidate is benchmarked. Key names match depth_runner.load_fixtures so the same loader is reused. Image files live in project/bench_fixtures_wsp/.",
+  "_identities": {
+    "A": "img1.png - studio photo, plain printed-dash grey tee",
+    "B": "img2.png - studio photo, yellow tee with large printed text",
+    "C": "img3.png - studio photo, plain blue tee",
+    "D": "person1_plaid_shirt.png and person3_sitting.png - the same person, two different outdoor photos",
+    "E": "person2_black_shirt_headdown.png - outdoor photo, face partly turned down; judged by eye to be a different person from D, NOT verified"
+  },
+  "_split_rule": "No FINAL subject photo appears in DEVELOPMENT. Persons B and E appear only in FINAL (unseen people). person3_sitting is an unseen PHOTO of a SEEN person (D) and is reported separately as such. No garment appears in both splits.",
+  "_known_gap": "Every subject is male (5 photos, about 4-5 different men). Women's GARMENTS are covered in both splits; a female SUBJECT is not available locally and is untested. Two to three unseen people is a small final set: a pass is evidence about these inputs, not a guarantee for all users.",
+  "root": "bench_fixtures_wsp",
+  "calibration": [
+    {"label": "dev_A_fine-stripe-tee", "person": "img1.png", "person_identity": "A", "garment": "m2-tee-grey-stripe.png",
+     "covers": ["fine horizontal stripes", "men's tee", "printed base tee under the target"]},
+    {"label": "dev_A_chest-text-tee", "person": "img1.png", "person_identity": "A", "garment": "m-tee-navy-logo.png",
+     "covers": ["small chest text/logo", "men's tee", "dark plain fabric"]},
+    {"label": "dev_A_floral-shirt", "person": "img1.png", "person_identity": "A", "garment": "w2-shirt-garden-floral.png",
+     "covers": ["dense floral print", "women's shirt", "collar"]},
+    {"label": "dev_C_hooded-sweat", "person": "img3.png", "person_identity": "C", "garment": "m2-sweat-navy-cyan-hoodie.png",
+     "covers": ["hood", "long sleeves", "men's sweatshirt"]},
+    {"label": "dev_C_closed-trench", "person": "img3.png", "person_identity": "C", "garment": "w-jacket-trench.png",
+     "covers": ["closed belted women's long coat", "long sleeves", "closure"]},
+    {"label": "dev_D_closed-biker", "person": "person1_plaid_shirt.png", "person_identity": "D", "garment": "w2-jacket-black-biker.png",
+     "covers": ["women's jacket closure", "dark material", "busy plaid base shirt", "outdoor background"]},
+    {"label": "dev_D_plain-polo", "person": "person1_plaid_shirt.png", "person_identity": "D", "garment": "m-polo-navy.png",
+     "covers": ["plain target over a plaid base shirt (leakage)", "men's polo", "collar"]}
+  ],
+  "validation": [
+    {"label": "final_B_plain-white-tee", "person": "img2.png", "person_identity": "B", "garment": "m-tee-white.png",
+     "covers": ["unseen person", "large base-shirt text leakage onto a plain white garment", "men's tee"]},
+    {"label": "final_B_fine-stripe-formal", "person": "img2.png", "person_identity": "B", "garment": "m2-formal-fine-stripe.png",
+     "covers": ["unseen person", "fine vertical stripes", "long sleeves", "collar/placket"]},
+    {"label": "final_B_print-tee", "person": "img2.png", "person_identity": "B", "garment": "w2-tee-flamingo.png",
+     "covers": ["unseen person", "multi-object colour print", "women's tee"]},
+    {"label": "final_E_open-coat", "person": "person2_black_shirt_headdown.png", "person_identity": "E", "garment": "w2-jacket-grey-coat.png",
+     "covers": ["unseen person", "open double-breasted women's coat", "lapels", "check pattern", "hand near face"]},
+    {"label": "final_E_closed-wrap-blazer", "person": "person2_black_shirt_headdown.png", "person_identity": "E", "garment": "blazer-sage.png",
+     "covers": ["unseen person", "closed women's wrap blazer", "closure", "long sleeves"]},
+    {"label": "final_E_large-text-tee", "person": "person2_black_shirt_headdown.png", "person_identity": "E", "garment": "m-tee-studio.png",
+     "covers": ["unseen person", "large printed text legibility", "men's tee", "outdoor background"]},
+    {"label": "final_D2_bomber", "person": "person3_sitting.png", "person_identity": "D", "garment": "m-jacket-bomber.png",
+     "covers": ["seen person, unseen photo", "seated/angled pose", "complex outdoor background", "men's jacket"]},
+    {"label": "final_D2_open-hood-jacket", "person": "person3_sitting.png", "person_identity": "D", "garment": "m2-jacket-blue-hood.png",
+     "covers": ["seen person, unseen photo", "open front with zip", "hood", "base garment visible under the jacket"]}
+  ]
+}

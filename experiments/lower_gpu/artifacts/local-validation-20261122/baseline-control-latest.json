@@ -1,0 +1,19 @@
+{
+  "c4794971dae848acba3fc7e0950823e9": {
+    "deadline": 1795348539.067765,
+    "stop_deadline": 1795348539.067765,
+    "gpu_label": "L4"
+  },
+  "phase_latest:c4794971dae848acba3fc7e0950823e9": {
+    "phase": "gpu_requested",
+    "at": 1795347594.770573,
+    "gpu": "L4",
+    "deadline": 1795348539.067765,
+    "stop_deadline": 1795348539.067765
+  },
+  "armed:c4794971dae848acba3fc7e0950823e9": 1795347593.877596,
+  "call:c4794971dae848acba3fc7e0950823e9": "fc-01M81GWG2M022A2HVN6FQR9C5H",
+  "closed:c4794971dae848acba3fc7e0950823e9": null,
+  "finished:c4794971dae848acba3fc7e0950823e9": null,
+  "checked_at_epoch": 1795347608.591984
+}

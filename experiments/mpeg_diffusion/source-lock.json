@@ -1,0 +1,18 @@
+{
+  "revision": "32206e8255b085b9075e05d389781bcbc728d513",
+  "files": {
+    "src/fluxrt/stream_processor/transformer_flux2.py": "dbd7134b370ac8696959957909001dc09d584b1683b8f9a709b528c48a9ede4c",
+    "src/fluxrt/stream_processor/pipeline.py": "4d748a771bde57934d6d0c49e9029a5bd160e3ac54745141a2d5a65f80bfa212",
+    "src/fluxrt/stream_processor/model_inference_subprocess.py": "35697f81d8d79e2df057e8082c38e1352c04457fdca4a559ea276a161f475e8e",
+    "src/fluxrt/stream_processor/stream_processor.py": "836c3d39d2ac0f0ca3f11cd7ac08f6fea094756c754acda1b37850205efda8ec",
+    "src/fluxrt/stream_processor/flux_tiny_vae.py": "fcaac724444df0813bb5f9d3ccb1d9032be12f11746277a858b9eaba240bd6c3"
+  },
+  "original_windows_file_hashes": {
+    "src/fluxrt/stream_processor/transformer_flux2.py": "5a59d401614a4d38c1d990123e049bf6798e0389f63d17bf829ba49fc46c4fad",
+    "src/fluxrt/stream_processor/pipeline.py": "24543109b98934b1967f54c725ae4a13e53a63135be2fc01d43c9e59df7ca1ec",
+    "src/fluxrt/stream_processor/model_inference_subprocess.py": "a21332dfaea43d5f81ae592e904cc8cd0defe77e9e946cb583af41e29f684dff",
+    "src/fluxrt/stream_processor/stream_processor.py": "e1d6c47dce8dc89851e4873422f465341069fc332eb144ee614fbb47b32cebdb",
+    "src/fluxrt/stream_processor/flux_tiny_vae.py": "6d0d4ab0dd351c955acc24e41062c17c9acf5dffe11a83136e030eb98487c87e"
+  },
+  "text_normalization": "CRLF to LF before SHA-256; clean pinned Git revision also required"
+}

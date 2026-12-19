@@ -1,0 +1,16 @@
+{
+  "status": "stopped_modal_billing_cycle_spend_limit",
+  "reason": "Container terminated due to reaching billing cycle spend limit",
+  "user_error_code": 1006,
+  "scoped_app_stopped": true,
+  "containers_verified_zero": true,
+  "new_gpu_requested_after_failure": false,
+  "spending_settings_changed": false,
+  "photo_results_preserved": true,
+  "original_deadline": 1795359651.6389046,
+  "manual_webcam_quality": "not_validated",
+  "billing_report_delayed_do_not_infer_free": true,
+  "user_stop_requested": true,
+  "automatic_resume_authorized": false,
+  "last_stop_verification_utc": "2026-11-22T14:45:29.292869+00:00"
+}

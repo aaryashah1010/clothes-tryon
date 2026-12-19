@@ -1,0 +1,81 @@
+{
+  "review_recorded_date_ist": "2026-12-03",
+  "local_test_execution_date_ist": "2026-12-02",
+  "scope": "V3 offline readiness check; no GPU or paid cloud job",
+  "cpu_regression": {
+    "tests_run": 156,
+    "passed": 144,
+    "skipped": 12,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 46.159,
+    "environment": ".venv-v3-flux",
+    "skips": "Modal SDK-dependent checks"
+  },
+  "modal_adapter_regression": {
+    "tests_run": 40,
+    "passed": 40,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 19.779,
+    "environment": ".venv-deploy",
+    "cloud_calls_mocked": true
+  },
+  "syntax_check": {
+    "python_files": 37,
+    "passed": true
+  },
+  "frozen_payload_check": {
+    "v1": {
+      "files": 222,
+      "changed": 0,
+      "missing": 0
+    },
+    "v2": {
+      "files": 239,
+      "changed": 0,
+      "missing": 0
+    }
+  },
+  "wsp_offline_plan": {
+    "stage": "stage4_wsp_width_h100",
+    "workspace": "rahuldeora",
+    "gpu": "H100",
+    "deadline_s": 6000,
+    "cloud_called": false,
+    "missing_image_paths": 0,
+    "phases": [
+      "session",
+      "build",
+      "baseline_bench",
+      "candidate_bench",
+      "report"
+    ]
+  },
+  "fixtures": {
+    "development_pairs": 7,
+    "final_pairs": 8,
+    "person_image_hash_overlap": 0,
+    "garment_image_hash_overlap": 0,
+    "known_limitations": [
+      "all subjects male",
+      "person D occurs in both splits with different photos"
+    ]
+  },
+  "target": {
+    "min_transformer_storage_reduction": 0.15,
+    "candidate_mlp_hidden_width": 7104,
+    "theoretical_parameter_reduction": 0.15066934428159187,
+    "quality_or_speed_result": null
+  },
+  "account_readiness": {
+    "status": "unverified",
+    "reason": "Read-only metadata probe was attempted, but the saved ACCOUNT_READINESS_20261202.json contains NUL bytes and cannot be trusted. Its process output is no longer available. Confirm account/model storage before a paid run.",
+    "resources_created_by_probe": false
+  },
+  "runtime_code_changed": false,
+  "gpu_started_by_check": false,
+  "paid_compute_started_by_check": false,
+  "next_action": "Confirm the intended workspace and model storage, quote and obtain approval for the bounded H100 saved-photo WSP experiment; human review follows candidate measurements."
+}

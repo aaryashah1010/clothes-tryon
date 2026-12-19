@@ -1,0 +1,15 @@
+{
+  "mode": "baseline",
+  "width": 768,
+  "height": 432,
+  "steps": 2,
+  "lr_warmup_steps": 1,
+  "hr_box": [0.25, 0.0, 0.75, 1.0],
+  "feather_tokens": 1,
+  "reference_width": 512,
+  "reference_height": 512,
+  "tiny_vae": true,
+  "upscaler": "vae_roundtrip",
+  "maps_path": null,
+  "seed": 52
+}

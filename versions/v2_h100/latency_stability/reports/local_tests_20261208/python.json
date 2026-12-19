@@ -1,0 +1,11 @@
+{
+  "tests": 87,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 7.86,
+  "external_network": "blocked",
+  "actual_gpu_execution": false,
+  "scope": "Real CPU shared-memory/thread/process tests; torch/FluxRT and Modal RPC doubles; one real SDK synchronizer regression. No live GPU/cloud validation.",
+  "failed_cases": []
+}

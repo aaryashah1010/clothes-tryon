@@ -7,7 +7,6 @@ so nobody else can use your key through it. Each new picture costs one vision ca
 picture twice is answered from memory. Stop it with Ctrl+C.
 """
 import base64
-import hashlib
 import json
 import pathlib
 import sys
@@ -63,7 +62,7 @@ class Handler(BaseHTTPRequestHandler):
             prep_core.check_image(data)
         except prep_core.PrepError as e:
             return self._json(400, {"ok": False, "error": str(e)})
-        fp = hashlib.sha256(data).hexdigest()
+        fp = prep_core.preparation_cache_key(data)
         if fp in CACHE:
             print("cached answer for", fp[:8])
             return self._json(200, {"ok": True, **CACHE[fp], "cached": True})

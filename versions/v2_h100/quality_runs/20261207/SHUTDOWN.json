@@ -1,0 +1,19 @@
+{
+  "verified_at_utc": "2026-12-07T14:38:46.740648+00:00",
+  "workspace": "rahuldeora",
+  "environment": "main",
+  "test_gpu_app": "fynd-tryon-v2-quality-c4d413",
+  "test_gpu_app_id": "ap-oMnvPA5OsS6U9COMYpAd2Z",
+  "remaining_test_gpu_tasks": 0,
+  "remaining_test_gpu_apps": 0,
+  "workspace_active_tasks": [
+    {
+      "id": "ta-01M98F24NK1Y5W21SMDMJQZYXR",
+      "app_id": "ap-U4hq6gLNkNsQ5ZKwmIE4nS",
+      "name": "fynd-tryon-v2-quality-web-c4d413"
+    }
+  ],
+  "active_managed_lease": false,
+  "reason": "user requested pause after phone test",
+  "new_compute_started": false
+}

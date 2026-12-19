@@ -1,0 +1,28 @@
+# HTTPS in front of the try-on server. Browsers only allow the camera over HTTPS.
+# Put this in /etc/nginx/conf.d/fynd-tryon.conf and set your name and certificate files.
+server {
+    listen 443 ssl;
+    server_name tryon.example.internal;
+
+    ssl_certificate     /etc/ssl/tryon/fullchain.pem;
+    ssl_certificate_key /etc/ssl/tryon/privkey.pem;
+
+    client_max_body_size 16m;
+
+    location /ws {
+        access_log off;                     # the address contains the access token
+        proxy_pass http://127.0.0.1:7860;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_buffering off;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:7860;
+        proxy_set_header Host $host;
+    }
+}

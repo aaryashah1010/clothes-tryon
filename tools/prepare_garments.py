@@ -4,7 +4,7 @@ Usage: python tools/prepare_garments.py
 Reads  garments/flat-source/*.jpg
 Writes site/public/garments/*.png and site/src/garments.json
 """
-import json, os, sys
+import hashlib, json, os, shutil, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -139,7 +139,7 @@ for stem, gid, name, cat, colour, backdrop, gender, category, what in jobs:
     sl = guess_sleeves(gid, category, what)
     if sl:
         manifest[-1]["sleeves"] = sl
-    manifest[-1].update(overrides.get(gid, {}))  # hand-tuned shoulder points win over the estimate
+    manifest[-1].update(overrides.get(gid, {}))  # reviewed front state and hand-tuned shoulder points
     entry = manifest[-1]
     xl, xr, ys = entry["shoulderLeft"] * W, entry["shoulderRight"] * W, entry["shoulderY"] * H
     span = xr - xl
@@ -178,6 +178,27 @@ for stem, gid, name, cat, colour, backdrop, gender, category, what in jobs:
             entry["sleeve" + side] = {"angle": round(ang, 4), "split": round(split / W, 4)}
     out.save(os.path.join(OUT, gid + ".png"), optimize=True)
     print(gid, out.size, "shoulderY", round(sh_y / H, 3), "span", round((right - left) / W, 3))
+
+# The separate CPU photo importer stores its accepted entries and source checksums.
+# Preserve them when rebuilding the earlier generated catalog; never key out an
+# already reviewed transparent photo again.
+photo_sources = os.path.join(ROOT, "tools", "catalog_photo_sources.json")
+if os.path.exists(photo_sources):
+    with open(photo_sources, encoding="utf-8") as f:
+        photos = json.load(f)["items"]
+    ids = {entry["id"] for entry in manifest}
+    for photo in photos:
+        entry = photo["garment"]
+        gid = entry["id"]
+        if gid in ids:
+            raise ValueError(f"Duplicate catalog ID: {gid}")
+        source = os.path.join(SRC, gid + ".png")
+        with open(source, "rb") as f:
+            if hashlib.sha256(f.read()).hexdigest() != photo["cutout_sha256"]:
+                raise ValueError(f"Changed reviewed photo: {gid}; review/import it again")
+        shutil.copyfile(source, os.path.join(OUT, gid + ".png"))
+        manifest.append(entry)
+        ids.add(gid)
 
 with open(MANIFEST, "w", encoding="utf-8") as f:
     json.dump(manifest, f, indent=2)

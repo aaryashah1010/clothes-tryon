@@ -1,0 +1,62 @@
+{
+  "gpu_requested": false,
+  "method": "CPU file headers only; no tensors loaded",
+  "components": {
+    "transformer": {
+      "file_count": 1,
+      "on_disk_bytes": 7751109744,
+      "tensor_elements_from_headers": 3875544576,
+      "elements_by_stored_dtype": {
+        "BF16": 3875544576
+      },
+      "theoretical_bf16_weight_mib": 7392.01,
+      "note": "Tensor element count includes stored buffers; not measured CUDA residency or peak memory.",
+      "architecture": {
+        "num_attention_heads": 24,
+        "num_layers": 5,
+        "num_single_layers": 20
+      }
+    },
+    "text_encoder": {
+      "file_count": 2,
+      "on_disk_bytes": 8044981992,
+      "tensor_elements_from_headers": 4022468096,
+      "elements_by_stored_dtype": {
+        "BF16": 4022468096
+      },
+      "theoretical_bf16_weight_mib": 7672.25,
+      "note": "Tensor element count includes stored buffers; not measured CUDA residency or peak memory.",
+      "architecture": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "hidden_size": 2560,
+        "num_hidden_layers": 36,
+        "num_attention_heads": 32,
+        "intermediate_size": 9728,
+        "vocab_size": 151936
+      }
+    },
+    "tiny_vae": {
+      "file_count": 1,
+      "on_disk_bytes": 10723524,
+      "tensor_elements_from_headers": 2677027,
+      "elements_by_stored_dtype": {
+        "F32": 2677027
+      },
+      "theoretical_bf16_weight_mib": 5.11,
+      "note": "Tensor element count includes stored buffers; not measured CUDA residency or peak memory."
+    },
+    "rife": {
+      "file_count": 1,
+      "on_disk_bytes": 12166924,
+      "tensor_elements_from_headers": 3038015,
+      "elements_by_stored_dtype": {
+        "F32": 3038015
+      },
+      "theoretical_bf16_weight_mib": 5.79,
+      "note": "Tensor element count includes stored buffers; not measured CUDA residency or peak memory.",
+      "architecture": {}
+    }
+  }
+}

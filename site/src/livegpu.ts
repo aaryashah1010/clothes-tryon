@@ -1,8 +1,9 @@
 import "./style.css";
 import { BenchSession, GUIDED_PHASES, Recorder, download, stamp } from "./bench";
-import { CATEGORIES, GARMENTS, applyPrepared, cropToBlob, garmentFromFile, garmentUrl, UploadError, type Garment } from "./garments";
+import { CATEGORIES, GARMENTS, applyPrepared, cropToBlob, garmentFromFile, garmentUrl, UploadError, type FrontState, type Garment } from "./garments";
 import { HOLD_MAX_MS, PREPARE_MAX_SIDE, PREPARE_URL, PRESENCE_EVERY_MS } from "./core/config";
 import { fieldsFromInfo } from "./core/prepare";
+import { frontStateFor, isLayered } from "./core/garmentRules";
 import type { Rect } from "./core/crop";
 import { pickCrop } from "./ui/cropper";
 import { PrepareError, prepareGarment } from "./services/prepareApi";
@@ -13,6 +14,9 @@ import { ema, nextJpegQuality } from "./core/rateControl";
 import { MAX_RECONNECTS, closeOutcome } from "./core/connection";
 import { cameraPacket, encodeMessage, parseResultPacket, parseServerMessage, serverSocketUrl } from "./services/protocol";
 import { garmentDataUrl, outfitDataUrl } from "./services/garmentImage";
+import { CameraSession, cameraAccessToken, cameraSessionsEnabled } from "./services/cameraSession";
+import { QueueSession, queuedSessionsEnabled, shouldResumeQueue, type QueueStatus } from "./services/queueSession";
+import { rememberQueueGarment, restoreQueueGarment } from "./services/garmentSession";
 import type { Landmark } from "./pose";
 import { PoseClient } from "./poseClient";
 import type { EncodeReply, EncodeRequest } from "./encodeWorker";
@@ -63,6 +67,13 @@ let ackRttMs = 0;
 let minAckMs = Infinity;
 let reconnects = 0;
 let userStopped = false;
+let cameraSession: CameraSession | null = null;
+let queueSession: QueueSession | null = null;
+let queueClock = 0;
+let queueCameraLease = "";
+let garmentSelectionVersion = 0;
+let cameraGeneration = 0;
+let openingCamera = false;
 const inflight = new Map<number, number>(); // client timestamp -> time sent
 let garment: Garment = GARMENTS.find((g) => g.id === "jacket-puffer-grey") ?? GARMENTS[0]!;
 let ws: WebSocket | null = null;
@@ -97,6 +108,9 @@ const cost = { liveTrack: 0, aiTrack: 0, draw: 0 };
 let viewFrames = 0;
 let viewT = performance.now();
 let viewFps = 0;
+let lastDisplayedAi: ImageBitmap | null = null;
+let displayedAiCount = 0;
+let displayedAiFps = 0;
 const smoother = new PoseSmoother();
 const predictor = new PosePredictor();
 const warper = new Warper();
@@ -122,8 +136,8 @@ encoder.onmessage = (ev: MessageEvent<EncodeReply>) => {
   const { id, buf } = ev.data;
   const ts = encodeTs.get(id);
   encodeTs.delete(id);
-  encoding = false;
   if (ts === undefined) return;
+  encoding = false;
   encodeMs = ema(encodeMs, performance.now() - ts);
   if (!buf || ws?.readyState !== WebSocket.OPEN) return;
   inflight.set(ts, performance.now());
@@ -136,6 +150,7 @@ function wsUrl(): string {
 }
 
 const sentPrompt = new WeakMap<WebSocket, string>();
+let garmentSendVersion = 0;
 
 // ---------- outfit mode: a top and bottoms at the same time ----------
 // Both pictures go into ONE reference image (top above, bottoms below; the size stays 512 x 512 so the compiled
@@ -172,16 +187,19 @@ document.getElementById("btn-prompt-reset")?.addEventListener("click", () => {
 });
 
 async function sendGarment() {
-  if (ws?.readyState !== WebSocket.OPEN) return;
+  const connection = ws;
+  if (connection?.readyState !== WebSocket.OPEN) return;
+  const version = ++garmentSendVersion;
   const both = outfitMode && outfitTop && outfitBottom;
   const text = promptOverride || (both ? outfitPromptFor(outfitTop!, outfitBottom!) : promptFor(garment));
-  if (sentPrompt.get(ws) !== text) {
-    // only when it changed: I don't know whether the server hitches on a new instruction
-    sentPrompt.set(ws, text);
-    ws.send(encodeMessage({ type: "prompt", text }));
-  }
   const image = both ? await outfitDataUrl(outfitTop!, outfitBottom!) : await garmentDataUrl(garment);
-  ws.send(encodeMessage({ type: "garment", image }));
+  if (version !== garmentSendVersion || ws !== connection || connection.readyState !== WebSocket.OPEN) return;
+  if (sentPrompt.get(connection) !== text) {
+    // only when it changed: I don't know whether the server hitches on a new instruction
+    sentPrompt.set(connection, text);
+    connection.send(encodeMessage({ type: "prompt", text }));
+  }
+  connection.send(encodeMessage({ type: "garment", image }));
 }
 
 const garmentListeners: ((g: Garment) => void)[] = [];
@@ -197,6 +215,8 @@ export function onGarmentChange(fn: (g: Garment) => void): void {
 
 function selectGarment(g: Garment) {
   garment = g;
+  garmentSelectionVersion++;
+  if (queuedSessionsEnabled) void rememberQueueGarment(g);
   if (outfitMode) {
     if (g.category === "bottoms") outfitBottom = g;
     else outfitTop = g;
@@ -338,7 +358,7 @@ function renderGrid() {
 
 /**
  * After an upload: a few questions about the garment, because the page cannot read them off a photo. The answers go
- * into the same prompt lines the catalog garments get (sleeves, hood, open front, pattern, trouser length).
+ * into the same prompt lines the catalog garments get (sleeves, hood, front state, pattern, trouser length).
  */
 function renderDescribe() {
   const box = document.getElementById("upload-describe");
@@ -367,6 +387,11 @@ function renderDescribe() {
     return r;
   };
   const isBottom = g.category === "bottoms";
+  const front = frontStateFor(g);
+  const setFront = (state: FrontState) => change(() => {
+    g.frontState = state;
+    g.openFront = state === "open";
+  });
   const rows = [
     row(
       "This is a",
@@ -391,10 +416,17 @@ function renderDescribe() {
         chip("Long", g.sleeves === "long", change(() => { g.sleeves = "long"; })),
       ),
       row(
-        "It has",
+        "Front",
+        chip("As in photo", front === "unknown" || front === "none", setFront("unknown")),
+        chip("Open", front === "open", setFront("open")),
+        chip("Closed", front === "closed", setFront("closed")),
+        chip("Partly open", front === "partial", setFront("partial")),
+      ),
+      row(
+        "Details",
         chip("A hood", !!g.hood, change(() => { g.hood = !g.hood; })),
         chip("A check / stripe", !!g.pattern, change(() => { g.pattern = !g.pattern; })),
-        chip("An open front", !!g.openFront, change(() => { g.openFront = !g.openFront; })),
+        chip("Over a shirt", isLayered(g), change(() => { g.layered = !isLayered(g); })),
       ),
     );
   }
@@ -409,6 +441,7 @@ function renderDescribe() {
 const PREP_FROM_LINK = new URLSearchParams(location.search).get("prep") ?? ""; // read now: share.ts cleans the address bar later
 const PREP_TOKEN_FROM_LINK = new URLSearchParams(location.hash.replace(/^#/, "")).get("prepToken") ?? "";
 function prepareUrl(): string {
+  if (cameraSessionsEnabled) return new URL("/prepare", location.origin).href;
   return PREP_FROM_LINK || PREPARE_URL;
 }
 
@@ -439,7 +472,7 @@ async function prepareInBackground(g: Garment, f: Blob, crop: Rect) {
   if (!url) return;
   try {
     const part = await cropToBlob(f, crop, PREPARE_MAX_SIDE);
-    const r = await prepareGarment(part, { url, token: PREP_TOKEN_FROM_LINK || srvToken.value });
+    const r = await prepareGarment(part, { url, token: cameraSessionsEnabled ? cameraAccessToken() : PREP_TOKEN_FROM_LINK || srvToken.value });
     if (!custom.includes(g)) return; // pushed out of the grid meanwhile
     await applyPrepared(g, r.image, fieldsFromInfo(r.info));
     uploadMsg = `Ready: ${g.name}. Check the answers below.`;
@@ -599,6 +632,7 @@ function sendFrame() {
   encoding = true;
   encodingSince = nowMs;
   const ts = performance.now();
+  const generation = cameraGeneration;
   const id = ++encodeId;
   encodeTs.clear(); // only the newest encode matters
   encodeTs.set(id, ts);
@@ -611,16 +645,39 @@ function sendFrame() {
       ? flippedFrame(sx, sy, sw, sh)
       : createImageBitmap(self, sx, sy, sw, sh, { resizeWidth: outW, resizeHeight: outH })
   )
-    .then((bmp) => encoder.postMessage({ id, bmp, quality: jpegQuality } satisfies EncodeRequest, [bmp]))
+    .then((bmp) => {
+      if (generation !== cameraGeneration) { bmp.close(); return; }
+      encoder.postMessage({ id, bmp, quality: jpegQuality } satisfies EncodeRequest, [bmp]);
+    })
     .catch(() => {
       encoding = false;
     });
 }
 
-async function drawResult(data: ArrayBuffer) {
+let pendingResult: { data: ArrayBuffer; generation: number } | null = null;
+let decodingResult = false;
+
+/** Decode one picture at a time; a slow phone keeps only the newest waiting result. */
+async function offerResult(data: ArrayBuffer) {
+  pendingResult = { data, generation: cameraGeneration };
+  if (decodingResult) return;
+  decodingResult = true;
+  try {
+    while (pendingResult) {
+      const next = pendingResult;
+      pendingResult = null;
+      try { await drawResult(next.data, next.generation); } catch { /* skip an unreadable packet */ }
+    }
+  } finally {
+    decodingResult = false;
+  }
+}
+
+async function drawResult(data: ArrayBuffer, generation: number) {
   const t0 = performance.now();
   const { ts, pose, jpeg } = parseResultPacket(data, serverPose);
   const bmp = await createImageBitmap(new Blob([jpeg], { type: "image/jpeg" }));
+  if (generation !== cameraGeneration || !stream) { bmp.close(); return; }
   if (passesGuards(ts, bmp, pose)) onAiFrame(bmp, pose);
   else bmp.close();
   const now = performance.now();
@@ -815,6 +872,7 @@ function render() {
   }
   const trackNow = cWarp.checked || now - lastPresenceAt >= PRESENCE_EVERY_MS; // presence needs only a few checks a second
   if (trackNow && liveTracker && !liveGrabbing && !liveTracker.busy("live") && self.currentTime !== lastVideoTime) {
+    const generation = cameraGeneration;
     lastVideoTime = self.currentTime;
     lastPresenceAt = now;
     liveGrabbing = true;
@@ -822,8 +880,10 @@ function render() {
     const { sx, sy, sw, sh } = cameraCrop(); // track the crop itself, so points match the view and the AI picture
     createImageBitmap(self, sx, sy, sw, sh, { resizeWidth: LIVE_TRACK_W, resizeHeight: Math.round((LIVE_TRACK_W * sh) / sw) })
       .then((b) => {
+        if (generation !== cameraGeneration) { b.close(); return; }
         liveGrabbing = false;
         liveTracker?.detect("live", b, (lm, ms) => {
+          if (generation !== cameraGeneration) return;
           cost.liveTrack = ema(cost.liveTrack, ms, 0.9);
           logPresence(presenceOf(lm, tCap));
           if (!cWarp.checked) return;
@@ -835,7 +895,7 @@ function render() {
         });
       })
       .catch(() => {
-        liveGrabbing = false;
+        if (generation === cameraGeneration) liveGrabbing = false;
       });
   }
   // the pose arrives ~0.1 s after the camera frame it came from: carry it forward to this moment
@@ -889,10 +949,16 @@ function render() {
     drawAi(latestAi.bmp);
   }
   ctx.restore();
+  if (latestAi && !gateCamera && lastDisplayedAi !== latestAi.bmp) {
+    lastDisplayedAi = latestAi.bmp;
+    displayedAiCount++;
+  }
   warpedShare = warpedShare * 0.95 + (warped ? 0.05 : 0);
   cost.draw = ema(cost.draw, performance.now() - tDraw, 0.9);
   viewFrames++;
   if (now - viewT >= 1000) {
+    displayedAiFps = displayedAiCount * 1000 / (now - viewT);
+    displayedAiCount = 0;
     viewFps = (viewFrames * 1000) / (now - viewT);
     viewFrames = 0;
     viewT = now;
@@ -960,10 +1026,11 @@ function renderStats() {
   const num = (k: string) => (s[k] === undefined || s[k] === null ? "n/a" : String(s[k]));
   stats.innerHTML = "";
   const rows: [string, string][] = [
-    ["Frames shown in browser", `${recvFps.toFixed(1)} /s`],
+    ["AI pictures received and decoded", `${recvFps.toFixed(1)} /s`],
+    ["Different AI pictures drawn", `${displayedAiFps.toFixed(1)} /s`],
     ["Frames held back", `${guardDrops} bare arm/leg · ${presenceDrops} nobody in view`],
     ["Frames sent by GPU server", `${num("out_fps")} /s`],
-    ["Model speed (real frames, estimate)", `${num("base_fps_est")} /s`],
+    [s.generated_fps === undefined ? "Model speed (real frames, estimate)" : "Model speed (generated frames)", `${num(s.generated_fps === undefined ? "base_fps_est" : "generated_fps")} /s`],
     ["Camera frames reaching server", `${num("in_fps")} /s`],
     ["Network round trip", `${Math.round(rttMs)} ms`],
     ["Server: time to load a camera frame", `${num("feed_ms")} ms`],
@@ -1286,24 +1353,139 @@ function fail(text: string) {
   show(ovError, true);
 }
 
+function queueTime(seconds: number): string {
+  const value = Math.max(0, Math.ceil(seconds));
+  return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
+}
+
+function renderQueueStatus(status: QueueStatus) {
+  const waiting = !["live", "connecting", "reconnecting", "offered"].includes(status.state)
+    || (status.state === "offered" && queueCameraLease !== status.lease);
+  if (waiting && (stream || ws || openingCamera)) stopCamera(true);
+  const now = queueSession?.now() ?? Date.now() / 1000;
+  const remaining = Math.max(0, (status.deadline ?? 0) - now);
+  const cameraActive = !!stream && ["live", "connecting", "reconnecting"].includes(status.state);
+  show(ovStart, false);
+  show(ovError, false);
+  if (!cameraActive) show(ovLoading, false);
+  show($("ov-queue"), !cameraActive);
+  const titles: Record<QueueStatus["state"], string> = {
+    closed: "Live demo opens soon", starting: "Joining live try-on", warming: "Preparing live try-on",
+    waiting: "Waiting for your turn", offered: "Your turn", connecting: "Starting your camera",
+    live: stream ? "Live try-on" : "Resume your turn", paused: "Ready when you are", left: "You left the queue",
+    ended: "Demo ended", failed: "Could not connect", duplicate: "Session open in another tab", reconnecting: "Reconnecting",
+  };
+  $("queue-title").textContent = titles[status.state];
+  let message = status.message ?? "";
+  if (status.state === "waiting") message = `You are ${status.position ?? "…"} in the queue. Your camera stays off while you wait.`;
+  if (status.state === "starting" || status.state === "warming") message = "The live demo is preparing. Choose or upload your garment while you wait.";
+  if (status.state === "offered") message = "Start your camera to accept this turn. Your three minutes start with the first AI picture.";
+  if (status.state === "connecting") message = status.message || "Getting your AI picture ready. Your turn timer has not started yet.";
+  if (status.state === "live") message = status.message || (remaining <= 30
+    ? "Your turn ends soon. You will return to the queue if someone is waiting."
+    : "Try other garments and move naturally. Your selected garment stays with you between turns.");
+  if ($("queue-message").textContent !== message) $("queue-message").textContent = message;
+  let detail = "";
+  if (status.state === "offered") detail = `Accept within ${Math.max(0, Math.ceil((status.offerUntil ?? now) - now))} seconds.`;
+  else if (status.state === "live") detail = `${queueTime(remaining)} remaining`;
+  else if (status.state === "waiting" && status.startsAt && now < status.startsAt) {
+    detail = `Demo starts at ${new Date(status.startsAt * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}.`;
+  } else if (status.state === "waiting") {
+    detail = status.waitSeconds == null ? "Preparing the next available slot. Your garment is kept."
+      : `Approximate wait: ${queueTime(status.waitSeconds)}. Camera connection and handoffs can add time.`;
+  }
+  if (status.state === "offered" && status.endsAt && status.endsAt - now < 180) {
+    detail += ` The demo ends in ${queueTime(status.endsAt - now)}; your turn will end then.`;
+  }
+  $("queue-detail").textContent = detail;
+  const canAccept = (status.state === "offered" && (status.offerUntil ?? 0) > now)
+    || (status.state === "live" && remaining > 0 && !stream)
+    || (status.state === "connecting" && !stream && !openingCamera);
+  show($("btn-queue-accept"), canAccept);
+  $("btn-queue-accept").textContent = status.state === "live" ? "Resume camera" : "Start my turn";
+  show($("btn-queue-rejoin"), ["paused", "left", "failed", "duplicate"].includes(status.state));
+  $("btn-queue-leave").textContent = ["ended", "failed", "duplicate"].includes(status.state) ? "Close" : "Leave queue";
+  const clock = $("queue-clock");
+  show(clock, cameraActive && status.state === "live");
+  clock.textContent = `${queueTime(remaining)} left`;
+  clock.classList.toggle("is-warning", remaining <= 30);
+  show($("queue-notice"), true);
+  $("queue-notice").textContent = `${message}${detail ? ` ${detail}` : ""}`;
+  $("live-status").textContent = message;
+}
+
+function joinQueue() {
+  show(ovError, false);
+  if (queueSession) {
+    queueSession.rejoin();
+  } else {
+    queueSession = new QueueSession(renderQueueStatus);
+    queueSession.join();
+  }
+  renderQueueStatus(queueSession.status);
+  clearInterval(queueClock);
+  queueClock = window.setInterval(() => { if (queueSession) renderQueueStatus(queueSession.status); }, 250);
+}
+
+async function startQueuedCamera() {
+  if (!queueSession || openingCamera || stream) return;
+  openingCamera = true;
+  const generation = cameraGeneration;
+  const controller = queueSession;
+  queueCameraLease = controller.status.lease ?? "";
+  try {
+    // getUserMedia is invoked directly from the button gesture, before waiting
+    // for the server's accept acknowledgement (important on mobile browsers).
+    const camera = openCamera();
+    const accepted = controller.accept();
+    const [opened, connection] = await Promise.all([camera, accepted]);
+    if (!opened || generation !== cameraGeneration || queueSession !== controller || userStopped) return;
+    srvUrl.value = connection.url;
+    srvToken.value = connection.token;
+    reconnects = 0;
+    aiShown = false;
+    warmSince = performance.now();
+    jpegQuality = 0.75;
+    ackRttMs = 0;
+    minAckMs = Infinity;
+    connectWs();
+  } catch (error) {
+    if (generation === cameraGeneration && !userStopped) {
+      stop();
+      fail(error instanceof Error ? error.message : "Could not start your camera.");
+    }
+  } finally {
+    if (generation === cameraGeneration) openingCamera = false;
+  }
+}
+
 async function openCamera(): Promise<boolean> {
+  const generation = cameraGeneration;
+  userStopped = false;
   show(ovError, false);
   show(ovLoading, true);
   $("loading-text").textContent = "Starting your camera…";
   try {
-    stream = await navigator.mediaDevices.getUserMedia({
+    const acquired = await navigator.mediaDevices.getUserMedia({
       audio: false,
       video: { facingMode: "user", width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 30 } },
     });
+    if (generation !== cameraGeneration || userStopped) {
+      acquired.getTracks().forEach((track) => track.stop());
+      return false;
+    }
+    stream = acquired;
+    for (const track of stream.getVideoTracks()) track.addEventListener("ended", stop, { once: true });
     self.srcObject = stream;
     await self.play();
+    if (generation !== cameraGeneration || userStopped) return false;
     loadTrackers(false); // the live tracker serves the "is someone in view" check (and the time-warp when it is on)
   } catch (err) {
+    if (generation !== cameraGeneration) return false;
     stop();
     fail(err instanceof DOMException && err.name === "NotAllowedError" ? "Camera access is blocked." : String(err));
     return false;
   }
-  userStopped = false;
   lastVideoTime = -1;
   smoother.reset();
   cancelAnimationFrame(renderId);
@@ -1312,16 +1494,42 @@ async function openCamera(): Promise<boolean> {
 }
 
 async function start() {
+  if (queuedSessionsEnabled) { joinQueue(); return; }
+  if (openingCamera || stream) return;
   if (!srvUrl.value.trim()) {
     fail("Enter the GPU server address and token in the panel first.");
     return;
   }
-  try {
-    localStorage.setItem(STORE, JSON.stringify({ url: srvUrl.value.trim(), token: srvToken.value }));
-  } catch {
-    /* private mode */
+  if (!cameraSessionsEnabled) {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({ url: srvUrl.value.trim(), token: srvToken.value }));
+    } catch {
+      /* private mode */
+    }
   }
-  if (!(await openCamera())) return;
+  openingCamera = true;
+  const generation = cameraGeneration;
+  try {
+    if (!(await openCamera())) return;
+    if (cameraSessionsEnabled) {
+      cameraSession = new CameraSession();
+      const connection = await cameraSession.start(
+        (message) => { $("loading-text").textContent = message; },
+        (message) => { stop(); fail(message); },
+      );
+      if (generation !== cameraGeneration || userStopped) return;
+      srvUrl.value = connection.url;
+      srvToken.value = connection.token;
+    }
+  } catch (error) {
+    if (generation === cameraGeneration && !userStopped) {
+      stop();
+      fail(error instanceof Error ? error.message : "The GPU could not start.");
+    }
+    return;
+  } finally {
+    if (generation === cameraGeneration) openingCamera = false;
+  }
   reconnects = 0;
   aiShown = false;
   warmSince = performance.now();
@@ -1369,11 +1577,13 @@ function connectWs() {
     fail("The server address isn't a valid URL.");
     return;
   }
-  ws = new WebSocket(url);
-  ws.binaryType = "arraybuffer";
-  ws.onmessage = (ev) => {
+  const connection = new WebSocket(url);
+  ws = connection;
+  connection.binaryType = "arraybuffer";
+  connection.onmessage = (ev) => {
+    if (ws !== connection) return; // ignore late messages from an earlier camera session
     if (ev.data instanceof ArrayBuffer) {
-      void drawResult(ev.data);
+      void offerResult(ev.data);
       return;
     }
     const m = parseServerMessage(ev.data as string);
@@ -1412,10 +1622,15 @@ function connectWs() {
       stats.textContent = `Server: ${String(m.message)}`;
     }
   };
-  ws.onclose = (ev) => {
-    if (!ws) return; // we closed it ourselves
+  connection.onclose = (ev) => {
+    if (ws !== connection) return; // stopped, or a later Start already owns the connection
     session?.event("ws_close", { code: ev.code, reason: ev.reason, clean: ev.wasClean });
     inflight.clear();
+    if (queuedSessionsEnabled && ev.code === 4411 && queueSession) {
+      stopCamera(true);
+      renderQueueStatus(queueSession.status);
+      return; // the queue control socket owns expiry/requeue, not reconnectWs
+    }
     const wasLive = ovStart.hidden;
     const outcome = closeOutcome(ev.code, !!wasLive, reconnects, !!stream);
     if (outcome.kind === "reconnect") {
@@ -1438,13 +1653,40 @@ function restartSender() {
   sendTimer = window.setInterval(sendFrame, 1000 / Number(rSend.value));
 }
 
-function stop() {
+function stopCamera(keepQueue = false) {
+  cameraGeneration++;
+  openingCamera = false;
   userStopped = true;
+  queueCameraLease = "";
+  if (!keepQueue) {
+    queueSession?.leave();
+    queueSession = null;
+    clearInterval(queueClock);
+    if (queuedSessionsEnabled) {
+      show($("ov-queue"), false);
+      show($("queue-clock"), false);
+      show($("queue-notice"), false);
+      $("live-status").textContent = "Your camera is off. Join live try-on when you are ready.";
+    }
+  }
+  cameraSession?.stop();
+  cameraSession = null;
+  if (cameraSessionsEnabled) {
+    srvUrl.value = location.origin;
+    srvToken.value = cameraAccessToken();
+  }
   serverPose = false;
+  lastDisplayedAi = null;
+  displayedAiCount = 0;
+  displayedAiFps = 0;
   if (session) void finishSession(); // save whatever was recorded so far
   clearInterval(sendTimer);
   clearInterval(pingTimer);
   clearInterval(fakeTimer);
+  pendingResult = null;
+  encodeTs.clear();
+  inflight.clear();
+  encoding = false;
   cancelAnimationFrame(renderId);
   fakeMode = false;
   fakeQueue.splice(0).forEach((f) => f.bmp.close());
@@ -1467,6 +1709,8 @@ function stop() {
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
   self.srcObject = null;
+  ctx.fillStyle = "#0d0b14";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
   show(ovLoading, false);
   show(ovStart, true);
   show(tools, false);
@@ -1476,24 +1720,49 @@ function stop() {
   setBenchButtons(false);
 }
 
+function stop() { stopCamera(); }
+
 $("btn-start").addEventListener("click", () => void start());
 $("btn-stop").addEventListener("click", stop);
+document.getElementById("btn-queue-accept")?.addEventListener("click", () => void startQueuedCamera());
+document.getElementById("btn-queue-rejoin")?.addEventListener("click", joinQueue);
+document.getElementById("btn-queue-leave")?.addEventListener("click", stop);
+document.getElementById("btn-cancel-camera")?.addEventListener("click", stop);
 $("btn-fake").addEventListener("click", () => void startFake());
 $("btn-error-ok").addEventListener("click", () => show(ovError, false));
 rSend.addEventListener("input", () => {
   $("o-send").textContent = rSend.value;
   if (ws) restartSender();
 });
-window.addEventListener("pagehide", stop);
+window.addEventListener("pagehide", () => {
+  if (queuedSessionsEnabled && queueSession) {
+    stopCamera(true);
+    queueSession.detach(); // preserve queue rank/turn deadline during a refresh
+    clearInterval(queueClock);
+  } else stop();
+});
+window.addEventListener("pageshow", (event) => {
+  if (queuedSessionsEnabled && event.persisted && shouldResumeQueue()) {
+    queueSession = null;
+    joinQueue();
+  }
+});
+window.addEventListener("offline", () => {
+  if (queuedSessionsEnabled) return; // bounded reconnect grace belongs to queueSession
+  if (cameraSessionsEnabled && stream) {
+    stop();
+    fail("Your connection went offline. The GPU will stop automatically. Press Start camera when you are back online.");
+  }
+});
 // A phone hides the page for a moment all the time (camera permission pop-up, notification shade, screen dimming),
 // which used to stop the session at once ("stopped" on phones). Stop only if it stays hidden, never mid-benchmark.
 let hiddenTimer = 0;
 document.addEventListener("visibilitychange", () => {
   clearTimeout(hiddenTimer);
-  if (document.hidden && ws && !session) {
+  if (document.hidden && (ws || cameraSession || queueSession) && (cameraSessionsEnabled || !session)) {
     hiddenTimer = window.setTimeout(() => {
-      if (document.hidden && ws && !session) stop();
-    }, 30_000);
+      if (document.hidden && (ws || cameraSession || queueSession) && (cameraSessionsEnabled || !session)) stop();
+    }, cameraSessionsEnabled ? 10_000 : 30_000);
   }
 });
 
@@ -1503,6 +1772,22 @@ ctx.fillStyle = "#0d0b14";
 ctx.fillRect(0, 0, canvas.width, canvas.height);
 renderGrid();
 setBenchButtons(false);
+if (queuedSessionsEnabled) {
+  const version = garmentSelectionVersion;
+  void restoreQueueGarment().then((saved) => {
+    if (!saved) return;
+    if (garmentSelectionVersion !== version) {
+      if (saved.file.startsWith("blob:")) URL.revokeObjectURL(saved.file);
+      return;
+    }
+    if (saved.id.startsWith("custom-")) {
+      customCount = Math.max(customCount, Number(saved.id.slice(7)) || 0);
+      custom.unshift(saved);
+    }
+    selectGarment(saved);
+  });
+}
+if (queuedSessionsEnabled && shouldResumeQueue()) joinQueue();
 
 window.addEventListener("error", (e) => {
   benchStatus.textContent = `Page error: ${e.message}`;

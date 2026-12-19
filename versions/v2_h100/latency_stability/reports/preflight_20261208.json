@@ -1,0 +1,34 @@
+{
+  "date_ist": "2026-12-08",
+  "checked_utc": "2026-12-08T07:29:03.576447+00:00",
+  "workspace": "rahuldeora",
+  "authentication": "verified using previously supplied private credentials in process environment only",
+  "persistent_profile_saved": false,
+  "model_volume": "exists",
+  "running_tasks": 0,
+  "existing_apps": 6,
+  "prepared_source_and_payload_hashes": "verified",
+  "protected_v1_files": 222,
+  "protected_v2_files": 239,
+  "protected_changed_or_missing": 0,
+  "gpu_started": false,
+  "cloud_deployed": false,
+  "cost_approval": "pending",
+  "proposed_gpu": "H100",
+  "proposed_profile": "latency",
+  "proposed_region": "ap-south",
+  "proposed_minutes_including_startup": 20,
+  "estimated_compute_usd": [
+    2.87,
+    3.25
+  ],
+  "proposed_compute_setup_allowance_usd_before_tax": 6,
+  "storage_network_extra": true,
+  "pricing_sources": [
+    "https://modal.com/pricing",
+    "https://modal.com/docs/guide/region-selection"
+  ],
+  "no_automatic_paid_retry": true,
+  "no_second_gpu": true,
+  "no_ai_api_requests": true
+}

@@ -1,0 +1,29 @@
+{
+  "stage": "cpu_rank_analysis",
+  "fluxrt_revision": "32206e8255b085b9075e05d389781bcbc728d513",
+  "config_fingerprint": "73414199c8fe465b4d5e2858577aa2b500f19a96fdb2adbb49361546d3518650",
+  "transformer_dir": "D:\\Downloads\\ring_virtual_tryon\\clothes_tryon\\versions\\v3_weight_space\\project\\experiments\\weight_space_v3\\artifacts\\test_scratch\\tmp27f38k87\\models\\FLUX.2-klein-4B\\transformer",
+  "files": [
+    {
+      "file": "model.safetensors",
+      "params": 31008,
+      "bytes": 62016
+    }
+  ],
+  "inventory": {
+    "transformer_params": 31008,
+    "transformer_bytes": 62016,
+    "gib": 0.0
+  },
+  "scanned": [],
+  "rejected": [],
+  "accepted": [],
+  "limits": {
+    "max_tensors": 10,
+    "max_elements": 10000000,
+    "max_seconds_total": 120,
+    "max_seconds_per_tensor": 60
+  },
+  "status": "running",
+  "elapsed_s": 0.0
+}

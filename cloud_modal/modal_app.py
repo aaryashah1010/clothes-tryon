@@ -19,6 +19,7 @@ Knobs (environment variables read when you deploy):
     PHOTO_GPU   GPU for the photo server, default L40S
     REGION      Modal region, default ap-south (Mumbai). Narrow regions cost 1.75x, broad ones ("ap") 1.15x
     LIVE_ARGS   extra live_server.py flags, default "--steps 2 --tiny-vae --interp 1"
+    LIVE_IDLE_SECONDS  idle grace period (2-1200); default 1200, trials can use 30
 """
 import os
 import pathlib
@@ -42,6 +43,9 @@ PHOTO_GPU = os.environ.get("PHOTO_GPU", "L40S")
 REGION = os.environ.get("REGION", "ap-south")
 ROUTING = os.environ.get("ROUTING_REGION", "ap-south")  # valid: us-east, us-west, eu-west, ap-south
 LIVE_CPU = (float(os.environ.get("LIVE_CPU", "8")), 16.0)  # cores reserved, cores allowed (billed per core-second)
+LIVE_IDLE_SECONDS = int(os.environ.get("LIVE_IDLE_SECONDS", "1200"))
+if not 2 <= LIVE_IDLE_SECONDS <= 1200:
+    raise ValueError("LIVE_IDLE_SECONDS must be between 2 and 1200.")
 # 768x432 (and the 512 garment reference below) is what makes printed text readable; 576x320 garbles it
 LIVE_ARGS = os.environ.get("LIVE_ARGS", "--steps 2 --tiny-vae --interp 2 --jpeg-quality 78 --send-fps 20 --width 768 --height 432").split()
 # FluxRT's spatial cache (on by default) re-computes only the parts of the picture that moved. On Modal it made
@@ -81,8 +85,36 @@ image = (
     .add_local_file(ROOT / "cloud_modal" / "launch_live.py", "/app/launch_live.py")
     .add_local_file(ROOT / "server" / "tryon_server.py", "/app/tryon_server.py")
     .add_local_file(ROOT / "site" / "public" / "models" / "pose_landmarker_lite.task", "/app/pose_landmarker_lite.task")
-    .add_local_dir(ROOT / "site" / "dist-share", "/app/site")
+    .add_local_dir(
+        ROOT / "site" / "dist-share", "/app/site",
+        # Local convenience pages can contain private viewer settings.
+        ignore=lambda path: path.name.startswith(".") or (path.suffix == ".html" and path.name != "share.html"),
+    )
 )
+
+
+@app.function(
+    image=modal.Image.debian_slim(python_version="3.12"),
+    cpu=0.125, memory=128, region=REGION, timeout=25 * 60,
+    max_containers=1, retries=0,
+)
+def stop_test_at(expected_app_id: str, deadline: float, app_name: str = "fynd-tryon"):
+    """End an explicitly requested test window, even if the operator goes offline."""
+    import time
+
+    remaining = deadline - time.time()
+    if not 0 < remaining <= 20 * 60:
+        raise ValueError("The test deadline must be within the next 20 minutes.")
+    if app_name not in ("fynd-tryon", "fynd-tryon-pt"):
+        raise ValueError("Only the laptop or phone test app can be stopped.")
+    target = modal.App.lookup(app_name, environment_name="main")
+    if target.app_id != expected_app_id:
+        raise ValueError("The test app does not match the scoped stop request.")
+    print(f"B200 test stop timer armed for {app_name} at {deadline:.0f} UTC epoch.", flush=True)
+    while time.time() < deadline:
+        time.sleep(min(15, max(0, deadline - time.time())))
+    print("B200 test window ended; stopping its app and all its containers.", flush=True)
+    target.stop()
 
 
 def link_models() -> None:
@@ -116,7 +148,7 @@ def download():
     secrets=[token],
     timeout=24 * 3600,
     max_containers=1,  # one GPU, one live viewer at a time (the server turns a second viewer away)
-    scaledown_window=20 * 60,  # stay warm 20 min after the last visitor, then stop billing
+    scaledown_window=LIVE_IDLE_SECONDS,  # default 20 min; use a shorter grace period for trials
 )
 @modal.concurrent(max_inputs=100)  # page files, health checks and the live socket share the one container
 @modal.web_server(7860, startup_timeout=30 * 60)  # first start compiles the model: several minutes

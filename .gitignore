@@ -8,6 +8,7 @@
 **/node_modules/
 **/__pycache__/
 **/.venv/
+.venv-deploy/
 **/venv/
 
 site/dist/
@@ -29,3 +30,9 @@ test_videos/
 *.pth
 *.ckpt
 *.onnx
+
+# Download/review pool; accepted photos and provenance are kept separately.
+garments/catalog-expansion/
+
+# Private manager handoff: contains scoped account credentials and private links.
+manager-handoff-private/

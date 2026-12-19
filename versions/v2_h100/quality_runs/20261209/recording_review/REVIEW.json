@@ -1,0 +1,148 @@
+{
+  "reviewed_utc": "2026-12-08T18:42:24.843905+00:00",
+  "source_files": [
+    "D:\\Projects\\ring_virtual_tryon\\fynd-livegpu-benchmark-20261209-000428.json",
+    "D:\\Projects\\ring_virtual_tryon\\fynd-livegpu-20261209-000428.mp4"
+  ],
+  "scope": "Offline recording/benchmark/source inspection only; no runtime changes, deployment, cloud calls or application tests.",
+  "metrics": {
+    "recording_seconds": 44.3,
+    "video_seconds": 44.06262093227792,
+    "video_dimensions": [
+      1536,
+      472
+    ],
+    "model_dimensions": [
+      768,
+      432
+    ],
+    "camera_track_dimensions": [
+      960,
+      540
+    ],
+    "generated_fps_reported_samples": {
+      "mean": 2.92,
+      "median": 2.92,
+      "p95": 3.79
+    },
+    "generated_fps_from_counter_delta": 2.429,
+    "server_delivered_fps_reported_includes_interpolation": {
+      "mean": 4.81,
+      "median": 4.9,
+      "p95": 6.6
+    },
+    "server_input_fps_reported": {
+      "mean": 2.98,
+      "median": 2.9,
+      "p95": 3.9
+    },
+    "result_source_age_ewma_ms_during_recording": {
+      "mean": 1257.16,
+      "median": 1236.0,
+      "p95": 1394.4
+    },
+    "websocket_ping_roundtrip_ms": {
+      "mean": 530.47,
+      "median": 535.0,
+      "p95": 596.0
+    },
+    "camera_ack_roundtrip_ms": {
+      "mean": 593.62,
+      "median": 593.0,
+      "p95": 673.0
+    },
+    "generation_pipeline_ms_reported": {
+      "mean": 145.14,
+      "median": 151.75,
+      "p95": 155.69
+    },
+    "camera_jpeg_quality_fraction": {
+      "mean": 0.72,
+      "median": 0.68,
+      "p95": 0.8
+    },
+    "recording_window_camera_sent_frames": 130,
+    "recording_window_camera_skipped_ticks": 518,
+    "video_lag_estimator": {
+      "lag_ms": 0,
+      "lag_frames": 0,
+      "correlation": 0.28,
+      "correlation_at_zero_lag": 0.28,
+      "composite_frame_ms": 40.2,
+      "frames_used": 579,
+      "reliable": false
+    },
+    "connection_wide_first_draw_latency_ms": {
+      "samples": 228,
+      "p50": 1065,
+      "p95": 1252
+    },
+    "connection_wide_metric_time_bounds_ms": [
+      8975,
+      177516
+    ],
+    "connection_wide_metrics_are_not_reset_at_benchmark_start": true
+  },
+  "visual_findings": [
+    {
+      "interval_seconds": [
+        0,
+        24.3
+      ],
+      "observation": "Checked shirt replaces the printed red shirt; clear pose lag is visible during arm raises and turns. No valid logo/text fidelity comparison in this sequence."
+    },
+    {
+      "interval_seconds": [
+        24.3,
+        35
+      ],
+      "observation": "Indigo slim jeans are selected, but both panels show the original green shorts. Shoulders/head and ankles/feet are cropped. Camera and result panels become near-identical, supporting a raw-camera fallback interpretation."
+    },
+    {
+      "interval_seconds": [
+        35,
+        44.1
+      ],
+      "observation": "The guided benchmark auto-switches tops every3seconds while the camera stays framed on the lower body; this is not a valid top-quality or full-body trouser test."
+    }
+  ],
+  "code_findings": [
+    {
+      "file": "versions/v2_h100/latency_stability/site/src/core/guards.ts",
+      "fact": "presenceOf returns none when neither shoulder has visibility above0.5; this rule applies to all garment categories. Leg visibility checks knees and ankles, but is not a category-specific admission rule."
+    },
+    {
+      "file": "versions/v2_h100/latency_stability/site/src/livegpu.ts",
+      "fact": "passesGuards sets gateCamera when presence is none/close; render then draws the raw camera in the result panel. setGateHint hides updated framing notices while a benchmark session owns the prompt."
+    },
+    {
+      "file": "versions/v2_h100/latency_stability/site/src/core/prompts.ts",
+      "fact": "The bottoms prompt already explicitly requires full-length trousers to reach the ankles."
+    },
+    {
+      "file": "versions/v2_h100/latency_stability/site/src/livegpu.ts",
+      "fact": "V2Metrics.reset runs on WebSocket ready, not startSession; connection-wide percentiles and counters span longer than the44.3second recording. shown_fps counts accepted decoded packets even when a visual guard rejects displaying one."
+    },
+    {
+      "file": "versions/v2_h100/latency_stability/site/src/bench.ts",
+      "fact": "Motion-correlation lag includes whatever is displayed on the result canvas, including raw-camera fallback. This export reports0ms with correlation0.28 and reliable=false."
+    }
+  ],
+  "cause_confidence": {
+    "raw_camera_fallback_in_leg_segment": "Strong visual and code consistency; exact gate reason was not exported, so attribution to shoulder confidence is a supported inference, not a recorded runtime event.",
+    "delay": "Measured source age and WebSocket roundtrips support substantial latency. Low camera input rate, max_inflight2 and acknowledgement delays suggest a transport/client throughput limit in addition to model processing; isolate with an A/B test.",
+    "leg_anatomy_or_pants_fidelity": "Not established from the fallback/cropped segment."
+  },
+  "recommended_order": [
+    "For a retest keep head/shoulders, hips, both knees and both ankles/feet inside the camera frame. Test one pair of trousers for15-20seconds without automatic garment cycling.",
+    "Inside V2, add garment-specific visibility checks and visible status for camera fallback during benchmarks; export gate reason and landmark confidence. Do not remove presence checks blindly.",
+    "Separate fixed-garment performance runs from garment-switch tests. Reset/export recording-specific metrics and exclude raw-camera fallback frames from model latency/quality scoring.",
+    "Compare connection paths with identical inputs/settings; inspect high acknowledgement/roundtrip delay and capture scheduling before buying a faster GPU or increasing in-flight frames.",
+    "If pants still shorten/warp with valid full-body input, evaluate a dedicated lower-body crop/mask workflow and an interpolation A/B. Preserve the top/background and validate against saved matched inputs; this is a proposed experiment, not an implemented fix."
+  ],
+  "accuracy_percentage_available": false,
+  "runtime_modified": false,
+  "paid_work_started": false,
+  "gpu_state_changed_by_this_review": false,
+  "primary_reference": "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker?tab=Web"
+}

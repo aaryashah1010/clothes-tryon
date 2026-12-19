@@ -1,0 +1,110 @@
+{
+  "status": "closed_without_gpu_inference",
+  "checked_at_ist": "2026-11-22T17:49:14.125901+05:30",
+  "implemented": [
+    "CPU-first encoder loading",
+    "guarded prompt encoding with no gradients",
+    "synchronized timing",
+    "model/tokenizer cache identity",
+    "warmup and overall peak reporting",
+    "trial helper packaging and remote configuration guards"
+  ],
+  "passing_checks": {
+    "local": 35,
+    "actual_cloud_cpu_tensor_cache_and_preprocessing": 12,
+    "total_unique": 47
+  },
+  "known_expected_failures": {
+    "count": 2,
+    "scope": "Legacy compatibility when torch.cuda.OutOfMemoryError is absent; current cloud image uses modern torch2.11.0+cu128"
+  },
+  "cloud_cpu_preflight": "passed: cached files present, actual runtime imports and modern OOM class available",
+  "gpu_trial": {
+    "gpu": "L4",
+    "region": "ap-south",
+    "baseline": "allocation timeout; no GPU worker observed",
+    "offload": "queued; smaller-CPU continuation ended on local DNS/heartbeat connection failure",
+    "local_error": "ConnectionError: getaddrinfo failed, Errno11001",
+    "inference_started": false,
+    "generated_images": 0,
+    "generated_fps": null,
+    "gpu_peak_memory_mib": null,
+    "quality_parity_verified": false
+  },
+  "cleanup": {
+    "all_scoped_runs_closed_and_finished": true,
+    "gpu_backlog": 0,
+    "gpu_runners": 0,
+    "gpu_running_inputs": 0,
+    "workspace_container_list": [],
+    "no_restart_authorized": true
+  },
+  "recorded_usage": {
+    "recorded_metered_cost_usd": "0.02006754",
+    "checked_at_utc": "2026-11-22T12:15:26.446008+00:00",
+    "note": "Recorded usage may lag; this is not a final bill, card charge or remaining balance. Tax/network/storage may be separate.",
+    "rows": [
+      {
+        "app_id": "ap-ELUesGV7R5YycnhYVT3ruU",
+        "description": "fynd-tryon-lowgpu-l4-977dd9a464",
+        "cost_usd": "0.01040118",
+        "resources": {
+          "CPU": "0.00758179",
+          "Memory": "0.00281939"
+        }
+      },
+      {
+        "app_id": "ap-jY7xnZZA111MaBkm4Mzpos",
+        "description": "fynd-tryon-lowgpu-l4-977dd9a464",
+        "cost_usd": "0.00413708",
+        "resources": {
+          "CPU": "0.00259087",
+          "Memory": "0.00154620"
+        }
+      },
+      {
+        "app_id": "ap-kumUHeo8LkoYQWWu7LdMYW",
+        "description": "fynd-tryon-lowgpu-metadata-977dd9a464",
+        "cost_usd": "0.00006254",
+        "resources": {
+          "CPU": "0.00005086",
+          "Memory": "0.00001168"
+        }
+      },
+      {
+        "app_id": "ap-swjgmvo1aGTnFAw6dxt5Z9",
+        "description": "fynd-tryon-lowgpu-l4-977dd9a464",
+        "cost_usd": "0.00074679",
+        "resources": {
+          "CPU": "0.00044544",
+          "Memory": "0.00030135"
+        }
+      },
+      {
+        "app_id": "ap-yD8I6pHKzts9txFfLVYCVf",
+        "description": "fynd-tryon-lowgpu-l4-977dd9a464",
+        "cost_usd": "0.00471995",
+        "resources": {
+          "CPU": "0.00303508",
+          "Memory": "0.00168486"
+        }
+      }
+    ]
+  },
+  "next_required_work": [
+    "Actually allocate a GPU in a new approved window",
+    "Run identical-input baseline/offload photo comparison",
+    "Only then validate live webcam performance"
+  ],
+  "evidence_files": [
+    "results.json",
+    "trial-wiring-checks.log",
+    "cpu-preprocess-cache-checks.json",
+    "cached-model-metadata.json",
+    "baseline-final-control.json",
+    "final-cleanup.json",
+    "billing-final-recorded.json",
+    "output-presence.json",
+    "offload-cpu2-continuation.log"
+  ]
+}

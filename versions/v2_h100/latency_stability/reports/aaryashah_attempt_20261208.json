@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-12-08T17:38:15.992876+00:00",
+  "revision": "v2-h100-latency-r4",
+  "workspace": "aaryashah",
+  "app_name": "fynd-tryon-v2-latency-661e60d1",
+  "user_selected_account": true,
+  "screenshot_credit_amount_usd": 30,
+  "same_total_compute_setup_allowance_usd_before_tax_across_manager_and_personal": 6,
+  "automatic_deadline": 1796751756.9167578,
+  "outcome": "User cancelled Modal to prepare a Runpod Pod test",
+  "software_image_built": true,
+  "endpoint_deployed": true,
+  "allocation_observations": 63,
+  "maximum_observed_h100_containers": 0,
+  "model_inference_executed": false,
+  "generated_frames": 0,
+  "phone_test_completed": false,
+  "shutdown": {
+    "scoped_apps": 0,
+    "scoped_tasks": 0,
+    "checked_utc": "2026-12-08T17:36:14.715257+00:00",
+    "reason": "User requested stopping Modal and preparing a Runpod connection",
+    "workspace": "aaryashah",
+    "gpu_app": "fynd-tryon-v2-latency-661e60d1",
+    "workspace_tasks_remaining": 0
+  },
+  "protected_payloads": {
+    "v1_normal_b200": {
+      "files": 222,
+      "changed_or_missing": []
+    },
+    "v2_h100": {
+      "files": 239,
+      "changed_or_missing": []
+    }
+  },
+  "runpod_key_present_in_checked_locations": false,
+  "runpod_pod_started": false,
+  "paid_runpod_work_approved": false,
+  "next": "User saves Runpod API key locally; then read-only balance/inventory/India availability and precise cost quote before paid work"
+}

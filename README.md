@@ -1,4 +1,22 @@
-# Clothes try-on: prototype plan
+# Clothes try-on: scheduled queue experiment
+
+Updated November 18, 2026. The new B200 prototype targets two active webcam users,
+three minutes per turn, and a FIFO waiting queue. It includes catalog/upload
+preparation, a waiting screen, countdown, automatic requeue and garment
+persistence. It is **built locally but not deployed or validated on a GPU**;
+the existing manager deployments still use the original single-viewer server.
+
+See [PRODUCTION_PLAN.md](PRODUCTION_PLAN.md) for the current implementation,
+operator deploy/start/stop commands and limitations. GPU/gateway failure currently
+ends the whole demo window; durable queue recovery is future work. Follow
+`CLAUDE.md` for cost approval before deployment or a paid B200 run.
+
+---
+
+# Historical prototype plan (October 28)
+
+The notes below are retained as history. Current state is in `CONTEXT.md` and the
+current queue experiment section of `PRODUCTION_PLAN.md`.
 
 Research date: 28 October 2026. Status: planning and evaluation preparation. No GPU rented, dependencies installed, model weights downloaded, training performed, or working try-on application built yet.
 

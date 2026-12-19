@@ -1,0 +1,9 @@
+{
+  "_comment": "V3-owned copy of the tested V2 H100 offload baseline. Used by BOTH paired modes. Inherited lower_gpu/experiment.json is NOT used because its default is gpu_resident.",
+  "text_encoder_offload": "cpu_offload_cached",
+  "prompt_cache_dir": "artifacts/v3_prompt_cache",
+  "int8_transformer": false,
+  "report_memory_every_s": 5.0,
+  "gpu_label": "unspecified",
+  "gpu_memory_gib_hint": 0
+}

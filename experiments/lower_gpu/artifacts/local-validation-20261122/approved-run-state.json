@@ -1,0 +1,165 @@
+{
+  "status": "closed_without_gpu_inference",
+  "approval_date": "2026-11-22",
+  "approved_allowance_usd_before_tax": 3,
+  "region": "ap-south",
+  "gpu": "L4",
+  "max_minutes_per_run": 20,
+  "max_total_minutes": 40,
+  "one_gpu_at_a_time": true,
+  "no_gpu_or_region_fallback": true,
+  "gpu_requested": true,
+  "profile": "texel",
+  "app_name": "fynd-tryon-lowgpu-l4-977dd9a464",
+  "source_bundle": "D:\\Downloads\\ring_virtual_tryon\\.local_runs\\l4-comparison-20261122-977dd9a464\\clothes_tryon",
+  "source_sha256": {
+    "experiments/lower_gpu/bench_runner.py": "3423b6f422776bf860a2c0428204249500a36ecfd42c2bc5008768ea0b377f26",
+    "experiments/lower_gpu/config.py": "3401869747a2c87e9990887a076928496c1e13a5b51363898b599b6c85bd4517",
+    "experiments/lower_gpu/launch_experiment.py": "8429330039efe871786299c6b94ccc6ed20f5dd22dea01ea349da089a2d2f170",
+    "experiments/lower_gpu/manage.py": "d66316f4bc844d05292d187f0e0c736d718181b320f415db8e4e5dd8ecbf4b7f",
+    "experiments/lower_gpu/offload.py": "c30d90943dfe41ea053f0fbb4ad876c1a5a153c673d872b59a17959d71c78844",
+    "experiments/lower_gpu/prompt_cache.py": "83b041a80330a53c17680e92a8f2b50cede19cc52c5cbce9fe894c71dfae708e",
+    "experiments/lower_gpu/runtime.py": "290e06234386f6591f08a8e2612eeb76b4780ceca7af650effb80690ed651b89",
+    "experiments/lower_gpu/test_config.py": "21857bc931ff72ff1f2bdbda841d25a312083a3fddc83e329d6a51aa5a1aa244",
+    "experiments/lower_gpu/__init__.py": "d4f20370782f1988519a2e58f24c86d8e8134d99d0b8d1fc39b4d49a3c87c992",
+    "experiments/lower_gpu/experiment.json": "6711c1d866ecac1f2592ec7b7011505b774a3484c37a82cc1f39e765fd93fe2b",
+    "cloud_modal/lower_gpu_trial.py": "2ad50324657baa54153eefb15b0b1e1c0970211a64dbcb249fc6479e19f93aab",
+    "cloud_modal/mpeg_trial_core.py": "a9f65f9db7d8ec5cb746f0cd95820d354657bb94897be9ee7c2dd22c4097bb18",
+    "site/public/garments/tee-doodle-yellow.png": "0d8914419015ade1167868ab4a7629f6b28cfb991305f5715318f19e2137dd58",
+    "site/public/garments/blazer-sage.png": "9b324ad1dfcab86c49eebe00b9b1ce93e496eed8104210fb38d62db8a139f1e1",
+    "people/cropped/person1_plaid_shirt.png": "5a3a943ca226e8ccb21cc5144299ad34fe29e09c07fead58afdbde2d5d1a851c",
+    "people/cropped/img1.png": "7149bba3d064138c43886d0a3dc94a1c0bafb2e661dbd17178c283904302c776"
+  },
+  "baseline_config": "D:\\Downloads\\ring_virtual_tryon\\clothes_tryon\\experiments\\lower_gpu\\artifacts\\local-validation-20261122\\l4-baseline.review.json",
+  "offload_config": "D:\\Downloads\\ring_virtual_tryon\\clothes_tryon\\experiments\\lower_gpu\\artifacts\\local-validation-20261122\\l4-offload.review.json",
+  "baseline_run_id": "c4794971dae848acba3fc7e0950823e9",
+  "offload_run_id": "7cebbfaeedb14aa081c44d8ab0170f10",
+  "runs": [
+    {
+      "mode": "gpu_resident",
+      "run_id": "c4794971dae848acba3fc7e0950823e9",
+      "app_id": "ap-ELUesGV7R5YycnhYVT3ruU",
+      "status": "allocation_timeout_stopped",
+      "gpu_allocated": false,
+      "frames_generated": 0,
+      "cleanup_verified": true,
+      "gpu_backlog": 0,
+      "gpu_runners": 0
+    },
+    {
+      "mode": "cpu_offload",
+      "run_id": "b54059fb02af48dc8cba7fef0b868874",
+      "app_id": "ap-hXtoKU5fw0wH0stRV4CTpK",
+      "status": "ended_local_dns_error_while_queued",
+      "gpu_allocation_observed": false,
+      "frames_generated": 0,
+      "cleanup_verified": true,
+      "gpu_backlog": 0,
+      "gpu_runners": 0
+    }
+  ],
+  "prepared_at_epoch": 1795347172.7420962,
+  "preflight_apps": [
+    {
+      "app_id": "ap-RYr6XwiIE7ncmA00oh1tw3",
+      "status": "stopped_after_import_error",
+      "gpu_requested": false
+    },
+    {
+      "app_id": "ap-swjgmvo1aGTnFAw6dxt5Z9",
+      "status": "completed_cpu_imports_and_cache_ok",
+      "gpu_requested": false
+    }
+  ],
+  "operator_fixes": [
+    "Use running:compare, an accepted shared-helper phase",
+    "Run actual CPU imports and require torch.cuda.OutOfMemoryError before GPU submission",
+    "Mount mpeg_trial_core.py in both compute and timer images",
+    "Export approved app/GPU settings into compute and timer images",
+    "Check actual CPU worker settings and controller arguments before GPU submission"
+  ],
+  "cpu_preflight_passed": true,
+  "actual_dependency_versions": {
+    "torch": "2.11.0+cu128",
+    "diffusers": "0.43.0",
+    "transformers": "5.23.0"
+  },
+  "overall_stop_deadline": 1795349739.067765,
+  "baseline_stop_deadline": 1795348539.067765,
+  "baseline_started_local_epoch": 1795347339.067765,
+  "baseline_attempts": [
+    {
+      "app_id": "ap-jY7xnZZA111MaBkm4Mzpos",
+      "run_id": "c4794971dae848acba3fc7e0950823e9",
+      "status": "stopped_after_remote_default_settings_detected",
+      "allocation_confirmed": false
+    }
+  ],
+  "active_app_id": null,
+  "active_cli_session": null,
+  "last_known_phase": "gpu_requested",
+  "last_known_gpu_label": "L4",
+  "cpu_model_inventory": {
+    "transformer": {
+      "tensor_elements": 3875544576,
+      "bf16_weight_mib": 7392.01
+    },
+    "text_encoder": {
+      "tensor_elements": 4022468096,
+      "bf16_weight_mib": 7672.25
+    },
+    "tiny_vae": {
+      "tensor_elements": 2677027,
+      "bf16_weight_mib": 5.11
+    },
+    "rife": {
+      "tensor_elements": 3038015,
+      "bf16_weight_mib": 5.79
+    }
+  },
+  "cpu_model_inventory_note": "CPU header inventory, not measured GPU residency or peak.",
+  "current_local_checks_passed": 35,
+  "offload_stop_deadline": 1795349739.067765,
+  "active_gpu_function_id": null,
+  "active_run_id": null,
+  "actual_cpu_cache_checks": {
+    "tests_run": 8,
+    "failures": 0,
+    "errors": 0,
+    "torch_version": "2.11.0+cu128",
+    "models_loaded": false,
+    "gpu_requested": false
+  },
+  "all_checks_passed_total": 47,
+  "additional_cpu_apps": [
+    "ap-kumUHeo8LkoYQWWu7LdMYW",
+    "ap-xMtGnKM4zri69nyfCtwGPi"
+  ],
+  "offload_attempts": [
+    {
+      "app_id": "ap-yD8I6pHKzts9txFfLVYCVf",
+      "run_id": "7cebbfaeedb14aa081c44d8ab0170f10",
+      "status": "cancelled_unallocated_to_reduce_cpu_reservation",
+      "cpu_min": 4,
+      "gpu_allocated": false
+    }
+  ],
+  "offload_continuation_run_id": "b54059fb02af48dc8cba7fef0b868874",
+  "requested_cpu_min": 2,
+  "requested_cpu_max": 16,
+  "placement_change_note": "CPU reservation reduced 4 to 2; max CPU 16, RAM 24-48 GiB, model settings, L4, Mumbai and absolute final deadline unchanged.",
+  "finished_at_ist": "2026-11-22T17:49:14.125901+05:30",
+  "gpu_running": false,
+  "gpu_allocation_observed": false,
+  "gpu_inference_started": false,
+  "active_call_id": null,
+  "cleanup_verified": true,
+  "new_paid_approval_required": true,
+  "actual_cpu_cache_preprocessing_checks": {
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0
+  },
+  "recorded_metered_cost_usd": "0.02006754",
+  "billing_is_final": false
+}

@@ -1,0 +1,12 @@
+{
+  "checked_at_epoch": 1795349598.3850355,
+  "phase": {
+    "phase": "allocation_timeout",
+    "at": 1795349559.742023
+  },
+  "backlog": 0,
+  "runners": 0,
+  "running_inputs": 0,
+  "closed": true,
+  "finished": true
+}

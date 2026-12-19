@@ -1,0 +1,9 @@
+{
+  "_execution_status": "prepared_not_run",
+  "text_encoder_offload": "cpu_offload",
+  "prompt_cache_dir": null,
+  "int8_transformer": false,
+  "report_memory_every_s": 5,
+  "gpu_label": "L4",
+  "gpu_memory_gib_hint": 24
+}

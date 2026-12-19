@@ -1,0 +1,225 @@
+{
+  "document_date": "2026-11-27",
+  "document_revision": "1.1",
+  "version_mapping": {
+    "V1": "normal B200",
+    "V2": "H100",
+    "V3": "weight experiments"
+  },
+  "version_folders": [
+    "versions/v1_normal_b200",
+    "versions/v2_h100",
+    "versions/v3_weight_space"
+  ],
+  "b200_saved_photo_date_ist": "2026-11-25/2026-11-26",
+  "h100_phone_test_date_ist": "2026-11-26",
+  "b200_saved_photo": {
+    "metrics": {
+      "gpu_resident": {
+        "generated_fps_median": 13.09,
+        "steady_allocated_mib": 15147,
+        "overall_max_allocated_mib": 15699,
+        "overall_max_reserved_mib": 16048,
+        "prompt_switch_ms": [
+          37.9,
+          34.0,
+          32.5
+        ],
+        "fluxrt_revision": "32206e8255b085b9075e05d389781bcbc728d513"
+      },
+      "cpu_offload": {
+        "generated_fps_median": 13.17,
+        "steady_allocated_mib": 7421,
+        "overall_max_allocated_mib": 15404,
+        "overall_max_reserved_mib": 15464,
+        "prompt_switch_ms": [
+          3358.7,
+          3246.5,
+          3086.2
+        ],
+        "fluxrt_revision": "32206e8255b085b9075e05d389781bcbc728d513"
+      },
+      "cpu_offload_cached": {
+        "generated_fps_median": 13.27,
+        "steady_allocated_mib": 7421,
+        "overall_max_allocated_mib": 15404,
+        "overall_max_reserved_mib": 15464,
+        "prompt_switch_ms": [
+          344.0,
+          3553.9,
+          3649.1
+        ],
+        "fluxrt_revision": "32206e8255b085b9075e05d389781bcbc728d513"
+      }
+    },
+    "steady_state_saving_gib": 7.544921875,
+    "overall_peak_allocated_saving_mib": 295,
+    "comparison_count": 8,
+    "pixel_identical_count": 0
+  },
+  "optimized_live_comparison": {
+    "comparison": {
+      "B200": {
+        "actual_gpu": "NVIDIA B200",
+        "live_mode": "cpu_offload_cached",
+        "webcam_only": false,
+        "server_args": {
+          "width": 768,
+          "height": 432,
+          "steps": 2,
+          "interp": 2,
+          "tiny_vae": true,
+          "int8": false,
+          "send_fps": 20.0,
+          "jpeg_quality": 92
+        },
+        "probe": {
+          "received_fps": 17.28,
+          "server_output_fps_p50": 13.5,
+          "frame_timestamp_age_ms_p50": 3018.83,
+          "frame_timestamp_age_ms_p95": 7605.8,
+          "ack_round_trip_ms_p50": 622.98,
+          "peak_sampled_gpu_memory_mb": 9058.0
+        },
+        "engine_log": {
+          "base_fps_samples": 21272,
+          "base_fps_median": 9.14,
+          "last_60_base_fps_median": 9.22,
+          "traceback_count": 0,
+          "cuda_oom_count": 0
+        },
+        "prompt_cache": {
+          "events": {
+            "load_models_begin": 1,
+            "offloaded_load_done": 1,
+            "load_models_end": 1,
+            "after_text_encoder_offload": 1,
+            "prompt_encode": 7,
+            "prompt_cache_hit": 3,
+            "prompt_cache_miss": 4,
+            "prompt_cache_save_ok": 4
+          },
+          "miss_to_save_seconds": [
+            5.833,
+            3.185,
+            2.991,
+            2.739
+          ],
+          "subsequent_miss_to_save_seconds": [
+            3.185,
+            2.991,
+            2.739
+          ]
+        },
+        "runtime_peak_allocated_mib": 15407,
+        "saved_photo_png_count": 12,
+        "shutdown_exception": "InputCancellation"
+      },
+      "H100": {
+        "actual_gpu": "NVIDIA H100 80GB HBM3",
+        "live_mode": "cpu_offload_cached",
+        "webcam_only": true,
+        "server_args": {
+          "width": 768,
+          "height": 432,
+          "steps": 2,
+          "interp": 2,
+          "tiny_vae": true,
+          "int8": false,
+          "send_fps": 20.0,
+          "jpeg_quality": 92
+        },
+        "probe": {
+          "received_fps": 19.25,
+          "server_output_fps_p50": 19.6,
+          "frame_timestamp_age_ms_p50": 108.72,
+          "frame_timestamp_age_ms_p95": 211.83,
+          "ack_round_trip_ms_p50": 38.61,
+          "peak_sampled_gpu_memory_mb": 8923.0
+        },
+        "engine_log": {
+          "base_fps_samples": 2699,
+          "base_fps_median": 6.54,
+          "last_60_base_fps_median": 6.6,
+          "traceback_count": 0,
+          "cuda_oom_count": 0
+        },
+        "prompt_cache": {
+          "events": {
+            "load_models_begin": 1,
+            "offloaded_load_done": 1,
+            "load_models_end": 1,
+            "after_text_encoder_offload": 1,
+            "prompt_cache_miss": 5,
+            "prompt_encode": 9,
+            "prompt_cache_save_ok": 5,
+            "prompt_cache_hit": 4
+          },
+          "miss_to_save_seconds": [
+            6.93,
+            4.259,
+            3.762,
+            3.44,
+            3.021
+          ],
+          "subsequent_miss_to_save_seconds": [
+            4.259,
+            3.762,
+            3.44,
+            3.021
+          ]
+        },
+        "runtime_peak_allocated_mib": 15430,
+        "saved_photo_png_count": 0,
+        "shutdown_exception": "InputCancellation"
+      }
+    },
+    "same_server_settings": true,
+    "same_source": {
+      "experiments/lower_gpu/runtime.py": true,
+      "experiments/lower_gpu/prompt_cache.py": true,
+      "server/live_server.py": true
+    },
+    "phone_feedback": {
+      "B200": "Looked correct and reasonably smooth",
+      "H100": "Looks good, slight delay, quality a bit less (user report)"
+    },
+    "h100_camera_frames_saved": false,
+    "paired_gpu_image_comparison_available": false,
+    "gpu_off": true,
+    "limitations": [
+      "Live engine samples used different garments, inputs and durations; not a matched hardware benchmark.",
+      "Received FPS includes interpolation. Probe network numbers are from the laptop, not the phone.",
+      "Frame timestamp age is not measured phone motion-to-photon latency.",
+      "No H100 camera frames, saved-photo outputs, screenshot or recording are available.",
+      "Saved B200 examples are photo-fixture outputs, not paired H100/B200 phone frames.",
+      "Identical configuration does not establish identical visual outputs on different hardware."
+    ]
+  },
+  "observed_live_runtime": {
+    "B200": {
+      "torch": "2.11.0+cu128",
+      "python": "3.12.16",
+      "steps": 2,
+      "resolution": {
+        "height": 432,
+        "width": 768
+      },
+      "interpolation_factor": 4,
+      "compile_models": true
+    },
+    "H100": {
+      "torch": "2.11.0+cu128",
+      "python": "3.12.16",
+      "steps": 2,
+      "resolution": {
+        "height": 432,
+        "width": 768
+      },
+      "interpolation_factor": 4,
+      "compile_models": true
+    }
+  },
+  "version_labels_are_git_tags": false,
+  "new_gpu_or_model_execution_for_document": false
+}

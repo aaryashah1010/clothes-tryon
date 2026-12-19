@@ -1,0 +1,18 @@
+[Unit]
+Description=Fynd Studio live try-on (H100)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Change User and the /opt/fynd-tryon paths if you installed elsewhere.
+User=tryon
+WorkingDirectory=/opt/fynd-tryon
+EnvironmentFile=/etc/fynd-tryon.env
+ExecStart=/opt/fynd-tryon/runtime/venv/bin/python /opt/fynd-tryon/serve.py
+Restart=on-failure
+RestartSec=10
+KillMode=control-group
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

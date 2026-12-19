@@ -1,0 +1,1 @@
+JSON report written to D:/Projects/ring_virtual_tryon/clothes_tryon/versions/v2_h100/latency_stability/reports/local_tests_20261207/frontend.json

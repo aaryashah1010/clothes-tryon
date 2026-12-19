@@ -1,0 +1,46 @@
+{
+  "date_ist": "2026-12-08",
+  "python": {
+    "tests": 87,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 7.86,
+    "external_network": "blocked",
+    "actual_gpu_execution": false,
+    "scope": "Real CPU shared-memory/thread/process tests; torch/FluxRT and Modal RPC doubles; one real SDK synchronizer regression. No live GPU/cloud validation.",
+    "failed_cases": []
+  },
+  "frontend": {
+    "tests": 72,
+    "passed": 72,
+    "failed": 0
+  },
+  "python_ast_files": 17,
+  "typescript_typecheck": "passed",
+  "vite_production_build": "passed",
+  "vite_modules": 34,
+  "protected_payloads": {
+    "v1_normal_b200": {
+      "files": 222,
+      "changed_or_missing": []
+    },
+    "v2_h100": {
+      "files": 239,
+      "changed_or_missing": []
+    }
+  },
+  "prepared_payload_files": 233,
+  "prepared_source_and_payload_hashes": "verified",
+  "credential_pattern_scan_files_flagged": 0,
+  "automated_tests_run": true,
+  "gpu_execution": false,
+  "cloud_deployment": false,
+  "cloud_calls": 0,
+  "paid_api_requests": false,
+  "limits": [
+    "Torch/FluxRT and Modal RPCs are explicit test doubles. One local regression uses the real SDK synchronizer; no live GPU/cloud execution.",
+    "No browser automation, camera, WebSocket/ASGI integration, real MediaPipe pose inference or live network.",
+    "No measured H100 speed, image quality, B200 parity or two-user capability."
+  ]
+}

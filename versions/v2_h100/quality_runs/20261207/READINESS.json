@@ -1,0 +1,50 @@
+{
+  "date_ist": "2026-12-07",
+  "paid_work_started": false,
+  "v2_integrity": {
+    "files": 239,
+    "changed": [],
+    "missing": []
+  },
+  "account": {
+    "workspace": "rahuldeora",
+    "active_containers": [],
+    "live_apps": [
+      {
+        "id": "ap-2sdI3qXVFSAWAWZa44MOvW",
+        "name": "fynd-tryon-manager-watchdog",
+        "state": 3
+      },
+      {
+        "id": "ap-SwBJtLpoTaAoDB5sFNrE1i",
+        "name": "fynd-tryon-manager-portal",
+        "state": 3
+      },
+      {
+        "id": "ap-5ZhOJoxzS3QO5uBP7Hk0rY",
+        "name": "fynd-tryon-gci-watchdog",
+        "state": 3
+      },
+      {
+        "id": "ap-9EJtV843oETvI92YeND6Nc",
+        "name": "fynd-tryon-gci-portal",
+        "state": 3
+      }
+    ]
+  },
+  "models_inventory": {
+    "RIFE-safetensors": {
+      "repository": "TensorForger/RIFE-safetensors",
+      "file_count": 27
+    },
+    "FLUX.2-klein-4B": {
+      "repository": "black-forest-labs/FLUX.2-klein-4B",
+      "file_count": 78
+    },
+    "taef2": {
+      "repository": "madebyollin/taef2",
+      "file_count": 12
+    }
+  },
+  "model_readiness_verified": true
+}

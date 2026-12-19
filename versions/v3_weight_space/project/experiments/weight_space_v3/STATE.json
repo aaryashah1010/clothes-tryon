@@ -1,0 +1,229 @@
+{
+  "updated": "2026-12-03",
+  "status": "WSP width experiment remains unrun on real GPU weights. User rejected the long first run; a separate 20-minute H100 development-photo feasibility stage is implemented and locally verified. Manager account authenticated, zero active containers observed, no base model volume. Short paid setup/run awaiting fresh cost approval.",
+  "default_mode": "baseline_v2",
+  "weights_changed": false,
+  "real_flux_validated": false,
+  "quality_validated": false,
+  "wsp_edit": "low_rank_svd on single_transformer_blocks.*.attn.to_qkv_mlp_proj; Stage-1 CPU analysis produces immutable derivative; Stage-2 runner/live launcher apply it BEFORE compile",
+  "local_tests": {
+    "venv_v3_cpu_torch": {
+      "ran": 81,
+      "passed": 69,
+      "skipped": 12,
+      "note": "81 pre-existing + 41 new depth tests; pre-existing results unchanged (69 pass, 12 SDK skips)"
+    },
+    "venv_deploy_modal_1_6_3": {
+      "modules": [
+        "test_v3_launch",
+        "test_v3_real_adapter",
+        "test_depth_prune"
+      ],
+      "ran": 81,
+      "passed": 70,
+      "skipped": 11
+    },
+    "venv_v3_depth": {
+      "ran": 41,
+      "passed": 41,
+      "skipped": 0
+    }
+  },
+  "synthetic_only": false,
+  "stages": {
+    "stage1_cpu_analysis": "Completed: rejected_no_defensible_edit;20 scanned,0 accepted",
+    "stage2_gpu_pair": "Gated off: Stage1 produced no candidate; do not run for this hypothesis",
+    "stage3_webcam": "Gated off for this rejected candidate"
+  },
+  "quant_audit": {
+    "fp8_e4m3": "unsupported_at_pinned_revision",
+    "nvfp4": "unsupported_at_pinned_revision",
+    "int8_quanto": "supported_but_not_recommended"
+  },
+  "gpu_run_requested": false,
+  "paid_approval_received": true,
+  "launch": {
+    "operator_interpreter": "clothes_tryon/.venv-deploy/Scripts/python.exe (modal 1.6.3; adapter runs CLI via sys.executable -m modal)",
+    "test_interpreter": "versions/v3_weight_space/.venv-v3 (cpu torch)",
+    "stage1_image": "debian_slim py3.12 + numpy only",
+    "stage2_image": "V2 recipe as data: cu128 torch + FluxRT pinned",
+    "results_mount": "/results/v3 (V3_RESULTS_ROOT)",
+    "fake_api_tested": true,
+    "real_modal_api_executed": "CPU image/source packaging, App.run, spawn, analysis, result commits/download and exact-ID cleanup verified; subsequent workspace containers[]",
+    "cli_env_flag": "only on app list/stop, container list, volume ls/list; never on profile/environment commands",
+    "workspace_verification": "modal profile list --json (authenticated workspace) + modal environment list --json; credential env override refused",
+    "startup_marker": "runs/<run_id>/_started committed before step 1; runs/<run_id>/_finished.json committed at end; host polls Volume.listdir",
+    "cleanup_scope": "recorded app_id (app stop <id>, container list --app-id <id>); ids persisted in operator_state/<run_id>.json",
+    "models_mount": "with_mount_options(read_only=True)",
+    "gpu_image_pip": "parse_pip_spec -> pip_install(index_url=...)",
+    "real_adapter_tested_offline": true,
+    "source_packaging": "include_source=False; explicit copy with portable runtime-artifact exclusion"
+  },
+  "last_cloud_attempt": {
+    "run_id": "s1-20261130-3b654858",
+    "app_id": "ap-GqPK9pLFHlvtFcBWTe2weN",
+    "function_call_id": "fc-01M8MEPXXA989YBYNTFTNWASN8",
+    "outcome": "rejected_no_defensible_edit",
+    "analysis_function_spawned": true,
+    "real_weights_analyzed": true,
+    "gpu_requested": false,
+    "elapsed_s": 287.5,
+    "cleanup_verified": true,
+    "workspace_containers": []
+  },
+  "paid_approval_active": false,
+  "paid_retry_approved": false,
+  "approval_scope": "No paid run is approved. Long 100-minute proposal declined as too long. Short proposed scope: CPU model/setup allowance $3, then one Mumbai H100 feasibility session with 1200-second limit, no checkpoint build, final benchmark, webcam, automatic extension/retry or second GPU. Current nominal GPU compute $2.76, operator allowance $4.37; allow $8 total before tax for setup and preview overhead, storage/network extra. Fresh approval required.",
+  "previous_cloud_attempts": [
+    {
+      "run_id": "s1-20261129-e2cd1321",
+      "app_id": "ap-Slf9lFNi95QSq9IEbUrUMg",
+      "outcome": "source_packaging_failed_before_analysis",
+      "analysis_function_spawned": false,
+      "real_weights_analyzed": false,
+      "gpu_requested": false,
+      "cleanup": {
+        "app_stop": "already stopped; finished2026-11-29 04:30:15 IST",
+        "workspace_containers": [],
+        "verified": true
+      }
+    }
+  ],
+  "real_weight_analysis_completed": true,
+  "latest_result_summary": "reports/STAGE1_20261130.html",
+  "last_run_id": "s1-20261130-3b654858",
+  "experiments": {
+    "exp1_low_rank_svd": {
+      "state": "rejected_no_defensible_edit",
+      "evidence": "reports/STAGE1_20261130.html; 20/20 fused projections rejected",
+      "files_preserved": true
+    },
+    "exp2_depth_prune_single_blocks": {
+      "experiment_id": "v3-depth-prune-single-blocks",
+      "state": "implemented_locally_tested_not_run",
+      "doc": "versions/v3_weight_space/DEPTH_EXPERIMENT.md",
+      "edit": "delete whole single_transformer_blocks entries; write a smaller safetensors + reduced num_single_layers in config.json; blocks 0 and 19 protected; hard cap 40%",
+      "selection": "leave-one-out generated-image delta on 4 calibration pairs, screened against the baseline's own measured seed-variation band; staircase k in 2..7",
+      "validation": "6 held-out pairs, never used for selection",
+      "weights_changed": false,
+      "real_flux_validated": false,
+      "quality_validated": false,
+      "arithmetic": {
+        "params_per_single_block": 122683648,
+        "blocks": 20,
+        "reduction_per_block": 0.03166,
+        "k5": 0.1583,
+        "k6": 0.1899,
+        "k7": 0.2216
+      },
+      "compatibility_checked": "pinned FluxRT transformer_flux2.py: single blocks are pure residual, stack length from len(ModuleList) and config num_single_layers, shared modulation/RoPE, block_id only used by the disabled spatial cache",
+      "local_tests": {
+        "module": "test_depth_prune",
+        "ran": 41,
+        "passed": 41,
+        "skipped": 0
+      },
+      "gpu_stage": "stage3_depth_h100",
+      "gpu_run_requested": false,
+      "paid_approval_received": false,
+      "review_fixes_20261130": [
+        "report requires --decision and refuses without a seed band or with a mismatched decision",
+        "baseline bench measures the seed band on the validation pairs",
+        "measure stops with below_storage_target / storage_not_verifiable (exit 3) before build; build re-checks",
+        "low-rank rejection argument corrected (unmeasured, deferred)",
+        "fixture split limits documented: unseen garment combinations on seen subjects"
+      ],
+      "tests_20261130": {
+        "module": "test_depth_prune",
+        "ran": 46,
+        "passed": 46
+      },
+      "selected": false
+    },
+    "exp3_wsp_mlp_width": {
+      "experiment_id": "v3-wsp-mlp-width",
+      "state": "selected_implemented_locally_tested_not_run",
+      "doc": "versions/v3_weight_space/WSP_EXPERIMENT.md",
+      "hypothesis": "uniform removal of the lowest-contribution SwiGLU channels from all 30 MLPs (hidden <= 7104, >= 15% transformer params) stays within the pre-registered seed-band fractions on development and final pairs",
+      "programmer": "this Claude session through wsp_host; no paid LLM API",
+      "protocol": "observe -> layer_error probes (<=24) -> image evaluations (<=10, structural apply + verified restore) -> freeze (screened, >= target) or reject; pause <= 1200 s; session <= 3000 s",
+      "fixtures": "wsp_fixtures.json: 7 development pairs (persons A,C,D) / 8 final pairs (B,E unseen; D unseen photo), disjoint garments; all male",
+      "gpu_stage": "stage4_wsp_width_h100",
+      "proposal": {
+        "gpu": "H100",
+        "region": "ap-south",
+        "deadline_s": 6000,
+        "allocation_timeout_s": 900,
+        "estimate_usd_full_deadline": 13.81,
+        "approval_gate_usd": 19.84,
+        "automatic_retry": false,
+        "selected_for_next_run": false
+      },
+      "tests_20261130": {
+        "module": "test_wsp_width",
+        "ran": 29,
+        "passed": 29,
+        "env": ".venv-v3-flux (py3.13, torch 2.15 CPU, diffusers 0.43.0)"
+      },
+      "weights_changed": false,
+      "real_weights_observed": false,
+      "compressed_checkpoint_built": false,
+      "quality_validated": false,
+      "gpu_run_requested": false,
+      "paid_approval_received": false,
+      "preview_proposal": {
+        "stage": "stage4_wsp_preview_h100",
+        "workspace": "rahuldeora",
+        "gpu": "H100",
+        "region": "ap-south",
+        "deadline_s": 1200,
+        "allocation_timeout_s": 300,
+        "session_s": 600,
+        "estimate_usd_full_deadline": 2.76,
+        "gpu_approval_gate_usd": 4.37,
+        "cpu_setup_allowance_usd": 3,
+        "total_allowance_usd": 8,
+        "automatic_retry": false,
+        "approved": false,
+        "run": false,
+        "checkpoint_build": false,
+        "final_split_benchmark": false
+      }
+    }
+  },
+  "local_tests_all_v3_20261130": {
+    ".venv-v3": "156 run OK, 20 skipped",
+    ".venv-v3-flux": "156 run OK, 12 skipped",
+    ".venv-deploy": "156 run OK, 30 skipped",
+    "v1_v2_manifests": "unchanged"
+  },
+  "smaller_validated_model_exists": false,
+  "local_tests_20261203": {
+    "cpu": {
+      "run": 157,
+      "passed": 145,
+      "skipped": 12,
+      "seconds": 25.411
+    },
+    "modal_adapter_mocked": {
+      "run": 40,
+      "passed": 40,
+      "skipped": 0,
+      "seconds": 15.325
+    },
+    "frozen_payloads": {
+      "v1_normal_b200": {
+        "files": 222,
+        "changed": 0
+      },
+      "v2_h100": {
+        "files": 239,
+        "changed": 0
+      }
+    },
+    "logs": [
+      "reports/PREVIEW_REGRESSION_20261203_cpu.log",
+      "reports/PREVIEW_REGRESSION_20261203_sdk.log"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-12-08T17:00:02.097475+00:00",
+  "app_name": "fynd-tryon-v2-latency-75a6dc6e",
+  "gpu_requested": false,
+  "purpose": "Validate real SDK-loop cleanup stops this CPU-only target app and verifies no scoped tasks",
+  "deadline": 1796749329.7811928,
+  "guard_shutdown_verified": true,
+  "lease": {
+    "app_name": "fynd-tryon-v2-latency-75a6dc6e",
+    "deadline": 1796749329.7811928,
+    "armed": false,
+    "armed_at": 1796749256.4734974,
+    "stop_requested": true,
+    "stopped_at": 1796749394.2653217,
+    "remaining_gpu_tasks": [],
+    "remaining_apps": [],
+    "shutdown_verified": true,
+    "cleanup_error_type": null
+  },
+  "completed_utc": "2026-12-08T17:03:13.282402+00:00",
+  "cleanup": {
+    "scoped_apps": 0,
+    "scoped_tasks": 0,
+    "checked_utc": "2026-12-08T17:03:22.438614+00:00"
+  },
+  "finished_utc": "2026-12-08T17:03:22.438649+00:00",
+  "revision": "v2-h100-latency-r4",
+  "scope": "Real CPU-only Modal target app and current cloud_watch.py; no GPU/model inference in this check",
+  "model_quality_validated": false,
+  "live_fps_validated": false
+}

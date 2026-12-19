@@ -1,0 +1,18 @@
+# Local runtime output and credentials must not enter a version release.
+**/.runtime/
+**/.local_runs/
+**/artifacts/
+**/benchmarks/
+**/results/
+**/people/
+**/.venv*/
+**/node_modules/
+**/private_access.json
+**/*PRIVATE_LINK*
+**/PHONE_QR*
+**/OPEN_TEST.html
+**/OPEN_DEMO.html
+
+# Recorded build and tracking-model assets are local, like the legacy project.
+**/project/site/dist-share/
+**/project/site/public/models/

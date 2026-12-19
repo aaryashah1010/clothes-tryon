@@ -1,0 +1,101 @@
+id,key,gender,category,name,colour,sleeves,front_state,layered,hood,pattern,length,crop_top,status
+m2-tee-sage-basic,01-002,men,tshirts,Sage Everyday Crew,Sage,short,none,false,false,false,,0,imported
+m2-tee-steel-blue,01-010,men,tshirts,Steel Blue Crew,Steel Blue,short,none,false,false,false,,0,imported
+m2-tee-green-emblem,01-041,men,tshirts,Grey Green Emblem Tee,Grey & Green,short,none,false,false,true,,0,imported
+m2-tee-heather-grey,01-020,men,tshirts,Heather Grey Crew,Grey,short,none,false,false,false,,0,imported
+m2-tee-bicycle-cream,01-024,men,tshirts,Cream Bicycle Graphic Tee,Cream,short,none,false,false,true,,0,imported
+m2-tee-pale-blue,01-048,men,tshirts,Pale Blue Everyday Tee,Pale Blue,short,none,false,false,false,,0,imported
+m2-tee-charcoal-fleck,01-062,men,tshirts,Charcoal Fleck Crew,Charcoal,short,none,false,false,false,,0,imported
+m2-tee-royal-blood,01-042,men,tshirts,Black Royal Blood Tee,Black,short,none,false,false,true,,0,imported
+m2-tee-grey-stripe,01-058,men,tshirts,Grey Fine Stripe Tee,Grey & Black,short,none,false,false,true,,0,imported
+m2-tee-taupe-crew,01-069,men,tshirts,Taupe Everyday Tee,Taupe,short,none,false,false,false,,0,imported
+w2-tee-white-leaf,01-046,women,tshirts,White Leaf Print Tee,White,short,none,false,false,true,,0,imported
+w2-tee-black-flared,01-017,women,tshirts,Black Flared Tee,Black,short,none,false,false,false,,0,imported
+w2-tee-flamingo,01-016,women,tshirts,White Flamingo Tee,White & Pink,short,none,false,false,true,,0,imported
+w2-tee-pastel-swirl,01-032,women,tshirts,Pastel Swirl Tee,Pastel Blue,short,none,false,false,true,,0,imported
+w2-tee-mint-cat,01-055,women,tshirts,Mint Cat Graphic Tee,Mint,short,none,false,false,true,,0,imported
+w2-tee-blue-stars,01-038,women,tshirts,Blue Star Print Tee,Blue,short,none,false,false,true,,0,imported
+m2-polo-slate,02-001,men,polos,Slate Pique Polo,Slate,short,partial,false,false,false,,0,imported
+m2-polo-royal,02-004,men,polos,Royal Blue Polo,Royal Blue,short,partial,false,false,false,,0,imported
+m2-polo-stone,02-016,men,polos,Stone Everyday Polo,Stone,short,partial,false,false,false,,0,imported
+m2-polo-red-stripe,02-020,men,polos,Red Contrast Stripe Polo,Black & Red,short,partial,false,false,true,,0,imported
+m2-polo-charcoal,02-028,men,polos,Charcoal Contrast Collar Polo,Charcoal,short,partial,false,false,false,,0,imported
+m2-polo-pale-yellow,02-038,men,polos,Pale Yellow Polo,Yellow,short,partial,false,false,false,,0,imported
+w2-polo-blush,02-006,women,polos,Blush Cap Sleeve Polo,Blush,short,partial,false,false,false,,0,imported
+w2-polo-pink,02-008,women,polos,Pink Fitted Polo,Pink,short,partial,false,false,false,,0,imported
+w2-polo-pearl-grey,02-014,women,polos,Pearl Grey Polo,Pearl Grey,short,partial,false,false,false,,0,imported
+w2-polo-white,02-015,women,polos,White Cap Sleeve Polo,White,short,partial,false,false,false,,0,imported
+w2-polo-navy-stripe,02-023,women,polos,Navy Narrow Stripe Polo,Navy & White,short,partial,false,false,true,,0,imported
+w2-polo-white-collar,02-024,women,polos,White Collar Charcoal Polo,Charcoal & White,short,partial,false,false,false,,0,imported
+w2-polo-lilac,02-030,women,polos,Lilac Cotton Polo,Lilac,short,partial,false,false,false,,0,imported
+w2-polo-teal,02-034,women,polos,Teal Cap Sleeve Polo,Teal,short,partial,false,false,false,,0,imported
+m2-shirt-blue-gingham,03-001,men,shirts,Blue Gingham Short Sleeve Shirt,Blue & White,short,closed,false,false,true,,0,imported
+m2-shirt-black-check,03-004,men,shirts,Black White Check Shirt,Black & White,long,closed,false,false,true,,0,imported
+m2-shirt-red-check,03-009,men,shirts,Red Buffalo Check Shirt,Red & Black,long,closed,false,false,true,,0,imported
+m2-shirt-turquoise,03-018,men,shirts,Turquoise Long Sleeve Shirt,Turquoise,long,closed,false,false,false,,0,imported
+m2-shirt-sand-stripe,03-019,men,shirts,Sand Stripe Shirt,Sand & White,long,closed,false,false,true,,0,imported
+m2-shirt-green-check,03-023,men,shirts,Blue Green Check Shirt,Blue & Green,long,closed,false,false,true,,0,imported
+m2-shirt-chambray,03-054,men,shirts,Chambray Long Sleeve Shirt,Denim Blue,long,closed,false,false,false,,0,imported
+m2-shirt-cobalt,03-061,men,shirts,Cobalt Poplin Shirt,Cobalt,long,closed,false,false,false,,0,imported
+w2-shirt-garden-floral,04-001,women,shirts,Garden Floral Blouse,Coral & Blue,long,none,false,false,true,,0,imported
+w2-shirt-palm,04-008,women,shirts,Black Palm Print Shirt,Black & Cream,short,closed,false,false,true,,0,imported
+w2-shirt-ivory-vneck,04-012,women,shirts,Ivory V-Neck Blouse,Ivory,short,none,false,false,false,,0,imported
+w2-shirt-navy-abstract,04-015,women,shirts,Navy Abstract Blouse,Navy,long,none,false,false,true,,0,imported
+w2-shirt-ruffle-white,04-020,women,shirts,White Ruffle Sleeve Blouse,White,long,none,false,false,false,,0,imported
+w2-shirt-ivory-sleeveless,04-022,women,shirts,Ivory Sleeveless Tunic,Ivory,none,partial,false,false,false,,0,imported
+w2-shirt-berry-check,03-010,women,shirts,Berry Micro Check Shirt,Berry & White,long,closed,false,false,true,,0,imported
+w2-shirt-plum,03-029,women,shirts,Plum Tailored Shirt,Plum,long,closed,false,false,false,,0,imported
+m2-formal-navy-gold,05-015,men,formal,Navy Gold Button Blazer,Navy,long,closed,true,false,false,,0,imported
+m2-formal-white-microdot,03-049,men,formal,White Microdot Formal Shirt,White,long,closed,false,false,true,,0,imported
+m2-formal-white-poplin,03-032,men,formal,White Poplin Formal Shirt,White,long,closed,false,false,false,,0,imported
+m2-formal-fine-stripe,03-065,men,formal,Fine Stripe Formal Shirt,Grey & White,long,closed,false,false,true,,0,imported
+m2-formal-rose-olive-stripe,03-055,men,formal,Rose Olive Stripe Formal Shirt,Rose & Olive,long,closed,false,false,true,,0,imported
+m2-formal-windowpane,05-035,men,formal,Grey Windowpane Blazer,Grey,long,closed,true,false,true,,0,imported
+m2-formal-sage-shirt,03-024,men,formal,Light Sage Formal Shirt,Light Sage,long,closed,false,false,false,,0,imported
+m2-formal-navy-double,05-060,men,formal,Navy Double Breasted Blazer,Navy,long,closed,true,false,false,,0,imported
+w2-formal-ivory-lapel,05-044,women,formal,Ivory Lapel Blazer,Ivory,long,closed,true,false,false,,0,imported
+w2-formal-black-floral-tunic,04-017,women,formal,Black Cream Floral Tunic,Black & Cream,none,partial,false,false,true,,0,imported
+w2-formal-black-microdot,04-021,women,formal,Black Microdot Formal Blouse,Black,long,closed,false,false,true,,0.14,imported
+w2-formal-white-vneck,04-003,women,formal,White V-Neck Formal Blouse,White,short,none,false,false,false,,0.22,imported
+w2-formal-ivory-pleat,04-009,women,formal,Ivory Pleat Blouse,Ivory,short,none,false,false,false,,0,imported
+w2-formal-black-ditsy,04-018,women,formal,Black Ditsy Formal Blouse,Black,long,none,false,false,true,,0,imported
+w2-formal-cream-longline,03-052,women,formal,Cream Collar Longline Shirt,Cream,none,closed,false,false,false,,0,imported
+w2-formal-ivory-pocket,05-042,women,formal,Ivory Patch Pocket Blazer,Ivory,long,closed,true,false,false,,0,imported
+m2-sweat-navy-cyan-hoodie,07-025,men,sweats,Navy Cyan Graphic Hoodie,Navy,long,none,false,true,true,,0,imported
+m2-sweat-sage-hoodie,07-013,men,sweats,Sage Pullover Hoodie,Sage,long,none,false,true,false,,0,imported
+m2-sweat-coral-zip,07-024,men,sweats,Coral Zip Hoodie,Coral,long,closed,false,true,false,,0,imported
+m2-sweat-burgundy-rollneck,08-017,men,sweats,Burgundy Roll Neck Knit,Burgundy,long,none,false,false,false,,0,imported
+m2-sweat-white-zip,07-034,men,sweats,White Zip Hoodie,White,long,closed,false,true,false,,0,imported
+m2-sweat-purple-hoodie,07-036,men,sweats,Purple Pullover Hoodie,Purple,long,none,false,true,false,,0,imported
+m2-sweat-navy-stripe-zip,08-031,men,sweats,Navy Stripe Zip Knit,Navy & Grey,long,closed,false,false,true,,0,imported
+w2-sweat-pink-hoodie,07-011,women,sweats,Pale Pink Pullover Hoodie,Pale Pink,long,none,false,true,false,,0,imported
+w2-sweat-mint-hoodie,07-014,women,sweats,Mint Pullover Hoodie,Mint,long,none,false,true,false,,0,imported
+w2-sweat-grey-check-hoodie,07-023,women,sweats,Grey Check Hoodie,Grey & White,long,none,false,true,true,,0,imported
+w2-sweat-pink-rib,08-007,women,sweats,Pink Rib Knit Sweater,Pink,long,none,false,false,false,,0,imported
+w2-sweat-black-cardigan,08-023,women,sweats,Black Button Cardigan,Black,long,partial,true,false,false,,0,imported
+m2-jacket-slate-zip,06-002,men,jackets,Slate Zip Jacket,Slate,long,closed,true,false,false,,0,imported
+m2-jacket-black-puffer,06-007,men,jackets,Black Hooded Puffer,Black,long,closed,true,true,false,,0,imported
+m2-jacket-brown-shell,06-012,men,jackets,Brown Hooded Shell,Brown,long,closed,true,true,false,,0,imported
+m2-jacket-brown-trucker,05-048,men,jackets,Brown Trucker Jacket,Brown,long,closed,true,false,false,,0,imported
+m2-jacket-black-quilt-bomber,06-062,men,jackets,Black Quilted Bomber,Black,long,closed,true,false,false,,0,imported
+m2-jacket-blue-hood,06-050,men,jackets,Blue Hooded Windbreaker,Blue,long,closed,true,true,false,,0,imported
+w2-jacket-colour-shell,06-001,women,jackets,Colour Ribbon Shell,Multicolour,long,closed,true,false,true,,0,imported
+w2-jacket-black-fitted,06-004,women,jackets,Black Fitted Zip Jacket,Black,long,open,true,false,false,,0,imported
+w2-jacket-orange-vest,06-049,women,jackets,Orange Hooded Puffer Vest,Orange,none,partial,true,true,false,,0,imported
+w2-jacket-olive-long-puffer,06-052,women,jackets,Olive Hooded Long Puffer,Olive,long,partial,true,true,false,,0,imported
+w2-jacket-rose-puffer,06-019,women,jackets,Rose Long Puffer,Rose,long,closed,true,false,false,,0,imported
+w2-jacket-plum-vest,06-021,women,jackets,Plum Puffer Vest,Plum,none,closed,true,false,false,,0,imported
+w2-jacket-ivory-denim,05-001,women,jackets,Ivory Denim Jacket,Ivory,long,closed,true,false,false,,0,imported
+w2-jacket-olive-hood,06-051,women,jackets,Olive Contrast Hood Jacket,Olive,long,closed,true,true,false,,0,imported
+w2-jacket-grey-coat,05-050,women,jackets,Grey Double Breasted Coat,Grey,long,closed,true,false,false,,0,imported
+w2-jacket-black-biker,06-048,women,jackets,Black Quilted Biker Jacket,Black,long,closed,true,false,false,,0,imported
+m2-bottom-indigo-slim,09-004,men,bottoms,Indigo Slim Jeans,Indigo,,closed,false,false,false,full,0,imported
+m2-bottom-mustard-chino,09-015,men,bottoms,Mustard Chinos,Mustard,,closed,false,false,false,full,0,imported
+m2-bottom-mid-blue,09-024,men,bottoms,Mid Blue Straight Jeans,Blue,,closed,false,false,false,full,0,imported
+m2-bottom-grey-jogger,09-025,men,bottoms,Grey Straight Sweatpants,Grey,,none,false,false,false,full,0,imported
+m2-bottom-dark-straight,09-026,men,bottoms,Dark Straight Jeans,Dark Blue,,closed,false,false,false,full,0,imported
+w2-bottom-charcoal-crop,09-006,women,bottoms,Charcoal Cropped Trousers,Charcoal,,closed,false,false,false,midi,0,imported
+w2-bottom-mint-slim,09-010,women,bottoms,Mint Slim Trousers,Mint,,closed,false,false,false,full,0.06,imported
+w2-bottom-brown-check,09-019,women,bottoms,Brown Check Trousers,Brown,,none,false,false,true,full,0,imported
+w2-bottom-navy-flare,09-021,women,bottoms,Navy Flared Jeans,Navy,,closed,false,false,false,full,0,imported
+w2-bottom-indigo-crop,09-044,women,bottoms,Indigo Cropped Jeans,Indigo,,closed,false,false,false,midi,0,imported

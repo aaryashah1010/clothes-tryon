@@ -1,0 +1,68 @@
+{
+  "review_date": "2026-11-22",
+  "status": "local_checks_completed_real_gpu_validation_pending",
+  "passed_checks": {
+    "existing_config_tests": 8,
+    "helper_and_report_checks": 10,
+    "modern_torch_mock_recovery_checks": 6,
+    "warmup_overall_report_checks": 3,
+    "total": 35,
+    "postapproval_trial_wiring_regressions": 8
+  },
+  "known_expected_failures": {
+    "count": 2,
+    "scope": "Legacy branch when torch.cuda.OutOfMemoryError is absent",
+    "detail": "oom_classes defaults to (RuntimeError,), which catches unrelated RuntimeErrors before the message-filtering branch."
+  },
+  "actual_model_quality_tested": false,
+  "actual_gpu_memory_measured": false,
+  "actual_fps_measured": false,
+  "actual_cuda_transfer_tested": false,
+  "tensor_cache_roundtrip_tested": false,
+  "modal_requests_made": false,
+  "gpu_requests_made": false,
+  "paid_api_calls_made": false,
+  "inspected_fixes": [
+    "CPU-first loading",
+    "encoder transfer inside OOM handling",
+    "no-gradient encoding",
+    "synchronized prompt timing",
+    "updated report reader",
+    "warmup and overall peaks",
+    "CPU restore failure aborts operation"
+  ],
+  "remaining_limits": [
+    "Real pipeline, device transfers, quality, FPS and VRAM require GPU validation.",
+    "Legacy exception branch has two known failures; require modern torch for the current trial.",
+    "Headroom from allocator counters is not full-device free memory.",
+    "CPU fallback numerical parity and actual tensor-cache roundtrip are unverified."
+  ],
+  "source_sha256": {
+    "experiments/lower_gpu/__init__.py": "d4f20370782f1988519a2e58f24c86d8e8134d99d0b8d1fc39b4d49a3c87c992",
+    "experiments/lower_gpu/bench_runner.py": "3423b6f422776bf860a2c0428204249500a36ecfd42c2bc5008768ea0b377f26",
+    "experiments/lower_gpu/config.py": "3401869747a2c87e9990887a076928496c1e13a5b51363898b599b6c85bd4517",
+    "experiments/lower_gpu/launch_experiment.py": "8429330039efe871786299c6b94ccc6ed20f5dd22dea01ea349da089a2d2f170",
+    "experiments/lower_gpu/manage.py": "d66316f4bc844d05292d187f0e0c736d718181b320f415db8e4e5dd8ecbf4b7f",
+    "experiments/lower_gpu/offload.py": "c30d90943dfe41ea053f0fbb4ad876c1a5a153c673d872b59a17959d71c78844",
+    "experiments/lower_gpu/prompt_cache.py": "83b041a80330a53c17680e92a8f2b50cede19cc52c5cbce9fe894c71dfae708e",
+    "experiments/lower_gpu/runtime.py": "290e06234386f6591f08a8e2612eeb76b4780ceca7af650effb80690ed651b89",
+    "experiments/lower_gpu/test_config.py": "21857bc931ff72ff1f2bdbda841d25a312083a3fddc83e329d6a51aa5a1aa244",
+    "cloud_modal/lower_gpu_trial.py": "161269a7b50dad5b48033572e3652f9af48e47e8beb15b67887ab16a2514c4c0"
+  },
+  "outputs": {
+    "config_tests": "test_cpu_offload_cached_requires_cache_dir (experiments.lower_gpu.test_config.ConfigTests) ... ok\r\ntest_default_is_baseline (experiments.lower_gpu.test_config.ConfigTests) ... ok\r\ntest_describe_mentions_quanto_warning_only_when_int8_set (experiments.lower_gpu.test_config.ConfigTests) ... ok\r\ntest_fingerprint_stable_but_mode_sensitive (experiments.lower_gpu.test_config.ConfigTests) ... ok\r\ntest_read_rejects_unknown_key (experiments.lower_gpu.test_config.ConfigTests) ... ok\r\ntest_report_memory_every_s_range (experiments.lower_gpu.test_config.ConfigTests) ... ok\r\ntest_supported_modes_listed (experiments.lower_gpu.test_config.ConfigTests) ... ok\r\ntest_unknown_offload_mode_refused (experiments.lower_gpu.test_config.ConfigTests) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.707s\r\n\r\nOK\r\n",
+    "config_describe": "{\r\n  \"config_path\": \"D:\\\\Downloads\\\\ring_virtual_tryon\\\\clothes_tryon\\\\experiments\\\\lower_gpu\\\\experiment.json\",\r\n  \"identity\": {\r\n    \"artifact_version\": 1,\r\n    \"fluxrt_revision\": \"32206e8255b085b9075e05d389781bcbc728d513\",\r\n    \"text_encoder_offload\": \"gpu_resident\",\r\n    \"prompt_cache_dir\": null,\r\n    \"int8_transformer\": false,\r\n    \"report_memory_every_s\": 5.0,\r\n    \"gpu_label\": \"unspecified\",\r\n    \"gpu_memory_gib_hint\": 0\r\n  },\r\n  \"fingerprint\": \"b56a94e7366a3c9d53a32b790d611eca6ea0622622597b702cdcd82bfa52fe20\",\r\n  \"expected_behaviour\": [\r\n    \"Text encoder: resident on CUDA (baseline FluxRT behaviour).\"\r\n  ],\r\n  \"gpu_run_requested\": false\r\n}\r\n",
+    "helper_checks": "test_cache_key_changes_for_encoder (__main__.LocalReviewChecks) ... ok\r\ntest_cache_key_changes_for_encoding_settings (__main__.LocalReviewChecks) ... ok\r\ntest_cache_key_changes_for_revision (__main__.LocalReviewChecks) ... ok\r\ntest_cache_key_is_stable (__main__.LocalReviewChecks) ... ok\r\ntest_experiment_and_driver_parse_without_importing_gpu_code (__main__.LocalReviewChecks) ... ok\r\ntest_model_identity_changes_for_tokenizer_and_weights (__main__.LocalReviewChecks) ... ok\r\ntest_report_accepts_single_benchmark_file (__main__.LocalReviewChecks) ... ok\r\ntest_report_combines_nested_benchmark_and_summary (__main__.LocalReviewChecks) ... ok\r\ntest_report_missing_fields_are_not_invented (__main__.LocalReviewChecks) ... ok\r\ntest_report_rejects_directory_without_results (__main__.LocalReviewChecks) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 10 tests in 0.719s\r\n\r\nOK\r\nGPU/cloud/model libraries imported: []\r\nAll numeric benchmark values above were mock report fixtures, not GPU measurements.\r\n",
+    "initial_legacy_interface_probe": "test_failed_cpu_restore_must_fail_the_operation (__main__.RecoveryLogicChecks) ... ok\r\ntest_non_oom_cuda_error_must_not_use_cpu_fallback (__main__.RecoveryLogicChecks) ... FAIL\r\ntest_other_runtime_error_is_preserved (__main__.RecoveryLogicChecks) ... FAIL\r\ntest_transfer_out_of_memory_uses_cpu_fallback (__main__.RecoveryLogicChecks) ... ok\r\n\r\n======================================================================\r\nFAIL: test_non_oom_cuda_error_must_not_use_cpu_fallback (__main__.RecoveryLogicChecks)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"<stdin>\", line 61, in test_non_oom_cuda_error_must_not_use_cpu_fallback\r\nAssertionError: RuntimeError not raised\r\n\r\n======================================================================\r\nFAIL: test_other_runtime_error_is_preserved (__main__.RecoveryLogicChecks)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"<stdin>\", line 53, in test_other_runtime_error_is_preserved\r\nAssertionError: RuntimeError not raised\r\n\r\n----------------------------------------------------------------------\r\nRan 4 tests in 0.012s\r\n\r\nFAILED (failures=2)\r\nMOCK RECOVERY SUMMARY: 4 run, 2 passed, 2 failed, 0 errors\r\nNo real torch, model, GPU or cloud service was loaded. Failures test the two previously reported code issues.\r\n",
+    "latest_modern_and_legacy_checks": "test_cpu_restore_failure_stops_oom_fallback (__main__.UpdatedLocalChecks) ... ok\r\ntest_cpu_restore_failure_stops_successful_encode (__main__.UpdatedLocalChecks) ... ok\r\ntest_known_legacy_without_oom_class_preserves_non_oom_cuda_error (__main__.UpdatedLocalChecks) ... expected failure\r\ntest_known_legacy_without_oom_class_preserves_shape_error (__main__.UpdatedLocalChecks) ... expected failure\r\ntest_modern_non_cuda_runtime_error_is_preserved (__main__.UpdatedLocalChecks) ... ok\r\ntest_modern_non_oom_cuda_error_is_preserved (__main__.UpdatedLocalChecks) ... ok\r\ntest_modern_typed_oom_transfer_uses_cpu_fallback (__main__.UpdatedLocalChecks) ... ok\r\ntest_no_peak_data_is_not_zero (__main__.UpdatedLocalChecks) ... ok\r\ntest_overall_peak_can_come_from_warmup (__main__.UpdatedLocalChecks) ... ok\r\ntest_plain_oom_transfer_uses_cpu_fallback (__main__.UpdatedLocalChecks) ... ok\r\ntest_report_surfaces_warmup_overall_peak_and_headroom (__main__.UpdatedLocalChecks) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 11 tests in 0.378s\r\n\r\nOK (expected failures=2)\r\nModern recovery/report logic: 9 cases. Legacy compatibility: 2 known expected failures.\r\nFake torch/FluxRT interfaces only; no real model, CUDA or cloud call. Report data is fictional fixture data.\r\n"
+  },
+  "snapshot_scope": "Local validation; approved cloud trial status is in approved-run-state.json.",
+  "postapproval_driver_changes": [
+    "Supported progress phase",
+    "Shared helper packaged in compute and timer images",
+    "Remote app/GPU environment exported in both images",
+    "Actual CPU imports and modern OOM class checked",
+    "Local/remote approved-selection guards"
+  ],
+  "postapproval_trial_wiring_log": "trial-wiring-checks.log"
+}

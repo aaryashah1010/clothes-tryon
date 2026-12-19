@@ -1,0 +1,10 @@
+{
+  "gpu_requested": false,
+  "models_loaded": false,
+  "real_cpu_tensors": true,
+  "tests_run": 12,
+  "failures": 0,
+  "errors": 0,
+  "torch_version": "2.11.0+cu128",
+  "log": "test_corrupted_file_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_corrupted_file_is_miss) ... ok\ntest_invalid_person_and_garment_files_are_rejected (cpu_cache_checks.check.<locals>.CacheChecks.test_invalid_person_and_garment_files_are_rejected) ... ok\ntest_nonfinite_embedding_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_nonfinite_embedding_is_miss) ... ok\ntest_oversized_entry_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_oversized_entry_is_miss) ... ok\ntest_real_bf16_safetensors_roundtrip (cpu_cache_checks.check.<locals>.CacheChecks.test_real_bf16_safetensors_roundtrip) ... ok\ntest_real_garments_preprocess_to_rgb_reference_resolution (cpu_cache_checks.check.<locals>.CacheChecks.test_real_garments_preprocess_to_rgb_reference_resolution) ... ok\ntest_real_people_preprocess_to_production_resolution (cpu_cache_checks.check.<locals>.CacheChecks.test_real_people_preprocess_to_production_resolution) ... ok\ntest_stale_model_identity_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_stale_model_identity_is_miss) ... ok\ntest_transparent_reference_is_composited_onto_white (cpu_cache_checks.check.<locals>.CacheChecks.test_transparent_reference_is_composited_onto_white) ... ok\ntest_unknown_tensor_key_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_unknown_tensor_key_is_miss) ... ok\ntest_wrong_dtype_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_wrong_dtype_is_miss) ... ok\ntest_wrong_embedding_rank_is_miss (cpu_cache_checks.check.<locals>.CacheChecks.test_wrong_embedding_rank_is_miss) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 5.862s\n\nOK\n"
+}

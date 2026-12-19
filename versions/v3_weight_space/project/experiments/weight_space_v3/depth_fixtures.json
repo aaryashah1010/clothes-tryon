@@ -1,0 +1,70 @@
+{
+  "_comment": "Fixture split for the V3 depth-prune experiment. CALIBRATION pairs drive block-sensitivity measurement and candidate selection. VALIDATION pairs are never used for selection and only appear in the final paired comparison. Image files live in project/bench_fixtures_depth/.",
+  "_known_gap": "Every person fixture available locally is male. Women's GARMENTS are covered; a female SUBJECT photo is not available in this repository and that case is therefore untested. Do not describe the subject coverage as mixed.",
+  "_split_limits": "Calibration and validation share subject photos: img1, img2, img3 and person1_plaid_shirt appear in BOTH splits. person3_sitting is validation-only, but it shows the same person as person1_plaid_shirt. The validation split therefore measures UNSEEN GARMENT COMBINATIONS on mostly SEEN subjects; it is not evidence about unseen people. Kept as-is for this experiment's provenance; the V3 WSP experiment uses wsp_fixtures.json, which splits by person identity.",
+  "root": "bench_fixtures_depth",
+  "calibration": [
+    {
+      "label": "cal_plain-subject_fine-stripe-tee",
+      "person": "img1.png",
+      "garment": "m2-tee-grey-stripe.png",
+      "covers": ["plain base top", "fine horizontal stripes", "men's tee"]
+    },
+    {
+      "label": "cal_text-logo-subject_plain-polo",
+      "person": "img2.png",
+      "garment": "m-polo-navy.png",
+      "covers": ["printed text on the base shirt (leakage check)", "plain target garment", "men's polo"]
+    },
+    {
+      "label": "cal_plaid-subject_closed-biker-jacket",
+      "person": "person1_plaid_shirt.png",
+      "garment": "w2-jacket-black-biker.png",
+      "covers": ["busy printed base shirt", "closed women's jacket", "dark material"]
+    },
+    {
+      "label": "cal_plain-subject_hooded-sweat",
+      "person": "img3.png",
+      "garment": "m2-sweat-navy-cyan-hoodie.png",
+      "covers": ["hood", "long sleeves", "men's sweatshirt"]
+    }
+  ],
+  "validation": [
+    {
+      "label": "val_text-logo-subject_fine-stripe-formal",
+      "person": "img2.png",
+      "garment": "m2-formal-fine-stripe.png",
+      "covers": ["fine vertical stripes", "long sleeves", "collar/placket detail", "men's formal shirt"]
+    },
+    {
+      "label": "val_plain-subject_womens-print-tee",
+      "person": "img1.png",
+      "garment": "w2-tee-flamingo.png",
+      "covers": ["multi-object colour print", "women's tee", "print placement"]
+    },
+    {
+      "label": "val_plaid-subject_plain-white-tee",
+      "person": "person1_plaid_shirt.png",
+      "garment": "m-tee-white.png",
+      "covers": ["printed base-shirt leakage onto a plain white garment", "men's tee"]
+    },
+    {
+      "label": "val_plain-subject_womens-open-coat",
+      "person": "img3.png",
+      "garment": "w2-jacket-grey-coat.png",
+      "covers": ["open double-breasted women's coat", "lapels", "check pattern"]
+    },
+    {
+      "label": "val_outdoor-subject_bomber",
+      "person": "person3_sitting.png",
+      "garment": "m-jacket-bomber.png",
+      "covers": ["complex outdoor background preservation", "seated/angled pose", "men's jacket"]
+    },
+    {
+      "label": "val_text-logo-subject_open-hooded-jacket",
+      "person": "img2.png",
+      "garment": "m2-jacket-blue-hood.png",
+      "covers": ["open front with visible zip", "hood", "base-garment visible under the open jacket"]
+    }
+  ]
+}

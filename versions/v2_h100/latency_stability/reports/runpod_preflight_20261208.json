@@ -1,0 +1,51 @@
+{
+  "checked_utc": "2026-12-08T17:44:47.266954+00:00",
+  "provider": "Runpod",
+  "api_version": "v2",
+  "scope": "Read-only credential, balance, inventory and GPU catalog validation",
+  "credential_source": "Existing ignored local tools/.env; value not included",
+  "authenticated_read_checks_passed": true,
+  "http_methods": [
+    "GET"
+  ],
+  "balance_usd": 7.4010578482,
+  "billing_mode": "PREPAID",
+  "account_current_spend_rate_usd_per_hour": 0,
+  "account_spend_rate_limit_usd_per_hour": 80,
+  "pods": {
+    "count": 0,
+    "pagination_complete": true
+  },
+  "india_h100": {
+    "cloud": "SECURE",
+    "gpu_id": "NVIDIA H100 80GB HBM3",
+    "name": "H100 SXM",
+    "memory_gb": 80,
+    "data_center_id": "AP-IN-1",
+    "availability": "LOW",
+    "catalog_hourly_gpu_price_usd": 4.39,
+    "availability_is_not_a_reservation": true,
+    "community_h100_available": false
+  },
+  "resources_created": false,
+  "paid_execution_approved": false,
+  "write_permissions_verified": false,
+  "model_downloaded_to_runpod": false,
+  "runpod_runtime_deployed": false,
+  "runpod_phone_link_ready": false,
+  "application_tests_run": false,
+  "key_values_logged": false,
+  "other_provider_credentials_transferred": false,
+  "tls_certificate_and_hostname_validation": true,
+  "follow_up": [
+    "Prepare the isolated V2 Runpod deployment, model download, HTTPS/WebSocket entry and bounded termination controls.",
+    "Quote total setup, GPU runtime, storage and network cost and obtain fresh approval before creating paid resources.",
+    "Recheck India H100 stock and final price immediately before an approved Pod creation.",
+    "Do not restart Modal or silently choose a non-India data center."
+  ],
+  "sources": [
+    "https://api.runpod.io/v2/openapi.json",
+    "https://docs.runpod.io/api-reference-v2/catalog/list-gpu-types",
+    "https://www.runpod.io/blog/runpods-rest-api-v2-is-here-one-api-for-your-entire-gpu-stack"
+  ]
+}

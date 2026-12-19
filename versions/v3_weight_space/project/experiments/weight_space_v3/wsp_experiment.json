@@ -1,0 +1,29 @@
+{
+  "_comment": "V3 experiment 3 (WSP SwiGLU width edit). Pre-registered 2026-11-30, BEFORE any GPU session. Every value here equals the WspExperimentConfig default and is written out so reviewers can see it. Changing any value changes the protocol fingerprint, and the build/report refuse artifacts produced under a different fingerprint.",
+  "mode": "baseline",
+  "fixtures_manifest": "wsp_fixtures.json",
+  "seed": 52,
+  "seed_reference": 53,
+  "calibration_frames": 1,
+  "steady_frames": 12,
+  "limits": {"align": 192, "max_drop_fraction": 0.40},
+  "budget": {"max_layer_error_requests": 24, "max_image_evaluations": 10, "pause_timeout_s": 1200, "poll_s": 5.0},
+  "screen": {
+    "max_mean_full_vs_seed": 0.5,
+    "max_worst_garment_vs_seed": 1.0,
+    "max_worst_background_vs_seed": 0.75,
+    "min_worst_gradient_structure_corr": 0.90
+  },
+  "acceptance": {
+    "min_storage_reduction": 0.15,
+    "stretch_storage_reduction": 0.20,
+    "max_generated_fps_regression": 0.0,
+    "min_peak_vram_reduction_mib": 512,
+    "max_mean_full_vs_seed": 0.5,
+    "max_worst_full_vs_seed": 1.0,
+    "max_worst_garment_vs_seed": 1.0,
+    "max_worst_background_vs_seed": 0.75,
+    "min_worst_gradient_structure_corr": 0.90,
+    "require_human_review": true
+  }
+}

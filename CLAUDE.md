@@ -137,7 +137,7 @@ modal container list          # must show no rows
 | `server/live_server.py`, `server/tryon_server.py` | The servers, unchanged |
 | `site/src/` | The web page (Vite + TypeScript). `core/` = pure logic (prompts, guards, geometry, protocol), `services/` = server messages and garment pictures, `livegpu.ts` = the page |
 | `site/dist-share/` | The built page that the deploy ships |
-| `site/public/garments/`, `site/src/garments.json` | The 98 catalog garments |
+| `site/public/garments/`, `site/src/garments.json` | 198 catalog garments (100 men / 98 women), also published to the CPU manager portal; live checks of the 100 additions are pending |
 | `tools/` | Catalog tools, `warm_up.py`, garment extraction test |
 | `cloud_modal/prep_core.py`, `cloud_modal/prepare_garment.py` | Garment preparation with OpenAI (written, **not deployed**, needs a Modal secret; see `CONTEXT.md`) |
 | `CONTEXT.md` | Current state: read this first when resuming |

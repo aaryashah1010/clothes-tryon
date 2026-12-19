@@ -3,6 +3,9 @@ import { removeBackdrop } from "./core/backdrop";
 import { garmentBox, shrinkTo, type Rect } from "./core/crop";
 import type { GarmentFields } from "./core/prepare";
 
+/** The visible front in the reference photo, not whether this garment could be opened. */
+export type FrontState = "open" | "closed" | "partial" | "none" | "unknown";
+
 export type Garment = {
   id: string;
   name: string;
@@ -13,11 +16,15 @@ export type Garment = {
   /** Bottoms only: how far down the legs the garment reaches. */
   length?: "full" | "midi" | "short";
   /**
-   * What the person said about an uploaded garment (the catalog is told apart by name instead). When set, these win
-   * over the name rules in core/garmentRules.ts.
+   * Catalog annotations or the uploaded garment's answers. Hood/pattern can fall back to name rules;
+   * front state is read from the reference instead of inferred from a jacket/blazer name.
    */
   hood?: boolean;
   pattern?: boolean;
+  frontState?: FrontState;
+  /** A jacket/waistcoat worn over a shirt; independent of whether its front is fastened. */
+  layered?: boolean;
+  /** Compatibility with older prep responses and saved uploads. Prefer frontState for new data. */
   openFront?: boolean;
   colour: string;
   file: string;

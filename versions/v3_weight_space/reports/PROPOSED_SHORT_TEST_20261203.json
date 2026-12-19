@@ -1,0 +1,61 @@
+{
+  "date_ist": "2026-12-03",
+  "approval_received": true,
+  "supersedes_long_proposal": true,
+  "workspace": "rahuldeora",
+  "account_authenticated": true,
+  "model_volume_exists": false,
+  "cpu_setup_allowance_usd": 3,
+  "gpu_plan": {
+    "stage": "stage4_wsp_preview_h100",
+    "run_id": "preview-20261203",
+    "app_name": "fynd-tryon-v3-wsp-preview-preview-20261203",
+    "workspace": "rahuldeora",
+    "environment": "main",
+    "region": "ap-south",
+    "gpu": "H100",
+    "cpu": 4,
+    "memory_gib": 32,
+    "allocation_timeout_s": 300,
+    "deadline_s": 1200,
+    "est_compute_usd": 2.76,
+    "allowance_usd": 4.37,
+    "limits": {
+      "max_tensors": 24,
+      "max_elements": 200000000,
+      "max_seconds_total": 900,
+      "max_seconds_per_tensor": 180,
+      "session_s": 600
+    },
+    "remote_results": "/results/v3",
+    "shutdown": "allocation watchdog 300s; remote function timeout + local watchdog 1200s; then `modal app stop <recorded app_id or fynd-tryon-v3-wsp-preview-preview-20261203> --yes --profile rahuldeora --env main` and `modal container list --json --profile rahuldeora --env main` must show no rows for that app id"
+  },
+  "total_setup_and_preview_allowance_usd": 8,
+  "tax_storage_network_extra": true,
+  "missing_image_paths": [],
+  "commands": [
+    [
+      "python",
+      "-m",
+      "experiments.weight_space_v3.wsp_runner",
+      "session",
+      "--config",
+      "/app/experiments/weight_space_v3/wsp_experiment.json",
+      "--models-root",
+      "/models",
+      "--output",
+      "/results/v3/runs/preview-20261203/wsp",
+      "--session-s",
+      "600"
+    ]
+  ],
+  "cloud_called": false,
+  "scope": "20-minute H100 feasibility check only: baseline and reversible edited DEVELOPMENT photo previews; no full benchmark, compact checkpoint build, webcam, automatic extension, paid retry, second GPU or AI API request",
+  "pricing_sources": [
+    "https://modal.com/pricing",
+    "https://modal.com/docs/guide/region-selection"
+  ],
+  "approved_run_id": "preview-20261203-5c67f873",
+  "approval_text": "Yes, run the short test - allow $8",
+  "live_state": "See artifacts/preview-20261203-5c67f873/session.json"
+}

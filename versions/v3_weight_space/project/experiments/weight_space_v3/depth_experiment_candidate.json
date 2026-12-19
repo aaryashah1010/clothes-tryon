@@ -1,0 +1,36 @@
+{
+  "_comment": "V3 depth-prune experiment, CANDIDATE side. Identical to depth_experiment.json except mode; used for the candidate bench against the compact checkpoint.",
+  "mode": "depth_prune_candidate",
+  "depth": {
+    "stack": "single_transformer_blocks",
+    "protect_first": 1,
+    "protect_last": 1,
+    "staircase": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "max_remove_fraction": 0.4,
+    "selection_metric": "loo_image_delta",
+    "loo_reject_above_seed_ratio": 1.0
+  },
+  "acceptance": {
+    "min_storage_reduction": 0.15,
+    "stretch_storage_reduction": 0.2,
+    "max_generated_fps_regression": 0.0,
+    "min_peak_vram_reduction_mib": 512,
+    "max_full_frame_delta_vs_seed_ratio": 1.0,
+    "max_garment_region_delta_vs_seed_ratio": 1.0,
+    "max_background_region_delta_vs_seed_ratio": 0.75,
+    "min_gradient_structure_correlation": 0.9,
+    "require_human_gallery_review": true
+  },
+  "fixtures_manifest": "depth_fixtures.json",
+  "seed": 52,
+  "seed_reference": 53,
+  "calibration_frames": 1,
+  "steady_frames": 12
+}

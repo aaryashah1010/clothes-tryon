@@ -1,0 +1,8 @@
+{
+  "name": "fynd-v2-h100-latency",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../../../../site/node_modules/typescript/bin/tsc --noEmit -p tsconfig.json && node ../../../../site/node_modules/vite/bin/vite.js build --config vite.config.mjs"
+  }
+}

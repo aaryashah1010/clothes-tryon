@@ -1,0 +1,33 @@
+{
+  "date_ist": "2026-12-08",
+  "attempt": 1,
+  "runtime_revision": "v2-h100-latency-r2",
+  "status": "stopped_before_h100_deployment",
+  "workspace": "rahuldeora",
+  "profile": "latency",
+  "gpu": "H100",
+  "region": "ap-south",
+  "reason": "Independent CPU watchdog did not arm within the 60-second readiness limit; call was pending and no container assignment was recorded.",
+  "gpu_requested": false,
+  "gpu_allocated": false,
+  "generated_frames": 0,
+  "cleanup": {
+    "scoped_apps_remaining": 0,
+    "scoped_tasks_remaining": 0,
+    "workspace_tasks_remaining": 0,
+    "verified": true
+  },
+  "billing_total_usd": null,
+  "billing_note": "No H100 allocation; exact CPU/build/setup charges have not been queried.",
+  "local_followup_revision": "v2-h100-latency-r3",
+  "local_fix": "Readiness wait up to180seconds, bounded by unchanged absolute20minute deadline; validate lease/cancel; surface guard errors; never resubmit a guard automatically.",
+  "local_tests": {
+    "python_passed": 86,
+    "frontend_passed": 72,
+    "typecheck": "passed",
+    "production_build": "passed",
+    "protected_file_hashes_verified": 461
+  },
+  "automatic_paid_retry_submitted": false,
+  "explicit_retry_approval_required": true
+}

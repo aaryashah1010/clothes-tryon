@@ -6,6 +6,8 @@
 import { currentGarment, onGarmentChange } from "./livegpu";
 import { garmentUrl } from "./garments";
 import { AiError, renderTryOn, type AiConfig } from "./ai";
+import { cameraSessionsEnabled } from "./services/cameraSession";
+import { queuedSessionsEnabled } from "./services/queueSession";
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const el = document.getElementById(id);
@@ -16,13 +18,14 @@ const $ = <T extends HTMLElement>(id: string): T => {
 // ---------- server address and token ----------
 const KEY = "fynd-studio-share";
 const q = new URLSearchParams(location.search);
+const hashSettings = new URLSearchParams(location.hash.replace(/^#/, ""));
 let saved: { token?: string; photo?: string; bench?: boolean } = {};
 try {
   saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as typeof saved;
 } catch {
   /* nothing saved */
 }
-const token = q.get("t") ?? saved.token ?? "";
+const token = hashSettings.get("t") ?? q.get("t") ?? saved.token ?? "";
 // photo server: same pod, port 8080 (…-7860.proxy.runpod.net -> …-8080.proxy.runpod.net), or ?photo=<url>
 const photoUrl = q.get("photo") ?? saved.photo ?? location.origin.replace(/-7860\./, "-8080.");
 // test tools (live numbers, recording, benchmark): ?bench=1 turns them on for this browser, ?bench=0 off
@@ -33,8 +36,8 @@ try {
   /* private mode */
 }
 // The address bar is cleaned right away; ?prep= / ?server= and #prepToken are read by livegpu.ts before it runs.
-const hasPrepToken = new URLSearchParams(location.hash.replace(/^#/, "")).has("prepToken");
-if (q.has("t") || q.has("photo") || q.has("bench") || hasPrepToken) history.replaceState(null, "", location.pathname);
+const hasPrepToken = hashSettings.has("prepToken");
+if (q.has("t") || q.has("photo") || q.has("bench") || hasPrepToken || hashSettings.has("t")) history.replaceState(null, "", location.pathname);
 $("bench-panel").hidden = !bench;
 
 // ---------- one link for laptop and phone ----------
@@ -42,10 +45,17 @@ $("bench-panel").hidden = !bench;
 // frame is the person, much sharper than a slice of a wide picture. ?device=laptop keeps a phone here.
 const isPhone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
 const phoneHost = location.host.includes("-pt-live.") ? location.host : location.host.replace(/-live\./, "-pt-live.");
-if (isPhone && phoneHost !== location.host && q.get("device") !== "laptop") {
+if (!cameraSessionsEnabled && isPhone && phoneHost !== location.host && q.get("device") !== "laptop") {
   const p = new URLSearchParams({ t: token });
   if (bench) p.set("bench", "1");
-  location.replace(`https://${phoneHost}/?${p.toString()}`);
+  // Keep single-link options when switching to the taller phone GPU page.
+  for (const key of ["prep", "server"]) {
+    const value = q.get(key);
+    if (value) p.set(key, value);
+  }
+  const prepToken = hashSettings.get("prepToken");
+  const hash = prepToken ? `#${new URLSearchParams({ prepToken }).toString()}` : "";
+  location.replace(`https://${phoneHost}/?${p.toString()}${hash}`);
 }
 
 // ?server=<address> points this page at a GPU server on another address (for testing a local build against the GPU on Modal)
@@ -55,9 +65,28 @@ try {
 } catch {
   /* nothing saved */
 }
-$<HTMLInputElement>("srv-url").value = q.get("server") ?? liveSettings.url ?? location.origin;
+$<HTMLInputElement>("srv-url").value = cameraSessionsEnabled ? location.origin : q.get("server") ?? liveSettings.url ?? location.origin;
 $<HTMLInputElement>("srv-token").value = token;
 const photoCfg: AiConfig = { url: photoUrl, token };
+if (cameraSessionsEnabled) {
+  // This private trial owns one live GPU. Photo mode has a separate GPU in the
+  // manager app, so it is not offered through this camera-only trial link.
+  $("tab-photo").hidden = true;
+  $("btn-fake").hidden = true;
+  $("btn-stop").textContent = "Stop camera";
+  document.querySelector(".share-intro h1")!.innerHTML = "See it on <em>you</em>, live.";
+  document.querySelector(".share-intro .lede")!.textContent = "Choose a garment or upload your own. Start camera when you are ready to try it on.";
+  $("live-status").textContent = "Start camera starts the GPU. Stop releases it. Each trial lasts up to 20 minutes.";
+  $("ov-start").querySelector(".fine")!.textContent = "Start camera starts the GPU; a cold start can take several minutes. Stop releases it. Up to 20 minutes per session.";
+}
+if (queuedSessionsEnabled) {
+  $("btn-start").textContent = "Join live try-on";
+  document.querySelector(".share-intro .lede")!.textContent = "Choose a garment or upload your own. Join the live queue for a turn of three minutes.";
+  $("ov-start").querySelector("p")!.textContent = "Join the queue. When your turn arrives, start your camera and see yourself wearing your chosen garment.";
+  $("ov-start").querySelector(".fine")!.textContent = "Your camera stays off while you wait. Your garment is kept between turns.";
+  $("live-status").textContent = "Choose a garment, then join live try-on. Your timer starts with the first AI picture.";
+  $("privacy-note").textContent = "Live camera frames are processed in memory and are not stored. Your selected garment image is saved in this browser so you can keep it between turns.";
+}
 
 // ---------- tabs ----------
 const tabLive = $("tab-live");
@@ -79,6 +108,7 @@ tabPhoto.addEventListener("click", () => showTab(true));
 // live status line, from the page's own state
 const liveStatus = $("live-status");
 new MutationObserver(() => {
+  if (queuedSessionsEnabled) return; // queueSession owns the waiting/turn status
   if (!$("ov-error").hidden) liveStatus.textContent = $("error-text").textContent ?? "";
   else if (!$("ov-loading").hidden) liveStatus.textContent = $("loading-text").textContent ?? "";
   else if (!$("tools").hidden) liveStatus.textContent = "Live. Move, turn and try other garments.";

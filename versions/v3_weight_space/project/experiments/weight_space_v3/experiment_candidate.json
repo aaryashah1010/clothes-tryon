@@ -1,0 +1,17 @@
+{
+  "_comment": "Explicit Stage-1/Stage-2 CANDIDATE config. experiment.json stays baseline_v2.",
+  "mode": "wsp_candidate",
+  "wsp": {
+    "target_pattern": "single_transformer_blocks\\.\\d+\\.attn\\.to_qkv_mlp_proj",
+    "energy_threshold": 0.99,
+    "max_rank_ratio": 0.5,
+    "min_param_savings_ratio": 0.15,
+    "max_edits": 20
+  },
+  "quantized": {
+    "format": "fp8_e4m3",
+    "source_repo": "black-forest-labs/FLUX.2-klein-4b-fp8"
+  },
+  "derivative_dir": "artifacts/derivatives",
+  "report_memory_every_s": 5.0
+}

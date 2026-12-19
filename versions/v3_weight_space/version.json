@@ -1,0 +1,42 @@
+{
+  "version": "V3",
+  "folder": "v3_weight_space",
+  "title": "Weight space experiments",
+  "status": "not_implemented",
+  "created_utc": "2026-11-27T07:54:35.597659+00:00",
+  "source": "versions/v2_h100/project",
+  "parent_version": "v2_h100",
+  "gpu": null,
+  "region": "ap-south",
+  "workspace": "gamingsamarth",
+  "environment": "main",
+  "fluxrt_revision": "32206e8255b085b9075e05d389781bcbc728d513",
+  "model": "black-forest-labs/FLUX.2-klein-4B",
+  "weights_changed": false,
+  "text_encoder_offload": "cpu_offload_cached",
+  "quality": {
+    "width": 768,
+    "height": 432,
+    "steps": 2,
+    "reference": [
+      512,
+      512
+    ],
+    "tiny_vae": true,
+    "interpolation_exponent": 2,
+    "jpeg_quality": 92,
+    "send_fps": 20,
+    "int8": false,
+    "spatial_cache": false
+  },
+  "deployment": {
+    "new_deployment_created": false,
+    "launcher_status": "not_configured",
+    "app_name_prefix_reserved": "fynd-tryon-v3-",
+    "requires_fresh_cost_approval": true
+  },
+  "credentials_included": false,
+  "large_generation_weights_included": false,
+  "frontend": "recorded built site, not a reconstructed historical frontend source tree",
+  "v3_inherited_h100_code_is_baseline_only": true
+}

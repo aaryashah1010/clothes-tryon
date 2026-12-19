@@ -1,0 +1,27 @@
+{
+  "recorded_utc": "2026-12-08T17:19:44.062925+00:00",
+  "revision": "v2-h100-latency-r4",
+  "workspace": "rahuldeora",
+  "approved_allowance_usd_before_tax": 6,
+  "cpu_lifecycle_report": "cpu_lifecycle_20261208.json",
+  "cpu_lifecycle_passed": true,
+  "gpu_app": "fynd-tryon-v2-latency-ac41124b",
+  "deadline": 1796750612.3138366,
+  "outcome": "Cancelled at user request before personal-account comparison; H100 never allocated",
+  "allocation_observations": 36,
+  "maximum_observed_h100_containers": 0,
+  "model_inference_executed": false,
+  "generated_frames": 0,
+  "phone_test_completed": false,
+  "cleanup": {
+    "scoped_apps": 0,
+    "scoped_tasks": 0,
+    "checked_utc": "2026-12-08T17:15:19.710099+00:00",
+    "reason": "User requested checking or switching to previous personal account",
+    "gpu_app": "fynd-tryon-v2-latency-ac41124b",
+    "workspace": "rahuldeora"
+  },
+  "paid_account_switch_approved": false,
+  "further_paid_work_authorized": false,
+  "billing_audit": "Private all-account-billing.json; all six workspaces show zero net December charges and zero running tasks. Exact remaining credits, payment status and workspace limits are not exposed by the queried API."
+}

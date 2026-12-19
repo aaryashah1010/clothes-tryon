@@ -1,0 +1,314 @@
+{
+  "schema": "fynd-livegpu-benchmark-1",
+  "started": "2026-12-08T18:33:44.398Z",
+  "duration_s": 44.3,
+  "guided": true,
+  "meta": {
+    "garment_at_start": "m-shirt-check",
+    "send_fps_setting": 20,
+    "jpeg_quality_start": 0.8,
+    "max_inflight": 2,
+    "time_warp": false,
+    "fake_mode": false,
+    "frame_size": "768x432",
+    "mirror": true,
+    "camera_track": {
+      "aspectRatio": 1.7777777777777777,
+      "brightness": 0,
+      "colorTemperature": 4600,
+      "contrast": 50,
+      "exposureCompensation": 0,
+      "exposureMode": "continuous",
+      "exposureTime": 312.5,
+      "facingMode": "user",
+      "frameRate": 30,
+      "height": 540,
+      "resizeMode": "crop-and-scale",
+      "saturation": 64,
+      "sharpness": 50,
+      "whiteBalanceMode": "continuous",
+      "width": 960
+    },
+    "hardware_concurrency": 4,
+    "device_memory_gb": 16,
+    "screen": "1280x720@1.5",
+    "network": {
+      "effective_type": "4g",
+      "downlink_mbps": 10,
+      "rtt_ms": 0
+    }
+  },
+  "v2_performance": {
+    "schema": "fynd-v2-h100-latency-1",
+    "profile": {
+      "name": "latency",
+      "gpu": "H100",
+      "region": "ap-south",
+      "width": 768,
+      "height": 432,
+      "steps": 2,
+      "reference_width": 512,
+      "reference_height": 512,
+      "tiny_vae": true,
+      "jpeg_quality": 92,
+      "send_fps": 20,
+      "spatial_cache": false,
+      "int8": false,
+      "text_encoder_offload": "cpu_offload_cached",
+      "interpolation_exponent": 1,
+      "hold_max_ms": 100,
+      "blend_max_ms": 0,
+      "adaptive_blend": false,
+      "max_inflight": 2,
+      "temporal_strength": 0
+    },
+    "summary": {
+      "original_capture_to_first_draw_ms": {
+        "samples": 228,
+        "p50": 1065,
+        "p95": 1252
+      },
+      "interpolated_source_age_min_ms": {
+        "samples": 616,
+        "p50": 963,
+        "p95": 1211
+      },
+      "interpolated_source_age_max_ms": {
+        "samples": 616,
+        "p50": 1127,
+        "p95": 1573
+      },
+      "displayed_frame_gap_ms": {
+        "samples": 615,
+        "p50": 181,
+        "p95": 531
+      },
+      "guard_hold_ms": {
+        "samples": 3,
+        "p50": 280,
+        "p95": 280
+      }
+    },
+    "generated_fps": 2.9,
+    "generated_fps_method": "valid completed generations on distinct input snapshots / elapsed wall time",
+    "delivered_fps": 4.8,
+    "dropped": {
+      "stale_conditioning": 57,
+      "decode_replaced": 0,
+      "malformed": 0
+    },
+    "interpretation": "Original latency uses captured source timestamps at first unblended draw. Interpolated source ages are ranges. FPS is not an accuracy score. No images or credentials in this report."
+  },
+  "server_info": {
+    "protocol": "fynd-v2-frame-1",
+    "experiment": "v2_h100_latency_stability",
+    "v2_profile": {
+      "name": "latency",
+      "gpu": "H100",
+      "region": "ap-south",
+      "width": 768,
+      "height": 432,
+      "steps": 2,
+      "reference_width": 512,
+      "reference_height": 512,
+      "tiny_vae": true,
+      "jpeg_quality": 92,
+      "send_fps": 20,
+      "spatial_cache": false,
+      "int8": false,
+      "text_encoder_offload": "cpu_offload_cached",
+      "interpolation_exponent": 1,
+      "hold_max_ms": 100,
+      "blend_max_ms": 0,
+      "adaptive_blend": false,
+      "max_inflight": 2,
+      "temporal_strength": 0
+    },
+    "timestamp_provenance": "exact input snapshot; interpolated frames carry both source times",
+    "steps": 2,
+    "resolution": {
+      "height": 432,
+      "width": 768
+    },
+    "interpolation_exp": 1,
+    "interpolation_factor": 2,
+    "int8": false,
+    "tiny_vae": true,
+    "compile_models": true,
+    "torch": "2.11.0+cu128",
+    "python": "3.12.3",
+    "env_threads": {
+      "OMP_NUM_THREADS": "8",
+      "MKL_NUM_THREADS": "8",
+      "OPENCV_FOR_THREADS_NUM": null,
+      "TORCHINDUCTOR_COMPILE_THREADS": "8"
+    },
+    "started": "2026-12-08T18:29:00",
+    "server_pose": true,
+    "gpu_name": "NVIDIA H100 80GB HBM3"
+  },
+  "server_stats_last": {
+    "gpu_util": 31,
+    "gpu_clock_mhz": 1965,
+    "gpu_power_w": 368.58,
+    "gpu_mem_mb": 8905,
+    "gpu_temp_c": 71,
+    "cpu_percent": 189.5,
+    "server_child_procs": 5,
+    "load_avg_1m": 4.1,
+    "spawn_procs": 3,
+    "cpu_count": 224,
+    "type": "stats",
+    "out_fps": 4.8,
+    "generated_fps": 2.9,
+    "generated_fps_method": "valid completed generations on distinct input snapshots / elapsed wall time",
+    "pipeline_ms": 155.69,
+    "interpolation_ms": 5.9,
+    "stability_ms": 0,
+    "stability_applied": false,
+    "generated_total": 458,
+    "scheduler_published_total": 745,
+    "superseded_batches": 0,
+    "engine_error": null,
+    "engine_ready": true,
+    "in_fps": 3.9,
+    "feed_ms": 4,
+    "read_ms": 0,
+    "wait_ms": 0,
+    "pose_ms": 44.1,
+    "dropped": 0
+  },
+  "summary_by_phase": {
+    "still": {
+      "seconds": 10,
+      "shown_fps_avg": 4.8,
+      "shown_fps_min": 3,
+      "behind_ms_median": 1235,
+      "behind_ms_p95": 1539,
+      "rtt_ms_median": 552,
+      "server_out_fps_avg": 4.8,
+      "server_base_fps_est_avg": 0,
+      "server_in_fps_avg": 3,
+      "server_feed_ms_avg": 5,
+      "server_read_ms_avg": 0,
+      "server_gpu_util_avg": 20.3,
+      "server_cpu_percent_avg": 172.1,
+      "client_skipped_total": 126
+    },
+    "move": {
+      "seconds": 12,
+      "shown_fps_avg": 4.3,
+      "shown_fps_min": 2,
+      "behind_ms_median": 1284,
+      "behind_ms_p95": 1395,
+      "rtt_ms_median": 545,
+      "server_out_fps_avg": 4.2,
+      "server_base_fps_est_avg": 0,
+      "server_in_fps_avg": 2.9,
+      "server_feed_ms_avg": 4.3,
+      "server_read_ms_avg": 0,
+      "server_gpu_util_avg": 29.3,
+      "server_cpu_percent_avg": 157.7,
+      "client_skipped_total": 142
+    },
+    "hands": {
+      "seconds": 10,
+      "shown_fps_avg": 2.1,
+      "shown_fps_min": 0,
+      "behind_ms_median": 1218,
+      "behind_ms_p95": 1345,
+      "rtt_ms_median": 507,
+      "server_out_fps_avg": 5.3,
+      "server_base_fps_est_avg": 0,
+      "server_in_fps_avg": 2.9,
+      "server_feed_ms_avg": 4.1,
+      "server_read_ms_avg": 0,
+      "server_gpu_util_avg": 43.3,
+      "server_cpu_percent_avg": 184.9,
+      "client_skipped_total": 116
+    },
+    "garments": {
+      "seconds": 13,
+      "shown_fps_avg": 1.8,
+      "shown_fps_min": 0,
+      "behind_ms_median": 1236,
+      "behind_ms_p95": 1392,
+      "rtt_ms_median": 535,
+      "server_out_fps_avg": 5,
+      "server_base_fps_est_avg": 0,
+      "server_in_fps_avg": 3.1,
+      "server_feed_ms_avg": 4.5,
+      "server_read_ms_avg": 0,
+      "server_gpu_util_avg": 23.9,
+      "server_cpu_percent_avg": 178.8,
+      "client_skipped_total": 134
+    }
+  },
+  "measured_lag_from_video": {
+    "lag_ms": 0,
+    "lag_frames": 0,
+    "correlation": 0.28,
+    "correlation_at_zero_lag": 0.28,
+    "composite_frame_ms": 40.2,
+    "frames_used": 579,
+    "reliable": false
+  },
+  "events": [
+    {
+      "t": 0,
+      "type": "start",
+      "detail": {
+        "guided": true
+      }
+    },
+    {
+      "t": 0.01,
+      "type": "phase",
+      "detail": "still"
+    },
+    {
+      "t": 10.08,
+      "type": "phase",
+      "detail": "move"
+    },
+    {
+      "t": 22.17,
+      "type": "phase",
+      "detail": "hands"
+    },
+    {
+      "t": 24.31,
+      "type": "garment",
+      "detail": "m2-bottom-indigo-slim"
+    },
+    {
+      "t": 32.23,
+      "type": "phase",
+      "detail": "garments"
+    },
+    {
+      "t": 35.23,
+      "type": "garment",
+      "detail": "tee-doodle-yellow"
+    },
+    {
+      "t": 38.23,
+      "type": "garment",
+      "detail": "tee-city-black"
+    },
+    {
+      "t": 41.26,
+      "type": "garment",
+      "detail": "sweatshirt-crew-black"
+    },
+    {
+      "t": 44.23,
+      "type": "garment",
+      "detail": "m2-bottom-indigo-slim"
+    },
+    {
+      "t": 44.25,
+      "type": "stop"
+    }
+  ]
+}

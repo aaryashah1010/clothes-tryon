@@ -1,0 +1,24 @@
+{
+  "recorded_local": "2026-11-22T18:49:20.051122",
+  "status": "prepared_waiting_for_new_paid_approval",
+  "paid_work_performed_this_turn": false,
+  "gpu_requested": false,
+  "experiment_tests": {
+    "passed": 28,
+    "new_control_tests": 12,
+    "existing_config_wiring_tests": 16
+  },
+  "frontend_tests": {
+    "passed": 52,
+    "initial_failure": "stale assertion expected old same-pattern wording",
+    "product_prompt_changed_this_turn": false
+  },
+  "typescript_typecheck": "passed",
+  "production_build": "passed",
+  "built_entry_bundle": "share-BfaGyBYd.js",
+  "private_local_html_backed_up_and_restored": 1,
+  "protected_servers_edited": false,
+  "real_gpu_inference_tested": false,
+  "real_webcam_tested": false,
+  "plan": "full-test-plan.json"
+}

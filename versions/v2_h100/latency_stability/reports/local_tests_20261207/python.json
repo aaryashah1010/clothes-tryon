@@ -1,0 +1,11 @@
+{
+  "tests": 78,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 9.63,
+  "external_network": "blocked",
+  "actual_gpu_execution": false,
+  "scope": "Real CPU shared-memory/thread/process tests; explicit torch/FluxRT/Modal doubles. Not GPU or cloud SDK validation.",
+  "failed_cases": []
+}

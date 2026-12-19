@@ -26,7 +26,9 @@ describe("prompts", () => {
   it("hoodies, open fronts and patterns get their own line, plain tops do not", () => {
     expect(promptFor(byId("m-hoodie-city"))).toContain("the hood is always drawn");
     expect(promptFor(byId("m-blazer-navy"))).toContain("a shirt is always visible");
-    expect(promptFor(byId("m-formal-check"))).toContain("same pattern");
+    const patterned = promptFor(byId("m-formal-check"));
+    expect(patterned).toContain("reference garment's pattern");
+    expect(patterned).toContain("stripe/check count, size and placement");
     const plain = promptFor(byId("m-tee-white"));
     expect(plain).not.toContain("hood");
     expect(plain).not.toContain("pattern");
@@ -36,6 +38,26 @@ describe("prompts", () => {
     expect(promptFor(byId("m-formal-white"))).toContain("long sleeves");
     const trousers = GARMENTS.find((g) => g.category === "bottoms" && g.length === "full");
     expect(promptFor(trousers!)).toContain("Never shorten");
+  });
+
+  it("replaces the original shirt's print rather than copying it onto a new garment", () => {
+    const prompt = promptFor(byId("m-tee-white"));
+    expect(prompt).toContain("every print, logo or text on the original shirt");
+    expect(prompt).toContain("ONLY the reference garment and its design");
+  });
+
+  it("preserves women's pictured open, closed and partial jacket fronts", () => {
+    const jacket: Garment = { ...byId("m-blazer-navy"), gender: "women", layered: true };
+    const open = promptFor({ ...jacket, frontState: "open" });
+    const closed = promptFor({ ...jacket, frontState: "closed" });
+    const partial = promptFor({ ...jacket, frontState: "partial" });
+    expect(open).toContain("Keep the top open at the front as pictured");
+    expect(closed).toContain("Keep the top closed as pictured");
+    expect(closed).not.toContain("Keep the top open");
+    expect(partial).toContain("pictured gap and fastening height");
+    expect(partial).toContain("never fully open or close it");
+    const bottom = GARMENTS.find((g) => g.category === "bottoms")!;
+    expect(outfitPromptFor({ ...jacket, frontState: "closed" }, bottom)).toContain("Keep the top closed as pictured");
   });
 });
 

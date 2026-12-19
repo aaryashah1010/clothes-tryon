@@ -32,6 +32,12 @@
       .bench[hidden] { display: none; }
       #badge { display: none !important; }
       .stage-tools .icon-btn[hidden] { display: none; }
+      .queue-overlay { z-index: 5; gap: 14px; }
+      .queue-overlay p { margin: 0; max-width: 31em; }
+      .queue-clock { position: absolute; z-index: 4; top: 16px; left: 16px; border-radius: 999px; padding: 8px 14px; background: #14121fe8; color: white; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .queue-clock.is-warning { background: #7e293f; }
+      .queue-notice { margin: 12px 0 0; padding: 12px 16px; border: 1px solid var(--line, #ddd8e4); border-radius: 14px; color: var(--ink-2); }
+      .queue-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
       .footer a { color: inherit; }
       html, body { overflow-x: hidden; }
       .garment-filters { display: grid; gap: 8px; margin-bottom: 12px; }
@@ -92,18 +98,31 @@
           <div class="overlay overlay-dim" id="ov-loading" hidden>
             <div class="spinner" aria-hidden="true"></div>
             <p id="loading-text">Connecting…</p>
+            <button class="btn btn-ghost-light" id="btn-cancel-camera" type="button">Cancel</button>
           </div>
           <div class="overlay overlay-dim" id="ov-error" hidden>
             <h3>Couldn't start</h3>
             <p id="error-text"></p>
             <button class="btn btn-ghost-light" id="btn-error-ok">OK</button>
           </div>
+          <div class="overlay overlay-dim queue-overlay" id="ov-queue" hidden>
+            <h3 id="queue-title">Waiting for your turn</h3>
+            <p id="queue-message" role="status" aria-live="polite"></p>
+            <p class="fine" id="queue-detail"></p>
+            <div class="queue-actions">
+              <button class="btn btn-primary" id="btn-queue-accept" type="button" hidden>Start my turn</button>
+              <button class="btn btn-ghost-light" id="btn-queue-rejoin" type="button" hidden>Rejoin queue</button>
+              <button class="btn btn-ghost-light" id="btn-queue-leave" type="button">Leave queue</button>
+            </div>
+          </div>
+          <div class="queue-clock" id="queue-clock" aria-label="Time left in your turn" hidden></div>
           <div class="hint" id="prompt" hidden></div>
           <div class="badge" id="badge" hidden></div>
           <div class="stage-tools" id="tools" hidden>
             <button class="icon-btn" id="btn-stop">Stop</button>
           </div>
         </div>
+        <p class="queue-notice" id="queue-notice" hidden></p>
 
         <!-- photo -->
         <div class="stage lab-stage photo-stage" id="photo-stage" hidden>
@@ -145,7 +164,7 @@
           <p class="status-line" id="live-status">Press Start camera, then move naturally.</p>
         </div>
 
-        <p class="panel-note">
+        <p class="panel-note" id="privacy-note">
           Camera frames and photos are processed in memory on our server and never stored.
         </p>
 

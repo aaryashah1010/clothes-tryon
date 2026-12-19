@@ -1,0 +1,23 @@
+{
+  "page_status": 200,
+  "page_type": "text/html",
+  "page_bytes": 13586,
+  "assets": [
+    {
+      "asset": "./assets/share-BfaGyBYd.js",
+      "status": 200,
+      "type": "text/javascript",
+      "bytes": 144843,
+      "sha256": "b00379b2241b5d7ff6b93b460dc12d4253333c9156c7a09e3ac784cebee02f16"
+    },
+    {
+      "asset": "./assets/share-DlVrUq0y.css",
+      "status": 200,
+      "type": "text/css",
+      "bytes": 19450,
+      "sha256": "e0ecffc611ea6333a7425c801b601bcbf7da2cdb21eebf5ab69a60f26e375654"
+    }
+  ],
+  "gpu_target_matches": true,
+  "ai_uploads_disabled": true
+}

@@ -1,0 +1,15 @@
+{
+  "checked_at_epoch": 1795349027.7198546,
+  "phase": {
+    "phase": "gpu_requested",
+    "at": 1795348652.407995,
+    "gpu": "L4",
+    "deadline": 1795349739.067765,
+    "stop_deadline": 1795349739.067765
+  },
+  "backlog": 1,
+  "runners": 0,
+  "running_inputs": 0,
+  "closed": true,
+  "finished": null
+}

@@ -1,0 +1,22 @@
+{
+  "name": "latency_4x",
+  "gpu": "H100",
+  "region": "ap-south",
+  "width": 768,
+  "height": 432,
+  "steps": 2,
+  "reference_width": 512,
+  "reference_height": 512,
+  "tiny_vae": true,
+  "jpeg_quality": 92,
+  "send_fps": 20,
+  "spatial_cache": false,
+  "int8": false,
+  "text_encoder_offload": "gpu_resident",
+  "interpolation_exponent": 2,
+  "hold_max_ms": 100,
+  "blend_max_ms": 0,
+  "adaptive_blend": false,
+  "max_inflight": 2,
+  "temporal_strength": 0
+}

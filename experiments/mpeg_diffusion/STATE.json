@@ -1,0 +1,72 @@
+{
+  "updated": "2026-11-21",
+  "status": "allocation_timeout_stopped",
+  "user_instruction": "Engineering-only phase (2026-11-21): no deployment, no GPU request, no paid API call. Previous allocation attempts remain closed.",
+  "default_mode": "baseline",
+  "production_integrated": false,
+  "gpu_run_requested": false,
+  "calibration_maps_created": false,
+  "speedup_proven": false,
+  "quality_validated": false,
+  "baseline_manifest": "baseline-lock.json",
+  "source_manifest": "source-lock.json",
+  "local_tests_passed": 11,
+  "cloud_cpu_tests_passed": 18,
+  "tensor_tests_pending_cloud_cpu": 0,
+  "paid_approval_received": false,
+  "paid_approval_note": "Prior A100 approval applied only to the completed window; no fresh approval exists.",
+  "approved_region": "ap-south",
+  "test_plan": "TEST_PLAN.md",
+  "next": "Agree on capacity/GPU choice and get a new paid approval before invoking any trial script.",
+  "gpu_allocated": false,
+  "gpu_inference_ran": false,
+  "cleanup_verified": true,
+  "cloud_deadline_queued_cancellation_verified": true,
+  "running_gpu_deadline_cancellation_validated": false,
+  "approved_run_finished": true,
+  "last_run_id": "b4cf9b4bf61343b886aa3a790a450c83",
+  "last_app_id": "ap-hGcAlxW8P3r41BpVZGc4Wr",
+  "private_result": "artifacts/flex-b4cf9b4bf61343b886aa3a790a450c83/result.json",
+  "input_bundle_sha256": "f8a2a6dd9b75f33c8e6bdf1cf3f0bd6cebc9df3a50f82d98a076dd7052b8f2d8",
+  "input_geometry_tests_passed": 2,
+  "input_bundle": "artifacts/smoke-inputs-v2-pad.zip",
+  "input_normalization": "Aspect-preserving fit with neutral-gray padding; torso and limbs retained.",
+  "recorded_retry_window_app_cost_usd": "0.01519343",
+  "stop_deadline_ist": "2026-11-20T19:47:17.191662+05:30",
+  "cleanup_verified_utc": "2026-11-20T14:19:27.058613+00:00",
+  "billing_checked_utc": "2026-11-20T14:31:56.418858+00:00",
+  "recorded_alternative_window_app_cost_usd": "0.01704987",
+  "recorded_all_photo_trial_app_cost_usd": "0.04797201",
+  "billing_evidence": "artifacts/billing-check-20261120-latest.json",
+  "engineering_update_2026_11_21": {
+    "shared_module": "cloud_modal/mpeg_trial_core.py",
+    "phase_vocabulary": [
+      "cpu_preflight_started", "cpu_preflight_ok", "gpu_requested",
+      "gpu_allocated", "gpu_identity_ok", "model_loaded",
+      "running:parity", "running:calibrate", "running:compare",
+      "complete", "allocation_timeout", "stopped"
+    ],
+    "trial_scripts_changed": [
+      "cloud_modal/mpeg_trial.py",
+      "cloud_modal/mpeg_trial_a100.py",
+      "cloud_modal/mpeg_trial_flexible.py"
+    ],
+    "changes": [
+      "Deduplicated validate_id/unpack_inputs via mpeg_trial_core.",
+      "Each batch writes explicit phase records to the per-trial modal.Dict.",
+      "GPU identity is verified against both device-name markers AND a minimum VRAM threshold.",
+      "The batch exception path preserves the original class (no RuntimeError rewrap), so a controller TimeoutError is distinct from a model crash.",
+      "workflow now distinguishes 'never allocated' from 'allocated but did not finish'.",
+      "The absolute stop_deadline is echoed into the control record and preserved across continuations."
+    ],
+    "run_py_changes": [
+      "Report records gpu + gpu_memory_gib as soon as CUDA is visible, so a later crash still identifies the device.",
+      "Status transitions include an explicit 'running' before first measurement.",
+      "Failure path records error_class (fully qualified module.Class), not only error_type."
+    ],
+    "manage_py_changes": [
+      "New 'report' action reads a summary.json/report.json from a saved result directory and prints a short structured answer. Local, no torch/Modal imports."
+    ],
+    "engine_audit": "No correctness bug identified in engine.py / attention.py / maps.py. Baseline branch intentionally uses native attention (parity target). Mixed branch applies maps pre-RoPE; ROI positions replaced by actual HR K/V; feather boundary respects frame edges."
+  }
+}

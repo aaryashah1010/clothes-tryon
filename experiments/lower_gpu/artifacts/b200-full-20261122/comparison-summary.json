@@ -1,0 +1,120 @@
+{
+  "run_id": "51250d2c473a483abbef689ab082a8cc",
+  "gpu": "NVIDIA B200",
+  "deadline": 1795359651.6389046,
+  "photo_comparisons": [
+    {
+      "pair": "print-shirt_plain-tee",
+      "comparisons": {
+        "cpu_offload": {
+          "pixels_identical": true,
+          "mae": 0.0,
+          "max_channel_error": 0,
+          "png_sha256": "9efeaa011f6dee2eea3369c92860136381cf4a61c4c89edc76365e661d49588b"
+        },
+        "cpu_offload_cached": {
+          "pixels_identical": true,
+          "mae": 0.0,
+          "max_channel_error": 0,
+          "png_sha256": "9efeaa011f6dee2eea3369c92860136381cf4a61c4c89edc76365e661d49588b"
+        }
+      }
+    },
+    {
+      "pair": "print-shirt_closed-blazer",
+      "comparisons": {
+        "cpu_offload": {
+          "pixels_identical": true,
+          "mae": 0.0,
+          "max_channel_error": 0,
+          "png_sha256": "76cb380543b4afdc78265babe9f8742a9068fdeedadf1c27fb872e893a83a306"
+        },
+        "cpu_offload_cached": {
+          "pixels_identical": true,
+          "mae": 0.0,
+          "max_channel_error": 0,
+          "png_sha256": "76cb380543b4afdc78265babe9f8742a9068fdeedadf1c27fb872e893a83a306"
+        }
+      }
+    },
+    {
+      "pair": "plain-person_print-tee",
+      "comparisons": {
+        "cpu_offload": {
+          "pixels_identical": true,
+          "mae": 0.0,
+          "max_channel_error": 0,
+          "png_sha256": "d89f0cc7e1f94403986e0303052949f61cec5f5c541794d7765eb9796e0d9c23"
+        },
+        "cpu_offload_cached": {
+          "pixels_identical": true,
+          "mae": 0.0,
+          "max_channel_error": 0,
+          "png_sha256": "d89f0cc7e1f94403986e0303052949f61cec5f5c541794d7765eb9796e0d9c23"
+        }
+      }
+    },
+    {
+      "pair": "plain-person_closed-blazer",
+      "comparisons": {
+        "cpu_offload": {
+          "pixels_identical": true,
+          "mae": 0.0,
+          "max_channel_error": 0,
+          "png_sha256": "07cc7e4e0f6873c29addb5a46e8ca39822671ea5882d322648ad41ce0bcebf2f"
+        },
+        "cpu_offload_cached": {
+          "pixels_identical": true,
+          "mae": 0.0,
+          "max_channel_error": 0,
+          "png_sha256": "07cc7e4e0f6873c29addb5a46e8ca39822671ea5882d322648ad41ce0bcebf2f"
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "gpu_resident": {
+      "generated_fps_median": 13.3,
+      "steady_allocated_mib": 15147,
+      "overall_max_allocated_mib": 15651,
+      "overall_max_reserved_mib": 16010,
+      "prompt_switch_ms": [
+        32.0,
+        31.2,
+        30.9
+      ]
+    },
+    "cpu_offload": {
+      "generated_fps_median": 13.4,
+      "steady_allocated_mib": 7421,
+      "overall_max_allocated_mib": 15404,
+      "overall_max_reserved_mib": 15464,
+      "prompt_switch_ms": [
+        3282.1,
+        3053.5,
+        4425.7
+      ]
+    },
+    "cpu_offload_cached": {
+      "generated_fps_median": 13.48,
+      "steady_allocated_mib": 7421,
+      "overall_max_allocated_mib": 15404,
+      "overall_max_reserved_mib": 15464,
+      "prompt_switch_ms": [
+        342.1,
+        3633.9,
+        3455.3
+      ]
+    }
+  },
+  "limitations": [
+    "Four fixed person/garment pairs on B200 only; not proof of L4 fit or speed",
+    "First source fixture is centre-cropped to a torso by the landscape preprocessor",
+    "Offline core FPS excludes RIFE, JPEG, networking, server pose and browser display",
+    "Overall peak remains high during first-time prompt encoding; steady-state saving is not peak saving",
+    "Real user camera/phone motion, AI upload success and women across different people still need manual testing",
+    "PyTorch reserved-memory headroom excludes other device allocations; inspect nvidia-smi samples separately"
+  ],
+  "steady_state_saving_gib": 7.544921875,
+  "overall_peak_allocated_saving_mib": 247
+}

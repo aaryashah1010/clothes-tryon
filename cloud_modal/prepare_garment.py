@@ -9,7 +9,6 @@ Request:  POST /prepare   header X-Token: <token>   body = the picture's bytes (
 Response: {"ok": true, "info": {...}, "image": "data:image/png;base64,..."}   or   {"ok": false, "error": "..."}
 CPU only: the AI work happens at OpenAI, so no GPU is used or billed here.
 """
-import hashlib
 import os
 import time
 
@@ -70,7 +69,7 @@ def web():
         except prep_core.PrepError as e:
             return fail(str(e), 400)
 
-        fingerprint = hashlib.sha256(data).hexdigest()
+        fingerprint = prep_core.preparation_cache_key(data)
         hit = cache.get(fingerprint)
         if hit:
             return {"ok": True, **hit, "cached": True}

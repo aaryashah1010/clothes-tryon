@@ -1,0 +1,42 @@
+{
+  "date_ist": "2026-12-03",
+  "approval_received": false,
+  "intended_workspace": "rahuldeora",
+  "account_authenticated": true,
+  "active_containers_observed": 0,
+  "model_volume_exists": false,
+  "cpu_model_setup_allowance_usd": 3,
+  "h100_plan": {
+    "stage": "stage4_wsp_width_h100",
+    "run_id": "manager-20261203",
+    "app_name": "fynd-tryon-v3-wsp-manager-20261203",
+    "workspace": "rahuldeora",
+    "environment": "main",
+    "region": "ap-south",
+    "gpu": "H100",
+    "cpu": 4,
+    "memory_gib": 32,
+    "allocation_timeout_s": 900,
+    "deadline_s": 6000,
+    "est_compute_usd": 13.81,
+    "allowance_usd": 19.84,
+    "limits": {
+      "max_tensors": 24,
+      "max_elements": 200000000,
+      "max_seconds_total": 900,
+      "max_seconds_per_tensor": 180,
+      "session_s": 3000
+    },
+    "remote_results": "/results/v3",
+    "shutdown": "allocation watchdog 900s; remote function timeout + local watchdog 6000s; then `modal app stop <recorded app_id or fynd-tryon-v3-wsp-manager-20261203> --yes --profile rahuldeora --env main` and `modal container list --json --profile rahuldeora --env main` must show no rows for that app id"
+  },
+  "proposed_total_allowance_usd": 23,
+  "tax_storage_network_extra": true,
+  "rate_sources": [
+    "https://modal.com/pricing",
+    "https://modal.com/docs/guide/region-selection"
+  ],
+  "missing_image_paths": [],
+  "cloud_called_by_plan": false,
+  "scope": "CPU model setup, one H100 saved-photo WSP session, no webcam, no paid AI API requests, no automatic paid retry or second GPU"
+}

@@ -1,0 +1,11 @@
+{
+  "checked_date_ist": "2026-12-03",
+  "workspace_authenticated": "rahuldeora",
+  "active_containers": 0,
+  "model_volume_exists": false,
+  "model_volume_lookup_result": "NotFoundError",
+  "read_only": true,
+  "gpu_started": false,
+  "resources_created": false,
+  "credential_values_saved": false
+}

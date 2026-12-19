@@ -1,0 +1,31 @@
+key,reason
+01-011,Sleeve reaches the source image edge; replace with a complete garment
+01-025,Source clips a sleeve edge
+01-052,Replace fitted V-neck with a clearer menswear reference
+01-009,Replace with a reference showing clearer complete sleeve ends
+01-037,Visible security tag at the neckline
+07-008,One sleeve folded behind the body
+07-029,One sleeve folded behind the body
+07-020,Both sleeve ends reach the image edges
+09-027,Trouser hems clipped by the source image
+05-019,Preparation loses part of a light sleeve
+05-032,Clipped sleeves and visible hanger
+05-038,Folded sleeves obscure the front
+05-052,Crossed sleeves obscure the front
+05-026,Hanger and unsafe initial top crop; use a flat formal shirt instead
+05-027,Prefer a flat reference without hanger or top cropping
+05-030,Hanger and unsafe initial top crop; use a flat formal shirt instead
+05-034,Visible hanger and tags; prefer a flat formal shirt
+05-057,Prefer a flat reference without hanger or top cropping
+05-002,Prefer a flat blazer without a visible hanger
+05-022,Prefer a flat blouse without a visible hanger
+05-025,Prefer a flat blouse without a visible hanger
+05-031,Visible hanger; pictured button is fastened despite initial open annotation
+05-036,Prefer a flat formal shirt without a visible hanger
+03-047,Second photo of the same striped garment as 03-019
+06-015,Visible hanger inside the hood; prefer a flat quilted jacket
+08-018,Local mask loses the pale sleeves
+06-047,One sleeve folded behind the body
+05-007,Folded sleeve obscures the blazer front
+05-049,Cuffs reach the source image edges
+05-065,One sleeve reaches the source image edge
