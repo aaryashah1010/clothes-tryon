@@ -32,14 +32,14 @@ Pick **one** app. Only one GPU should run at a time (cost). Each GPU serves **on
 - **Phone app** (portrait picture): app name `fynd-tryon-pt`
 - **Laptop app** (landscape picture): app name `fynd-tryon`
 
-Choose your own access token (anyone with the link and token can use the GPU). The examples use `fynd-BhJE8b2a`, the one in the links already shared; change it if you like, but use the same word everywhere below.
+Choose your own access token (anyone with the link and token can use the GPU). The examples use `<TRYON_TOKEN>`, the one in the links already shared; change it if you like, but use the same word everywhere below.
 
 On Windows, first run `$env:PYTHONUTF8 = "1"` (otherwise `modal deploy` can fail with a `'charmap' codec can't encode character` error from its checkmarks).
 
 PowerShell, phone app:
 
 ```
-$env:TRYON_TOKEN = "fynd-BhJE8b2a"
+$env:TRYON_TOKEN = "<TRYON_TOKEN>"
 $env:APP_NAME = "fynd-tryon-pt"
 $env:LIVE_ARGS = "--steps 2 --tiny-vae --interp 2 --jpeg-quality 92 --send-fps 20 --width 432 --height 768"
 modal deploy cloud_modal/modal_app.py
@@ -48,13 +48,13 @@ modal deploy cloud_modal/modal_app.py
 PowerShell, laptop app (note: no APP_NAME, and the size is landscape):
 
 ```
-$env:TRYON_TOKEN = "fynd-BhJE8b2a"
+$env:TRYON_TOKEN = "<TRYON_TOKEN>"
 Remove-Item Env:APP_NAME -ErrorAction SilentlyContinue
 $env:LIVE_ARGS = "--steps 2 --tiny-vae --interp 2 --jpeg-quality 92 --send-fps 20 --width 768 --height 432"
 modal deploy cloud_modal/modal_app.py
 ```
 
-Bash equivalent: `TRYON_TOKEN=fynd-BhJE8b2a APP_NAME=fynd-tryon-pt LIVE_ARGS="..." modal deploy cloud_modal/modal_app.py`.
+Bash equivalent: `TRYON_TOKEN=<TRYON_TOKEN> APP_NAME=fynd-tryon-pt LIVE_ARGS="..." modal deploy cloud_modal/modal_app.py`.
 
 `modal deploy` prints the web addresses. The live address has the shape `https://texel--<app-name>-live.ap-south.modal.run` (texel = the workspace name). So:
 
@@ -64,7 +64,7 @@ Bash equivalent: `TRYON_TOKEN=fynd-BhJE8b2a APP_NAME=fynd-tryon-pt LIVE_ARGS="..
 Deploying alone does not start a GPU; the first request does (and billing starts then). The **first start compiles the model and takes several minutes**; the engine then loads on the first client connection (about 25 s). Wake it yourself before showing anyone:
 
 ```
-python tools/warm_up.py texel--fynd-tryon-pt-live.ap-south.modal.run fynd-BhJE8b2a 12
+python tools/warm_up.py texel--fynd-tryon-pt-live.ap-south.modal.run <TRYON_TOKEN> 12
 ```
 
 (use the laptop host for the laptop app). It retries while the server starts and prints `first frame after N s | frames M` with M above 0 when ready. If it gives up after ~10 minutes: `modal app logs fynd-tryon-pt` (or `fynd-tryon`).
@@ -76,8 +76,8 @@ Settings that matter (already the defaults above; do not change unless asked): B
 Open on the device with the camera:
 
 ```
-https://texel--fynd-tryon-pt-live.ap-south.modal.run/?t=fynd-BhJE8b2a&bench=1      (phone)
-https://texel--fynd-tryon-live.ap-south.modal.run/?t=fynd-BhJE8b2a&bench=1         (laptop)
+https://texel--fynd-tryon-pt-live.ap-south.modal.run/?t=<TRYON_TOKEN>&bench=1      (phone)
+https://texel--fynd-tryon-live.ap-south.modal.run/?t=<TRYON_TOKEN>&bench=1         (laptop)
 ```
 
 `&bench=1` shows the test tools panel (live numbers, recording, prompt tester). Leave it off for people who are only looking. The laptop link, opened on a phone, redirects to the phone app (so the phone app must be the one deployed for that to work).

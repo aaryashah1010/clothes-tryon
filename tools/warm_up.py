@@ -5,7 +5,7 @@ This connects like a browser would, sends a moving test picture for a few second
 
     pip install websockets opencv-python numpy
     python tools/warm_up.py <host> <token> [seconds]
-    e.g. python tools/warm_up.py texel--fynd-tryon-pt-live.ap-south.modal.run fynd-BhJE8b2a 12
+    e.g. python tools/warm_up.py texel--fynd-tryon-pt-live.ap-south.modal.run <TRYON_TOKEN> 12
 
 It retries for up to ~10 minutes while the server is still starting. Success looks like:  "... | first frame after N s | frames M" with M > 0.
 Run from the clothes_tryon folder. It sends no personal data: only a grey picture with a moving circle.

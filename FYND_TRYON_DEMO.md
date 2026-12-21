@@ -14,8 +14,8 @@ Then use **only** that row from here on:
 
 | They chose | App name (`<APP>`) | Link (`<LINK>`) |
 |---|---|---|
-| **Phone** (portrait picture) | `fynd-tryon-pt` | https://texel--fynd-tryon-pt-live.ap-south.modal.run/?t=fynd-BhJE8b2a |
-| **Laptop** (landscape picture) | `fynd-tryon` | https://texel--fynd-tryon-live.ap-south.modal.run/?t=fynd-BhJE8b2a |
+| **Phone** (portrait picture) | `fynd-tryon-pt` | https://texel--fynd-tryon-pt-live.ap-south.modal.run/?t=<TRYON_TOKEN> |
+| **Laptop** (landscape picture) | `fynd-tryon` | https://texel--fynd-tryon-live.ap-south.modal.run/?t=<TRYON_TOKEN> |
 
 Do not touch the other app. (The laptop link opened on a phone sends the phone to the phone app by itself; that would start the phone GPU. So if they chose laptop, tell them to open the link on the laptop only.)
 
