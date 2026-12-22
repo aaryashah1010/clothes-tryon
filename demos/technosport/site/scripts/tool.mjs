@@ -1,0 +1,11 @@
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { resolve, dirname } from 'node:path';
+import { spawnSync } from 'node:child_process';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const dependencies = [resolve(root, 'node_modules'), resolve(root, '../../../site/node_modules')].find(p => existsSync(resolve(p, 'vite/bin/vite.js')));
+if (!dependencies) throw new Error('Run npm install first.');
+const entries = { vite: 'vite/bin/vite.js', tsc: 'typescript/bin/tsc', vitest: 'vitest/vitest.mjs' };
+const [tool, ...args] = process.argv.slice(2);
+const r = spawnSync(process.execPath, [resolve(dependencies, entries[tool]), ...args], { cwd: root, stdio: 'inherit', env: { ...process.env, DEMO_NODE_MODULES: dependencies } });
+process.exit(r.status ?? 1);

@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {createManifest,eligible,categoryOf} from '../src/shop/manifest.ts';
+const read=(p:string)=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+const verification=existsSync(new URL('../verification.json',import.meta.url))?read('../verification.json'):{};
+const scope=read('../scope.json');
+const manifest=createManifest(read('../public/catalog/products.json'),read('../public/catalog/candidates.json'),verification,scope);
+const content=JSON.stringify(manifest,null,2);
+writeFileSync(new URL('../src/tryon/garments.json',import.meta.url),content);
+writeFileSync(new URL('../public/catalog/garments.json',import.meta.url),content);
+const products=read('../public/catalog/products.json'),candidates=read('../public/catalog/candidates.json'),have=new Set(manifest.map(g=>g.id));
+const excluded=products.filter((p:any)=>candidates[p.id]&&candidates[p.id].tier!=='reject'&&!have.has(p.id)&&categoryOf(p)&&categoryOf(p)!=='bottoms').map((p:any)=>({id:p.id,tier:candidates[p.id].tier,reason:'sleeve length unknown',name:p.name}));
+writeFileSync(new URL('../public/catalog/excluded.json',import.meta.url),JSON.stringify(excluded,null,2));
+console.log(JSON.stringify({manifest:manifest.length,enabled:manifest.filter(g=>eligible(g.tier,g.verified)).length,review:manifest.filter(g=>g.tier==='review'&&!g.verified).length,bottoms:scope.bottoms,excluded_unknown_sleeves:excluded.length,excluded_pass:excluded.filter((e:any)=>e.tier==='pass').length}));

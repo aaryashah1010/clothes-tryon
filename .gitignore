@@ -36,3 +36,9 @@ garments/catalog-expansion/
 
 # Private manager handoff: contains scoped account credentials and private links.
 manager-handoff-private/
+
+# Private client demo data (scraped catalogue, product photos) - never commit.
+demos/*/data/
+demos/*/site/public/brand/
+demos/*/site/dist/
+demos/*/site/node_modules/

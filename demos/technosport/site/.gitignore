@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.cache/
+evidence/
+public/
+src/tryon/garments.json
+verification.json
+*.log

@@ -1,0 +1,22 @@
+{
+  "name": "technosport-private-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:data": "python -B scripts/prepare_data.py && node --experimental-strip-types scripts/generate_manifest.ts",
+    "fetch:assets": "python -B scripts/fetch_assets.py",
+    "dev": "node scripts/tool.mjs vite --host 127.0.0.1",
+    "build": "node scripts/tool.mjs tsc --noEmit && node scripts/tool.mjs vite build",
+    "test": "node scripts/tool.mjs vitest run --maxWorkers=1",
+    "serve": "python -B scripts/standin.py",
+    "test:browser": "python -B scripts/browser_check.py"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.0"
+  }
+}
