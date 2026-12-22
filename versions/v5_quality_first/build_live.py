@@ -234,6 +234,7 @@ let phaseTimer = 0;'''),
   const performanceReport = v2Metrics.report(v2Policy, serverStats, reportExtras());
   trial = null;
   compare.lock(false);
+  lockGarments(false);
   clearInterval(sampleTimer);'''),
         ('      v2_performance: v2Metrics.report(v2Policy, serverStats, reportExtras()),',
          '      comparison_outcome: outcome, v2_performance: performanceReport,'),
@@ -291,10 +292,113 @@ for (const key of ["pacing", "stability"] as const) {
         ('["V2 profile",', '["V5 comparison profile",'),
         ("Open the V2 H100 experiment", "Open the V5 H100 experiment"),
     ])
+    reacquire(live)
+    steady(live)
     for script, args in (("typescript/bin/tsc", ["--noEmit", "-p", "tsconfig.json"]),
                          ("vite/bin/vite.js", ["build", "--config", "vite.config.mjs"])):
         subprocess.run(["node", str(NODE / script), *args], cwd=site, check=True)
     shutil.copytree(site / "dist", out / "site", dirs_exist_ok=True)
+
+
+def steady(live):
+    """V5.4 (opt-in with ?steady=1, off by default): a steadier camera picture.
+    Less picture change between frames means less for the model to redraw
+    differently each time: the JPEG floor (V2's ?jpegmin=) defaults to 0.8, so quality starts and stays at 0.8,
+    and exposure / white balance are held where the camera had them, on devices
+    that allow it. What was applied is written to the report, so a recording
+    shows whether the lock took effect. Untested on a real GPU until a user
+    approves a paid session."""
+    edit(live, [
+        ("let jpegQuality = 0.75; // reset on every Start", """const STEADY = new URLSearchParams(location.search).get("steady") === "1";
+if (STEADY) overrides.values.jpegmin ??= 0.8; // V2's own ?jpegmin= floor, which also sets the starting quality
+const steadyCamera: { requested: boolean; applied: string[]; unsupported: string[] } = { requested: STEADY, applied: [], unsupported: [] };
+let jpegQuality = 0.75; // reset on every Start"""),
+        ("    self.srcObject = stream;\n", """    if (STEADY) await holdCameraSteady(stream);
+    self.srcObject = stream;
+"""),
+        ("async function openCamera(): Promise<boolean> {", """/** Freeze auto exposure / white balance at their current values, where the device lets us. */
+async function holdCameraSteady(media: MediaStream): Promise<void> {
+  const track = media.getVideoTracks()[0];
+  if (!track?.getCapabilities) { steadyCamera.unsupported.push("capabilities"); return; }
+  const caps = track.getCapabilities() as Record<string, unknown>;
+  const now = track.getSettings() as Record<string, unknown>;
+  const has = (key: string, value: string) => Array.isArray(caps[key]) && (caps[key] as string[]).includes(value);
+  const advanced: Record<string, unknown>[] = [];
+  if (has("exposureMode", "manual") && typeof now.exposureTime === "number") advanced.push({ exposureMode: "manual", exposureTime: now.exposureTime });
+  else steadyCamera.unsupported.push("exposure");
+  if (has("whiteBalanceMode", "manual") && typeof now.colorTemperature === "number") advanced.push({ whiteBalanceMode: "manual", colorTemperature: now.colorTemperature });
+  else steadyCamera.unsupported.push("white_balance");
+  for (const constraint of advanced) {
+    try {
+      await track.applyConstraints({ advanced: [constraint] } as MediaTrackConstraints);
+      steadyCamera.applied.push(Object.keys(constraint)[0]!);
+    } catch { steadyCamera.unsupported.push(Object.keys(constraint)[0]!); }
+  }
+}
+
+async function openCamera(): Promise<boolean> {"""),
+        ("    jpeg_quality_start: jpegQuality,", "    jpeg_quality_start: jpegQuality,\n    steady_camera: steadyCamera,"),
+    ])
+
+
+REACQUIRE_MS = 1500
+
+
+def reacquire(live):
+    """V5.3: a brief body-detection miss keeps the last try-on picture (labelled
+    "re-acquiring") instead of showing the wearer's own clothes. Only a miss
+    longer than REACQUIRE_MS, or one with no try-on picture yet, shows the
+    camera. Every loss/recovery and its reason goes into the report."""
+    edit(live, [
+        ("let gateCamera = false; // show the plain camera: nobody properly in view", f"""let gateCamera = false; // show the plain camera: nobody properly in view
+const REACQUIRE_MS = {REACQUIRE_MS};
+let reacquireSince = 0;
+let reacquireReason = "";
+type Fallback = {{ reason: string; source_ts: number; start: number; end: number | null; camera_shown: boolean }};
+const fallbackLog: Fallback[] = [];"""),
+        ('    gateCamera = true;\n    setGateHint(pr.ok === "close"', '''    const lostAt = performance.now();
+    if (!reacquireSince) {
+      reacquireSince = lostAt;
+      reacquireReason = pr.ok;
+      fallbackLog.push({ reason: pr.ok, source_ts: ts, start: lostAt, end: null, camera_shown: false });
+      session?.event("presence_lost", { reason: pr.ok, source_ts: ts });
+    }
+    gateCamera = !lastDisplayedAi || lostAt - reacquireSince > REACQUIRE_MS;
+    const lost = fallbackLog.at(-1);
+    if (gateCamera && lost && !lost.camera_shown) {
+      lost.camera_shown = true;
+      session?.event("camera_fallback", { reason: pr.ok, after_ms: Math.round(lostAt - reacquireSince) });
+    }
+    setGateHint(pr.ok === "close"'''),
+        ("  gateCamera = false;\n  const { bottom } = activeGarments();", '''  if (reacquireSince) {
+    const back = performance.now();
+    const lost = fallbackLog.at(-1);
+    if (lost) lost.end = back;
+    session?.event("presence_recovered", { reason: reacquireReason, after_ms: Math.round(back - reacquireSince) });
+    reacquireSince = 0;
+  }
+  gateCamera = false;
+  const { bottom } = activeGarments();'''),
+        ("  ctx.restore();\n  if (latestAi && !gateCamera && lastDisplayedAi !== latestAi.bmp) {", '''  ctx.restore();
+  if (reacquireSince && !gateCamera) {
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.fillRect(0, H - 34, W, 34);
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 16px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Re-acquiring you - keep your shoulders in view", W / 2, H - 12);
+    ctx.textAlign = "start";
+  }
+  if (latestAi && !gateCamera && lastDisplayedAi !== latestAi.bmp) {'''),
+        ('gateCamera || !latestAi ? "CAMERA" : compare.displayed()',
+         'gateCamera || !latestAi ? "CAMERA" : reacquireSince ? "REACQUIRING" : compare.displayed()'),
+        ("    overrides_requested: { ...overrides.values },", '''    reacquire_ms: REACQUIRE_MS,
+    presence_fallbacks: fallbackLog.map(f => ({ ...f, start: Math.round(f.start),
+      end: f.end === null ? null : Math.round(f.end) })),
+    overrides_requested: { ...overrides.values },'''),
+        ("  serverStats = {};\n  session = new BenchSession(", "  serverStats = {};\n  fallbackLog.length = 0;\n  session = new BenchSession("),
+        ("  presenceLog.length = 0;\n  gateCamera = false;", "  presenceLog.length = 0;\n  reacquireSince = 0;\n  gateCamera = false;"),
+    ])
 
 
 def copy_checked(root, name, digest, target):

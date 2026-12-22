@@ -4,6 +4,45 @@ Local comparison package, not a deployment. Use V2 for demos. The V4 recording
 showed orange holes where an incomplete garment overlay exposed the camera.
 V5 never copies camera pixels. It starts from the complete generated image.
 
+## V5.4 local additions (22 December, no GPU, no spend)
+
+- **Flicker meter** (`flicker_meter.py`, tests in `test_flicker.py`): turns a
+  recording into numbers. Run `python flicker_meter.py output.webm --camera
+  camera.webm --roi 0.2,0.1,0.8,0.9`. It counts pixels that reverse brightness
+  direction by a visible amount (flicker) and ignores smooth motion and cuts.
+  Lower is better; `excess` = output minus camera. Checked on synthetic clips
+  only; run it on the next real recording before trusting a threshold.
+- **Steadier camera input, opt-in** (`?steady=1`, off by default): the JPEG
+  floor (V2's `?jpegmin=`) defaults to 0.8, and exposure / white balance are
+  held where the camera had them when the device allows it. What was applied
+  or unsupported is written to the report as `steady_camera`. Not tested on a
+  real camera or GPU: compare a `?steady=1` recording against a normal one with
+  the flicker meter in the next approved GPU session.
+
+## V5.3 local changes (21 December): re-acquire instead of showing your own shirt
+
+- **Camera fallback fixed (the 18 Dec "quality drop").** A body-detection miss
+  (leaning close, partly out of frame, glare) used to switch the output to the
+  plain camera at once, showing the wearer's own clothes. Now the last try-on
+  picture stays on screen with a "Re-acquiring you" bar for up to 1.5 s
+  (`REACQUIRE_MS` in `build_live.py`). Only a longer miss, or a miss before any
+  try-on picture exists, shows the camera, which keeps the real absent-person
+  behaviour. The recording label reads REACQUIRING during that time.
+- **Every loss is logged.** The downloaded report has `presence_fallbacks`
+  (reason `none`/`close`, source time, start/end, whether the camera was shown).
+  Session events are `presence_lost`, `camera_fallback` and `presence_recovered`.
+- **Garments locked during a guided comparison.** The picker is greyed out with
+  a note, so an accidental tap can no longer end a recording (as in 173732).
+- **V5.2 belt change now builds.** `stage.py` put the `prompt_policy` import
+  inside an indented block, so V5.2 never compiled. Fixed by moving it to module level.
+
+Checked locally: the build (including TypeScript) passes, Python unit tests
+pass, and `check_live.py` passes with a stand-in model. Not checked: real-browser
+behaviour of the re-acquire bar and the lock, or anything on a GPU.
+`test_trial.mjs` does not run on Node 22.14 (it cannot load `.ts`); that was
+already the case before these changes. The 1.5 s grace is a judgement call to
+tune with real recordings.
+
 ## V5.2 local change: avoid invented belts
 
 The inherited closed-front instruction explicitly listed a belt among the

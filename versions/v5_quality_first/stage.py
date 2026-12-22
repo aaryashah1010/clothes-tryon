@@ -24,7 +24,9 @@ def stage():
         inputs[name] = data
     engine = inputs["engine.py"].decode()
     for before, after in (
-        ("from stability import GarmentStabilizer", "from quality import GarmentStabilizer, REASONS\nfrom prompt_policy import guard_prompt"),
+        ("from stability import GarmentStabilizer", "from quality import GarmentStabilizer, REASONS"),
+        # Module-level import (the stabilizer import above sits inside a method).
+        ("import multiprocessing as mp", "import multiprocessing as mp\nfrom prompt_policy import guard_prompt"),
         ("self.stabilizer.apply(rgb, image)", "self.stabilizer.apply(rgb, image, meta)"),
         ("self.stabilizer.applied = False", "self.stabilizer.reset()"),
         ('"published_at")  #', '"published_at", "v5_strength", "v5_reason")  #'),
